@@ -18,9 +18,7 @@
 /hash                   /hash-text                 301
 /text-stats             /text-statistics           301
 
-# Retired PDF tools folded into the pdf-tools hub (20 URLs dead = 2 tools x 10 languages)
-# Written per-locale instead of a /:locale placeholder: a leading-segment placeholder also matches
-# non-locale paths such as /tools/pdf-protect, which never existed and must not 301.
+# Removed tools (disabled Nov 2026): redirect to the PDF tools hub
 /pdf-protect            /pdf-tools                 301
 /pdf-redact             /pdf-tools                 301
 /ar/pdf-protect         /ar/pdf-tools              301

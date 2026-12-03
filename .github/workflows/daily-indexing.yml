@@ -25,16 +25,13 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
-        # The repo is pnpm-managed (packageManager: pnpm@9.11.0, pnpm-lock.yaml, no package-lock.json),
-        # so npm ci would fail here. generate-seo.js imports the "yaml" package, hence a real install.
+      - name: Regenerate sitemap (fresh, no dead URLs)
+        # npm ci cannot run in this repo: packageManager is pnpm@9.11.0, pnpm-lock.yaml is committed and there is
+        # no package-lock.json, so npm ci exits 1 with EUSAGE. generate-seo.js imports "yaml", so an install is needed.
         run: |
           corepack enable
-          pnpm install --frozen-lockfile
-
-      - name: Regenerate SEO assets
-        # Without this the job submits the committed sitemap, which drifts whenever a tool is retired.
-        run: node scripts/generate-seo.js
+          pnpm install --frozen-lockfile --reporter=append-only
+          node scripts/generate-seo.js
 
       - name: Push to Google Indexing API (Daily Dynamic Rotation)
         run: node scripts/submit-google-indexing.mjs --daily --limit=200
