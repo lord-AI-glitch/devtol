@@ -6,7 +6,7 @@ test.describe('Tool - JSON to TOML', () => {
   });
 
   test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('JSON to TOML Online — Free & Client-Side | DevTol');
+    await expect(page).toHaveTitle('JSON to TOML Converter — Free | DevTol');
   });
 
   test('JSON is parsed and outputs clean TOML', async ({ page }) => {
