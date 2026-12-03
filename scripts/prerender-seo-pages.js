@@ -257,6 +257,23 @@ while ((tokenMatch = toolTokenRegex.exec(categorySection)) !== null) {
   }
 }
 
+// Category map: each registered tool variable -> its first category in
+// toolsByCategory (a tool listed in two categories keeps the first one,
+// e.g. the PDF signature checker stays a PDF tool). Used to pick
+// same-category related tools instead of arbitrary registry neighbours.
+const toolCategoryByVar = new Map();
+const categoryBlockRegex = /\{\s*name:\s*'([^']+)',\s*components:\s*\[([\s\S]*?)\]\s*,?\s*\}/g;
+let categoryBlockMatch;
+while ((categoryBlockMatch = categoryBlockRegex.exec(categorySection)) !== null) {
+  const categoryName = categoryBlockMatch[1];
+  const componentTokens = categoryBlockMatch[2].match(/\b([a-zA-Z0-9_]+)\b/g) || [];
+  for (const token of componentTokens) {
+    if (importedModules.has(token) && !toolCategoryByVar.has(token)) {
+      toolCategoryByVar.set(token, categoryName);
+    }
+  }
+}
+
 console.log(`[SEO Prerender] Found ${registeredToolVars.size} tools to prerender across 10 languages.`);
 
 function escapeHtml(str) {
@@ -938,6 +955,7 @@ for (const varName of registeredToolVars) {
       keywords,
       articleHtml,
       faqs,
+      category: toolCategoryByVar.get(varName) || '',
     });
   }
 }
@@ -945,15 +963,36 @@ for (const varName of registeredToolVars) {
 let generatedCount = 0;
 const totalTools = toolsList.length;
 
+// Same-category index (registry order) and slug lookup, for related tools.
+const toolBySlug = new Map(toolsList.map(t => [t.slug, t]));
+const slugsByCategory = new Map();
+for (const tool of toolsList) {
+  if (!tool.category) continue;
+  if (!slugsByCategory.has(tool.category)) slugsByCategory.set(tool.category, []);
+  slugsByCategory.get(tool.category).push(tool.slug);
+}
+
 // 1. Prerender all tools across all 10 languages
 for (let i = 0; i < totalTools; i++) {
   const tool = toolsList[i];
-  const relatedTools = [
-    toolsList[(i - 2 + totalTools) % totalTools],
-    toolsList[(i - 1 + totalTools) % totalTools],
-    toolsList[(i + 1) % totalTools],
-    toolsList[(i + 2) % totalTools],
-  ].map(t => ({ slug: t.slug, title: t.title, description: t.description }));
+  // Same-category related tools (up to 4, registry order, excluding self).
+  // Small categories (Data, AI Tools, Math, Measurement, Finance) have only
+  // 1-2 same-category neighbours, so those pages show fewer related links
+  // rather than unrelated ones. PDF tools also link the /pdf-tools hub.
+  const sameCategorySlugs = (slugsByCategory.get(tool.category) || [])
+    .filter(slug => slug !== tool.slug)
+    .slice(0, 4);
+  const relatedTools = sameCategorySlugs
+    .map(slug => toolBySlug.get(slug))
+    .filter(Boolean)
+    .map(t => ({ slug: t.slug, title: t.title, description: t.description }));
+  if (tool.category === 'PDF Tools') {
+    relatedTools.push({
+      slug: 'pdf-tools',
+      title: 'Free PDF Tools Online',
+      description: 'Compress, merge, split, convert, and edit PDF documents locally in your browser. Zero file uploads, unlimited tasks, total privacy.',
+    });
+  }
 
   // 1A. English (Default)
   const enHtml = generatePrerenderedHtml({
@@ -1175,6 +1214,27 @@ for (const page of legalPages) {
     const title = (lang === 'ar' && page.titleAr) ? page.titleAr : page.title;
     const description = (lang === 'ar' && page.descAr) ? page.descAr : page.description;
 
+    // Hubs link out as real <a> in served HTML: /pdf-tools lists its 10 PDF
+    // tools, /guides lists the tools its five guides cover (the guides have
+    // no individual pages, so they link to the tools instead). Other pages
+    // get no related nav (unchanged).
+    const hubRelatedSlugs = page.slug === 'pdf-tools'
+      ? (slugsByCategory.get('PDF Tools') || [])
+      : page.slug === 'guides'
+        ? ['jwt-parser', 'jwt-builder', 'image-compressor', 'webp-converter', 'sql-prettify', 'regex-tester']
+        : [];
+    const hubRelatedTools = hubRelatedSlugs
+      .map(slug => toolBySlug.get(slug))
+      .filter(Boolean)
+      .map(t => {
+        const locDict = (!isEn && allLocales[lang]?.tools?.[t.slug]) || {};
+        return {
+          slug: isEn ? t.slug : `${lang}/${t.slug}`,
+          title: locDict.title || t.title,
+          description: locDict.description || t.description,
+        };
+      });
+
     const pageHtml = generatePrerenderedHtml({
       pathSlug: page.slug,
       title,
@@ -1182,6 +1242,7 @@ for (const page of legalPages) {
       keywords: ['about', 'privacy', 'terms', 'contact', 'disclaimer', 'devtol', 'guides', page.slug],
       articleHtml: getLegalPageArticleHtml(page.slug, lang),
       category: 'InformationPage',
+      relatedTools: hubRelatedTools,
       lang,
     });
 
@@ -1409,6 +1470,7 @@ const programmaticScenarios = [
   },
   {
     pathSlug: 'vs/ilovepdf',
+    toolSlug: 'pdf-tools',
     competitor: 'iLovePDF',
     focusArea: 'PDF Merging, Splitting, Compression & Conversion',
     title: 'DevTol vs iLovePDF — 100% Client-Side Private PDF Alternative',
@@ -1419,6 +1481,7 @@ const programmaticScenarios = [
   },
   {
     pathSlug: 'vs/smallpdf',
+    toolSlug: 'pdf-tools',
     competitor: 'Smallpdf',
     focusArea: 'Unlimited Local PDF Processing & Document Security',
     title: 'DevTol vs Smallpdf — Free Unlimited Offline-Capable PDF Suite',
@@ -1429,6 +1492,7 @@ const programmaticScenarios = [
   },
   {
     pathSlug: 'vs/cyberchef',
+    toolSlug: 'encryption',
     competitor: 'CyberChef',
     focusArea: 'Web Cryptography, Hashing, Encoding & Security Analysis',
     title: 'DevTol vs CyberChef — Modern Fast Web Cryptography & Encoding Suite',
@@ -1439,6 +1503,7 @@ const programmaticScenarios = [
   },
   {
     pathSlug: 'vs/devutils',
+    toolSlug: '',
     competitor: 'DevUtils',
     focusArea: 'Cross-Platform Developer Utilities & Offline PWA Execution',
     title: 'DevTol vs DevUtils — Free Cross-Platform Browser Alternative',
@@ -1449,6 +1514,7 @@ const programmaticScenarios = [
   },
   {
     pathSlug: 'vs/jwt-io',
+    toolSlug: 'jwt-parser',
     competitor: 'JWT.io',
     focusArea: 'JSON Web Token Debugging, Key Generation & Auth Security',
     title: 'DevTol vs JWT.io — Private Client-Side JWT Decoder & Key Suite',
@@ -1459,6 +1525,7 @@ const programmaticScenarios = [
   },
   {
     pathSlug: 'vs/jsonlint',
+    toolSlug: 'json-prettify',
     competitor: 'JSONLint',
     focusArea: 'JSON Validation, Formatting, Diffing & Code Generation',
     title: 'DevTol vs JSONLint — Ad-Free JSON Formatter, Diff & TypeScript Generator',
@@ -1469,6 +1536,7 @@ const programmaticScenarios = [
   },
   {
     pathSlug: 'vs/regex101',
+    toolSlug: 'regex-tester',
     competitor: 'Regex101',
     focusArea: 'Regular Expression Testing, Capture Groups & Text Processing',
     title: 'DevTol vs Regex101 — Fast Client-Side Regex Tester & Developer Suite',
@@ -1479,6 +1547,7 @@ const programmaticScenarios = [
   },
   {
     pathSlug: 'vs/base64decode',
+    toolSlug: 'base64-string-converter',
     competitor: 'Base64Decode.org',
     focusArea: 'Zero-Upload Base64 String & Binary File Encoding',
     title: 'DevTol vs Base64Decode.org — Private Client-Side Base64 Encoder',
@@ -1576,7 +1645,22 @@ for (const sc of programmaticScenarios) {
     const isEn = lang === 'en';
     const title = (lang === 'ar' && sc.titleAr) ? sc.titleAr : sc.title;
     const description = (lang === 'ar' && sc.descAr) ? sc.descAr : sc.description;
-    const compArticle = buildComparisonArticleHtml(sc, lang === 'ar');
+    // /vs/ pages link to the corresponding DevTol tool (they previously had
+    // zero links in served HTML). Non-vs scenarios have no toolSlug.
+    let vsToolCta = '';
+    if (sc.toolSlug !== undefined) {
+      const vsTool = sc.toolSlug ? toolBySlug.get(sc.toolSlug) : null;
+      const vsToolLabel = vsTool
+        ? vsTool.title
+        : (sc.toolSlug === 'pdf-tools' ? 'Free PDF Tools' : 'DevTol — 122 Free Tools');
+      const vsToolHref = !sc.toolSlug
+        ? (isEn ? '/' : `/${lang}`)
+        : (isEn ? `/${sc.toolSlug}` : `/${lang}/${sc.toolSlug}`);
+      vsToolCta = lang === 'ar'
+        ? `<p style="margin-top: 24px;">جرّب بديل DevTol الآن: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — مجاني وخاص وبدون تسجيل.</p>`
+        : `<p style="margin-top: 24px;">Try the DevTol alternative now: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — free, private, and no sign-up required.</p>`;
+    }
+    const compArticle = buildComparisonArticleHtml(sc, lang === 'ar') + vsToolCta;
     const compFaqs = sc.competitor ? [
       {
         question: lang === 'ar'
