@@ -197,6 +197,50 @@ export function getHomePrerenderContent(lang, toolsList = []) {
     </section>
   `;
 
+  // "Compare" section: the homepage previously linked neither the PDF hub
+  // nor any /vs/ comparison page (they were discoverable only via the
+  // sitemap), leaving 8 comparison pages and the hub orphaned.
+  const compareHeading = isAr ? 'قارن DevTol بالبدائل' : 'Compare DevTol to the Alternatives';
+  const compareIntro = isAr
+    ? 'شوف DevTol بيتقارن إزاي بأشهر الأدوات السحابية — كل المقارنات والبدائل بتشتغل محلياً 100% داخل متصفحك، بدون رفع ملفات وبدون تسجيل.'
+    : 'See how DevTol stacks up against the most popular cloud tools — every alternative runs 100% locally in your browser, with no uploads and no sign-up.';
+  const compareLinks = [
+    { slug: 'pdf-tools', title: isAr ? 'أدوات PDF المجانية' : 'Free PDF Tools', desc: isAr ? 'ضغط ودمج وتقسيم وتحويل PDF محلياً — 10 أدوات مجانية بلا حدود' : 'Compress, merge, split and convert PDFs locally — 10 free tools, no limits' },
+    { slug: 'vs/ilovepdf', title: 'DevTol vs iLovePDF', desc: isAr ? 'بديل PDF خاص — دمج وتقسيم وضغط محلياً بدون رفع' : 'Private PDF alternative — merge, split & compress locally, no upload' },
+    { slug: 'vs/smallpdf', title: 'DevTol vs Smallpdf', desc: isAr ? 'أدوات PDF مجانية بلا حدود — بدون حد المهمتين في اليوم' : 'Unlimited free PDF tools — no 2-tasks-a-day cap' },
+    { slug: 'vs/cyberchef', title: 'DevTol vs CyberChef', desc: isAr ? 'تشفير وتجزئة وترميز سريع يعمل محلياً بالكامل' : 'Fast client-side crypto, hashing & encoding' },
+    { slug: 'vs/devutils', title: 'DevTol vs DevUtils', desc: isAr ? 'صندوق الأدوات الكامل مجاناً في أي متصفح' : 'The full toolbox, free in any browser' },
+    { slug: 'vs/jwt-io', title: 'DevTol vs JWT.io', desc: isAr ? 'فك تشفير JWT وأدوات مفاتيح خاصة' : 'Private JWT decoder & key tools' },
+    { slug: 'vs/jsonlint', title: 'DevTol vs JSONLint', desc: isAr ? 'منسّق JSON بدون إعلانات — تنسيق ومقارنة وتحويل' : 'Ad-free JSON formatter, diff & converter' },
+    { slug: 'vs/regex101', title: 'DevTol vs Regex101', desc: isAr ? 'اختبار Regex محلياً مع تظليل فوري للنتائج' : 'Client-side regex tester with live highlighting' },
+    { slug: 'vs/base64decode', title: 'DevTol vs Base64Decode.org', desc: isAr ? 'ترميز Base64 خاص — أسرارك لا تغادر متصفحك' : 'Private Base64 encoder — secrets never leave your browser' },
+  ];
+  const compareCardsHtml = compareLinks.map(c => {
+    const href = isAr ? `/ar/${c.slug}` : `/${c.slug}`;
+    return `
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h3 style="font-size: 1rem; font-weight: 700; margin: 0 0 6px 0;">
+            <a href="${href}" style="color: #059669; text-decoration: none;">${c.title}</a>
+          </h3>
+          <p style="font-size: 0.85rem; color: #64748b; margin: 0; line-height: 1.4;">${c.desc}</p>
+        </div>
+        <div style="margin-top: 12px; font-size: 0.75rem;">
+          <a href="${href}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${isAr ? 'اقرأ المقارنة ←' : 'Read the comparison →'}</a>
+        </div>
+      </div>
+    `;
+  }).join('');
+  const compareSection = `
+    <section class="compare-directory" style="margin-top: 56px;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; color: #0f172a; margin-bottom: 12px;">${compareHeading}</h2>
+      <p style="font-size: 1.05rem; color: #475569; margin: 0 0 24px 0; line-height: 1.6;">${compareIntro}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;">
+        ${compareCardsHtml}
+      </div>
+    </section>
+  `;
+
   const footerLinksHtml = `
     <footer style="margin-top: 56px; border-top: 2px solid #e2e8f0; padding-top: 32px; text-align: center; font-size: 0.875rem; color: #64748b;">
       <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
@@ -231,6 +275,7 @@ export function getHomePrerenderContent(lang, toolsList = []) {
           </div>
         </section>
 
+        ${compareSection}
         ${architectureSection}
         ${footerLinksHtml}
       </main>
