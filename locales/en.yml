@@ -113,19 +113,19 @@ tools:
 
   ai-token-cost-calculator:
     title: AI token & LLM cost calculator
-    description: Estimate prompt tokens via BPE heuristic and compare live pricing across OpenAI, Anthropic, Gemini, and DeepSeek with prompt caching discounts.
+    description: Estimate LLM prompt tokens and compare pricing across providers.
 
   curl-to-code-converter:
     title: cURL to code converter
-    description: Convert cURL commands into clean, production-ready code in Python, JavaScript, TypeScript, Go, PHP, Rust, and Java with 100% client-side privacy.
+    description: Convert cURL commands into clean code in Python, JS, Go, PHP and more.
 
   ai-regex-generator-explainer:
     title: AI regex generator & structural explainer
-    description: Generate regular expressions from natural language prompts, disassemble pattern structures, test live strings with capture groups, and export production code.
+    description: Generate regex from plain words, test strings live, and export code.
 
   sql-to-orm-converter:
     title: SQL to ORM schema converter
-    description: Convert raw SQL CREATE TABLE DDL statements into Prisma schemas, SQLAlchemy 2.0 models, Drizzle ORM, TypeORM, Go GORM, and TypeScript interfaces.
+    description: Convert SQL CREATE TABLE statements into Prisma, SQLAlchemy or Drizzle models.
 
   mortgage-calculator:
     title: Mortgage calculator
@@ -140,16 +140,16 @@ tools:
     description: Estimate your Google AdSense daily, monthly, and yearly revenue based on pageviews, CTR%, CPC, or RPM across various industry niches.
 
   password-strength-analyser:
-    title: Password strength analyser
+    title: Password Strength Checker — Free
     description: Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
 
   chronometer:
-    title: Chronometer
+    title: 'Chronometer — Online Stopwatch & Timer'
     description: Monitor the duration of a thing. Basically a chronometer with simple chronometer features.
 
   token-generator:
     title: Token generator
-    description: Generate random string with the chars you want, uppercase or lowercase letters, numbers and/or symbols.
+    description: Generate random strings with letters, numbers and symbols.
 
     uppercase: Uppercase (ABC...)
     lowercase: Lowercase (abc...)
@@ -170,7 +170,7 @@ tools:
     description: Generate svg images to use as a placeholder in your applications.
 
   json-to-csv:
-    title: JSON to CSV
+    title: JSON to CSV Converter — Headers Included
     description: Convert JSON to CSV with automatic header detection.
 
   camera-recorder:
@@ -178,11 +178,11 @@ tools:
     description: Take a picture or record a video from your webcam or camera.
 
   keycode-info:
-    title: Keycode info
+    title: Keycode Info — Find Any Key Code
     description: Find the javascript keycode, code, location and modifiers of any pressed key.
 
   emoji-picker:
-    title: Emoji picker
+    title: 'Emoji Picker — Copy & Paste Emojis'
     description: Copy and paste emojis easily and get the unicode and code points value of each emoji.
 
   color-converter:
@@ -190,8 +190,8 @@ tools:
     description: Convert color between the different formats (hex, rgb, hsl and css name)
 
   bcrypt:
-    title: Bcrypt
-    description: Hash and compare text string using bcrypt. Bcrypt is a password-hashing function based on the Blowfish cipher.
+    title: Bcrypt Password Hash Generator — Free
+    description: Hash and compare text with bcrypt, the Blowfish password hash.
 
   crontab-generator:
     title: Crontab generator
@@ -202,7 +202,7 @@ tools:
     description: The list of all HTTP status codes, their name, and their meaning.
 
   sql-prettify:
-    title: SQL prettify and format
+    title: SQL Formatter — Free, No Sign Up
     description: Format and prettify your SQL queries online (it supports various SQL dialects).
 
   benchmark-builder:
@@ -210,16 +210,16 @@ tools:
     description: Easily compare execution time of tasks with this very simple online benchmark builder.
 
   git-memo:
-    title: Git cheatsheet
+    title: Git Cheatsheet — Common Commands
     description: Git is a decentralized version management software. With this cheatsheet, you will have quick access to the most common git commands.
 
   slugify-string:
-    title: Slugify string
+    title: Slugify String — URL-Safe Slugs
     description: Make a string url, filename and id safe.
 
   encryption:
     title: Encrypt / decrypt text
-    description: Encrypt clear text and decrypt ciphertext using crypto algorithms like AES, TripleDES, Rabbit or RC4.
+    description: Encrypt and decrypt text with AES, TripleDES, Rabbit or RC4.
 
   random-port-generator:
     title: Random port generator
@@ -230,8 +230,8 @@ tools:
     description: Prettify your YAML string into a friendly, human-readable format.
 
   eta-calculator:
-    title: ETA calculator
-    description: An ETA (Estimated Time of Arrival) calculator to determine the approximate end time of a task, for example, the end time and duration of a file download.
+    title: 'ETA Calculator — Arrival & End Time'
+    description: Calculate the end time of a task or download from its duration.
 
   roman-numeral-converter:
     title: Roman numeral converter
@@ -243,15 +243,15 @@ tools:
 
   bip39-generator:
     title: BIP39 passphrase generator
-    description: Generate a BIP39 passphrase from an existing or random mnemonic, or get the mnemonic from the passphrase.
+    description: Generate a BIP39 passphrase from a mnemonic, or get the mnemonic back.
 
   base64-file-converter:
     title: Base64 file converter
     description: Convert a string, file, or image into its base64 representation.
 
   list-converter:
-    title: List converter
-    description: This tool can process column-based data and apply various changes (transpose, add prefix and suffix, reverse list, sort list, lowercase values, truncate values) to each row.
+    title: 'List Converter — Sort, Reverse & Format'
+    description: 'Process column data: transpose, sort, reverse, and add prefixes.'
 
   base64-string-converter:
     title: Base64 string encoder/decoder
@@ -263,15 +263,15 @@ tools:
 
   math-evaluator:
     title: Math evaluator
-    description: A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc.
+    description: Evaluate math expressions with functions like sqrt, cos, sin, abs.
 
   json-to-yaml-converter:
     title: JSON to YAML converter
     description: Simply convert JSON to YAML with this online live converter.
 
   url-parser:
-    title: URL parser
-    description: Parse a URL into its separate constituent parts (protocol, origin, params, port, username-password, ...)
+    title: 'URL Parser — Protocol, Params & Parts'
+    description: Parse a URL into protocol, origin, params, port and more.
 
   iban-validator-and-parser:
     title: IBAN validator and parser
@@ -283,7 +283,7 @@ tools:
 
   numeronym-generator:
     title: Numeronym generator
-    description: A numeronym is a word where a number is used to form an abbreviation. For example, "i18n" is a numeronym of "internationalization" where 18 stands for the number of letters between the first i and the last n in the word.
+    description: A numeronym shortens a word with a number, like i18n for internationalization.
 
   case-converter:
     title: Case converter
@@ -291,10 +291,10 @@ tools:
 
   html-entities:
     title: Escape HTML entities
-    description: Escape or unescape HTML entities (replace characters like <,>, &, " and \' with their HTML version)
+    description: Escape or unescape HTML entities like angle brackets and quotes.
 
   json-prettify:
-    title: JSON prettify and format
+    title: JSON Formatter — Free, No Sign Up
     description: Prettify your JSON string into a friendly, human-readable format.
 
   docker-run-to-docker-compose-converter:
@@ -306,16 +306,16 @@ tools:
     description: Find the vendor and manufacturer of a device by its MAC address.
 
   mime-types:
-    title: MIME types
+    title: MIME Types — Extensions Converter
     description: Convert MIME types to file extensions and vice-versa.
 
   toml-to-json:
-    title: TOML to JSON
+    title: TOML to JSON Converter — Free
     description: Parse and convert TOML to JSON.
 
   lorem-ipsum-generator:
     title: Lorem ipsum generator
-    description: Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content
+    description: Generate placeholder text to preview document and typeface layouts.
 
   qrcode-generator:
     title: QR Code generator
@@ -331,7 +331,7 @@ tools:
 
   temperature-converter:
     title: Temperature converter
-    description: Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer.
+    description: 'Convert temperatures: Kelvin, Celsius, Fahrenheit, Rankine and more.'
 
   chmod-calculator:
     title: Chmod calculator
@@ -343,7 +343,7 @@ tools:
 
   html-wysiwyg-editor:
     title: HTML WYSIWYG editor
-    description: Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately.
+    description: Feature-rich WYSIWYG HTML editor that outputs source code instantly.
 
   yaml-to-toml:
     title: YAML to TOML
@@ -351,14 +351,14 @@ tools:
 
   mac-address-generator:
     title: MAC address generator
-    description: Enter the quantity and prefix. MAC addresses will be generated in your chosen case (uppercase or lowercase)
+    description: Generate MAC addresses in bulk, uppercase or lowercase.
 
   json-diff:
-    title: JSON diff
+    title: JSON Diff — Compare JSON Objects
     description: Compare two JSON objects and get the differences between them.
 
   jwt-parser:
-    title: JWT parser
+    title: JWT Decoder — Free, No Sign Up
     description: Parse and decode your JSON Web Token (jwt) and display its content.
 
   date-converter:
@@ -382,11 +382,11 @@ tools:
     description: Generate your own local, non-routable IP addresses for your network according to RFC4193.
 
   hash-text:
-    title: Hash text
-    description: 'Hash a text string using the function you need : MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 or RIPEMD160'
+    title: 'Hash Text Generator — MD5, SHA & SHA256'
+    description: Hash text with MD5, SHA1, SHA256, SHA512, SHA3 or RIPEMD160.
 
   json-to-toml:
-    title: JSON to TOML
+    title: JSON to TOML Converter — Free
     description: Parse and convert JSON to TOML.
 
   device-information:
@@ -395,14 +395,14 @@ tools:
 
   pdf-signature-checker:
     title: PDF signature checker
-    description: Verify the signatures of a PDF file. A signed PDF file contains one or more signatures that may be used to determine whether the contents of the file have been altered since the file was signed.
+    description: Verify PDF signatures to check if file contents were altered.
 
   json-minify:
-    title: JSON minify
+    title: JSON Minifier — Free, No Sign Up
     description: Minify and compress your JSON by removing unnecessary whitespace.
 
   ulid-generator:
-    title: ULID generator
+    title: ULID Generator — Unique IDs Free
     description: Generate random Universally Unique Lexicographically Sortable Identifier (ULID).
 
   string-obfuscator:
@@ -419,15 +419,15 @@ tools:
 
   uuid-generator:
     title: UUIDs generator
-    description: A Universally Unique Identifier (UUID) is a 128-bit number used to identify information in computer systems. The number of possible UUIDs is 16^32, which is 2^128 or about 3.4x10^38 (which is a lot!).
+    description: Generate UUIDs — 128-bit unique IDs for your systems.
 
   ipv4-address-converter:
     title: IPv4 address converter
-    description: Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it.
+    description: Convert an IP address to decimal, binary, hex, or IPv6.
 
   text-statistics:
     title: Text statistics
-    description: Get information about a text, the number of characters, the number of words, its size in bytes, ...
+    description: Count characters, words and bytes in any text, instantly.
 
   text-to-nato-alphabet:
     title: Text to NATO alphabet
@@ -443,10 +443,10 @@ tools:
 
   ipv4-range-expander:
     title: IPv4 range expander
-    description: Given a start and an end IPv4 address, this tool calculates a valid IPv4 subnet along with its CIDR notation.
+    description: Calculate a valid IPv4 subnet and CIDR from a start and end IP.
 
   text-diff:
-    title: Text diff
+    title: Text Diff — Compare Two Texts
     description: Compare two texts and see the differences between them.
 
   otp-generator:
@@ -455,7 +455,7 @@ tools:
 
   url-encoder:
     title: Encode/decode URL-formatted strings
-    description: Encode text to URL-encoded format (also known as "percent-encoded"), or decode from it.
+    description: Encode text to URL format, or decode it back.
 
   text-to-binary:
     title: Text to ASCII binary
@@ -479,7 +479,7 @@ tools:
 
   favicon-generator:
     title: 'Favicon Generator'
-    description: 'Generate all favicon sizes (16x16 to 512x512) and app icons from a single image. Download as ZIP.'
+    description: Generate all favicon sizes and app icons from one image, as a ZIP.
 
   image-compressor:
     title: 'Image Compressor'
@@ -502,12 +502,12 @@ tools:
     description: 'Convert JPG, PNG, or WebP images into a single PDF document. No server uploads.'
 
   json-to-xml:
-    title: 'JSON to XML'
+    title: JSON to XML Converter — Free
     description: 'Convert JSON to XML'
 
   jwt-builder:
-    title: 'JWT Builder & Signer'
-    description: 'Build, sign and decode JSON Web Tokens with custom header, payload and HMAC-SHA256 secret.'
+    title: JWT Generator — Free, No Sign Up
+    description: Build, sign and decode JWTs with custom header, payload and secret.
 
   line-deduplicator:
     title: 'Line Deduplicator'
@@ -519,18 +519,18 @@ tools:
 
   mock-data-generator:
     title: 'Mock Data Generator'
-    description: 'Generate realistic dummy data: names, emails, addresses, UUIDs, dates. Export as JSON or CSV.'
+    description: 'Generate realistic dummy data: names, emails, UUIDs, dates.'
 
   pdf-compress:
-    title: 'Compress PDF'
+    title: Compress PDF — Reduce File Size
     description: 'Reduce PDF file size with adjustable quality. 100% browser-based, no uploads.'
 
   pdf-editor:
-    title: 'PDF Editor'
+    title: PDF Editor Without Login — Free
     description: '100% Free Client-Side PDF Editor. Edit PDF text directly, find & replace text with full Arabic support, load system fonts, add signatures, draw, and redact PDFs securely in your browser.'
 
   pdf-merge:
-    title: 'Merge PDF'
+    title: Merge PDF — Combine Files Into One
     description: 'Merge multiple PDF files into one. 100% client-side - files never leave your browser.'
 
   pdf-ocr:
@@ -542,11 +542,11 @@ tools:
     description: 'Reorder and rotate PDF pages visually. Drag and rearrange pages then download.'
 
   pdf-split:
-    title: 'Split PDF'
+    title: Split PDF — Extract Pages Free
     description: 'Split or extract specific pages from a PDF file. Client-side processing, total privacy.'
 
   pdf-to-image:
-    title: 'PDF to Image'
+    title: PDF to Image — Convert Pages to PNG
     description: 'Convert PDF pages to PNG or JPG images. Download all pages as a ZIP. Client-side only.'
 
   pdf-watermark-tool:
@@ -566,7 +566,7 @@ tools:
     description: 'Find and replace text using regular expressions with live preview and match highlighting.'
 
   regex-tester:
-    title: 'Regex Tester'
+    title: Regex Tester — Test Patterns Live
     description: 'Test your regular expressions with sample text.'
 
   safelink-decoder:
@@ -590,7 +590,7 @@ tools:
     description: 'Convert text to audio with browser-native speech synthesis. Adjust voice, speed, and pitch.'
 
   video-to-gif:
-    title: 'Video to GIF'
+    title: Video to GIF — Convert Clips Free
     description: 'Convert video clips to animated GIF. Set start/end time, size and FPS. Client-side.'
 
   webp-converter:
@@ -602,7 +602,7 @@ tools:
     description: 'Count words, characters, sentences, paragraphs and estimate reading time in real-time.'
 
   xml-to-json:
-    title: 'XML to JSON'
+    title: XML to JSON Converter — Free
     description: 'Convert XML to JSON'
 
   yaml-validator:
