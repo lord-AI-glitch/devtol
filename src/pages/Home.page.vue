@@ -28,14 +28,14 @@ const homeSeoTitle = computed(() => {
   if (locale.value === 'ar') {
     return 'DevTol — أدوات PDF مجانية وخاصة وأدوات المطورين (محلي 100%)';
   }
-  return 'DevTol — Free Private PDF Tools & Developer Toolbox | 100% Client-Side';
+  return 'Free Developer Tools — PDF, JSON, JWT & Crypto | DevTol';
 });
 
 const homeSeoDesc = computed(() => {
   if (locale.value === 'ar') {
     return 'أدوات PDF خاصة ومجانية — تعديل وOCR مع دعم كامل للعربية، إلى جانب الدمج والتقسيم والضغط — ضمن 122 أداة للمطورين (JSON وBase64 وRegex وJWT والتشفير)، كلها تعمل داخل متصفحك. ملفاتك لا تغادر جهازك.';
   }
-  return 'Free private PDF tools — edit, merge, split, compress, OCR with Arabic support — plus JSON, Base64, Regex, JWT and crypto. 122 tools, 100% in your browser; files never leave your device.';
+  return 'Free developer tools — PDF, JSON, JWT and crypto. 122 tools, 100% private in your browser; files never leave your device.';
 });
 
 const homeCanonical = computed(() => {
@@ -179,6 +179,39 @@ const featuredTools = computed(() => {
   ];
   return toolStore.tools.filter(t => featuredPaths.includes(t.path)).slice(0, 6);
 });
+
+// "Compare DevTol to the Alternatives" — the 9 comparison cards.
+// This section previously existed only in the prerendered SEO HTML
+// (scripts/seo-content-templates.js), so crawlers saw it but real users
+// never did: the Vue app mounts over the prerendered markup, and the
+// homepage template had no such section. The data below mirrors the
+// prerender's compareLinks exactly (same slugs, titles and descriptions,
+// EN/AR). Links are plain <a> — not <router-link> — because the /vs/*
+// comparison pages are prerendered static pages, not Vue routes (the
+// router's catch-all would render the 404 page for them).
+const compareHeading = computed(() => locale.value === 'ar' ? 'قارن DevTol بالبدائل' : 'Compare DevTol to the Alternatives');
+const compareIntro = computed(() => locale.value === 'ar'
+  ? 'شوف DevTol بيتقارن إزاي بأشهر الأدوات السحابية — كل المقارنات والبدائل بتشتغل محلياً 100% داخل متصفحك، بدون رفع ملفات وبدون تسجيل.'
+  : 'See how DevTol stacks up against the most popular cloud tools — every alternative runs 100% locally in your browser, with no uploads and no sign-up.');
+const compareReadMore = computed(() => locale.value === 'ar' ? 'اقرأ المقارنة ←' : 'Read the comparison →');
+const compareCards = computed(() => {
+  const isAr = locale.value === 'ar';
+  return [
+    { slug: 'pdf-tools', title: isAr ? 'أدوات PDF المجانية' : 'Free PDF Tools', desc: isAr ? 'ضغط ودمج وتقسيم وتحويل PDF محلياً — 10 أدوات مجانية بلا حدود' : 'Compress, merge, split and convert PDFs locally — 10 free tools, no limits' },
+    { slug: 'vs/ilovepdf', title: 'DevTol vs iLovePDF', desc: isAr ? 'بديل PDF خاص — دمج وتقسيم وضغط محلياً بدون رفع' : 'Private PDF alternative — merge, split & compress locally, no upload' },
+    { slug: 'vs/smallpdf', title: 'DevTol vs Smallpdf', desc: isAr ? 'أدوات PDF مجانية بلا حدود — بدون حد المهمتين في اليوم' : 'Unlimited free PDF tools — no 2-tasks-a-day cap' },
+    { slug: 'vs/cyberchef', title: 'DevTol vs CyberChef', desc: isAr ? 'تشفير وتجزئة وترميز سريع يعمل محلياً بالكامل' : 'Fast client-side crypto, hashing & encoding' },
+    { slug: 'vs/devutils', title: 'DevTol vs DevUtils', desc: isAr ? 'صندوق الأدوات الكامل مجاناً في أي متصفح' : 'The full toolbox, free in any browser' },
+    { slug: 'vs/jwt-io', title: 'DevTol vs JWT.io', desc: isAr ? 'فك تشفير JWT وأدوات مفاتيح خاصة' : 'Private JWT decoder & key tools' },
+    { slug: 'vs/jsonlint', title: 'DevTol vs JSONLint', desc: isAr ? 'منسّق JSON بدون إعلانات — تنسيق ومقارنة وتحويل' : 'Ad-free JSON formatter, diff & converter' },
+    { slug: 'vs/regex101', title: 'DevTol vs Regex101', desc: isAr ? 'اختبار Regex محلياً مع تظليل فوري للنتائج' : 'Client-side regex tester with live highlighting' },
+    { slug: 'vs/base64decode', title: 'DevTol vs Base64Decode.org', desc: isAr ? 'ترميز Base64 خاص — أسرارك لا تغادر متصفحك' : 'Private Base64 encoder — secrets never leave your browser' },
+  ];
+});
+
+function compareHref(slug: string) {
+  return locale.value === 'ar' ? `/ar/${slug}` : `/${slug}`;
+}
 </script>
 
 <template>
@@ -425,6 +458,35 @@ const featuredTools = computed(() => {
     <div class="mt-14 pb-4">
       <AdSenseUnit format="horizontal" min-height="110px" />
     </div>
+
+    <!-- Compare DevTol to the Alternatives (only shown when not actively filtering) -->
+    <section v-if="!searchQuery && activeCategory === 'all'" class="mb-14">
+      <h2 class="mb-2 text-xl text-slate-900 font-bold dark:text-white">
+        {{ compareHeading }}
+      </h2>
+      <p class="mb-6 text-sm text-slate-600 leading-relaxed dark:text-slate-300">
+        {{ compareIntro }}
+      </p>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          v-for="card in compareCards"
+          :key="card.slug"
+          class="shadow-xs flex flex-col justify-between border border-slate-200/80 rounded-2xl bg-white p-5 dark:border-slate-700/60 dark:bg-slate-800/60"
+        >
+          <div>
+            <h3 class="mb-1.5 text-base text-slate-900 font-bold dark:text-white">
+              <a :href="compareHref(card.slug)" class="text-emerald-600 hover:underline dark:text-emerald-400">{{ card.title }}</a>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
+              {{ card.desc }}
+            </p>
+          </div>
+          <div class="mt-3 text-xs">
+            <a :href="compareHref(card.slug)" class="text-indigo-600 font-semibold hover:underline dark:text-indigo-400">{{ compareReadMore }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Editorial Architecture & Standards Knowledge Base -->
     <HomeEditorialGuide />
