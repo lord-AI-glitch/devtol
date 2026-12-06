@@ -231,7 +231,7 @@ tools:
     description: Formate e embeleze JSON prettify and format de forma organizada e
       limpa.
   docker-run-to-docker-compose-converter:
-    title: Conversor de Docker run to Docker compose
+    title: Conversor de Docker run para Docker Compose
     description: Ferramenta online para converter Docker run to Docker compose de
       forma rápida e segura no navegador.
   mac-address-lookup:
@@ -516,3 +516,41 @@ tools:
     title: Formatador de YAML Validator & Formatter
     description: Formate e embeleze YAML Validator & Formatter de forma organizada
       e limpa.
+
+pages:
+  guides:
+    title: Guias de engenharia e arquitetura técnica
+    description: "Guias técnicos aprofundados: segurança JWT, privacidade sem uploads, compressão WebP e padrões de formatação de SQL."
+  deals:
+    title: Ofertas de ferramentas para programadores
+    description: Créditos de nuvem, cupões de infraestrutura e vantagens de produtividade para equipas de engenharia, revistos mensalmente.
+  pdf-tools:
+    title: Ferramentas PDF grátis, 100% locais
+    description: Comprima, una, divida, converta e edite PDFs diretamente no navegador, sem uploads para servidores e sem limites diários.
+  about:
+    title: Sobre a DevTol e padrões editoriais
+    description: Conheça a equipa, a missão, a arquitetura client-side privada e os padrões editoriais E-E-A-T por trás da DevTol.
+  vs/ilovepdf:
+    title: "DevTol vs iLovePDF: ferramentas PDF grátis"
+    description: "Compare a DevTol com o iLovePDF: processe PDFs localmente no navegador com WebAssembly, sem uploads, filas ou limites."
+  vs/smallpdf:
+    title: DevTol vs Smallpdf — PDF sem limites
+    description: "Mude do Smallpdf para a DevTol: compressão, divisão, marca d'água e conversão de PDF ilimitadas e sem assinatura mensal."
+  vs/cyberchef:
+    title: DevTol vs CyberChef — criptografia privada
+    description: "DevTol comparado ao CyberChef: cifra AES/RSA, hash SHA e Bcrypt, análise de JWT e Base64 de graça e direto no navegador."
+  vs/devutils:
+    title: DevTol vs DevUtils — ferramentas grátis
+    description: "Todos os recursos do DevUtils para macOS grátis em qualquer navegador: Windows, Linux, macOS e mobile, sem instalação."
+  vs/jwt-io:
+    title: DevTol vs JWT.io — decodificador de JWT
+    description: Decodifique e inspecione JWTs com geração de chaves RSA/HMAC, verificação de hash e formatação de payload sem telemetria.
+  vs/jsonlint:
+    title: DevTol vs JSONLint — formatador JSON sem ads
+    description: Valide, formate, minifique e compare JSON e converta para TypeScript, SQL, YAML ou CSV na memória do navegador, sem ads.
+  vs/regex101:
+    title: DevTol vs Regex101 — testador de regex local
+    description: Teste expressões regulais localmente com destaque em tempo real, grupos de captura e 122 utilitários de texto e de dados.
+  vs/base64decode:
+    title: DevTol vs Base64Decode — decodificador de Base64
+    description: Codifique e decodifique strings, credenciais e imagens Base64 na memória do navegador, com privacidade e sem servidores.

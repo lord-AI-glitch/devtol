@@ -541,3 +541,41 @@ tools:
     title: YAML Validator & Formatter-Formatierer
     description: Formatieren und verschönern Sie YAML Validator & Formatter übersichtlich
       und sauber.
+
+pages:
+  guides:
+    title: Engineering-Guides für Entwickler & Architektur
+    description: "Ausführliche Engineering-Guides: JWT-Sicherheit, Zero-Knowledge-Datenschutz, WebP-Kompression und SQL-Formatierung."
+  deals:
+    title: Developer-Tools-Angebote — Cloud-Guthaben
+    description: Cloud-Guthaben, Entwickler-Voucher und Produktivitäts-Perks für Engineering-Teams, regelmäßig auf Gültigkeit geprüft.
+  pdf-tools:
+    title: Kostenlose PDF-Tools, 100% lokal im Browser
+    description: PDFs komprimieren, zusammenführen, teilen, konvertieren und bearbeiten — 100% lokal im Browser, ohne Uploads und Limits.
+  about:
+    title: Über DevTol und redaktionelle Standards
+    description: Das Team, die Mission, die private Client-Side-Architektur und die E-E-A-T-Standards hinter den 122 Tools von DevTol.
+  vs/ilovepdf:
+    title: DevTol vs iLovePDF — Kostenlose PDF-Tools
+    description: "DevTol im Vergleich mit iLovePDF: PDFs lokal im Browser mit WebAssembly verarbeiten — ohne Uploads, Warteschlangen, Limits."
+  vs/smallpdf:
+    title: DevTol vs Smallpdf — PDF-Tools ohne Limits
+    description: "Von Smallpdf zu DevTol wechseln: unbegrenzte lokale PDF-Komprimierung, Teilung, Wasserzeichen und Konvertierung ohne Abo."
+  vs/cyberchef:
+    title: DevTol vs CyberChef — Privates Krypto-Toolkit
+    description: "DevTol gegen CyberChef: AES/RSA-Verschlüsselung, SHA- und Bcrypt-Hashes, JWT-Analyse und Base64-Kodierung, komplett lokal."
+  vs/devutils:
+    title: DevTol vs DevUtils — Entwickler-Tools online
+    description: "Alle DevUtils-Funktionen von macOS kostenlos im Browser: Windows, Linux, macOS und mobil, 100% clientseitig ohne Install."
+  vs/jwt-io:
+    title: DevTol vs JWT.io — Lokaler JWT-Decoder
+    description: JWTs lokal decodieren und prüfen, mit RSA/HMAC-Schlüsseln, Hash-Vergleich und Payload-Formatierung ganz ohne Telemetrie.
+  vs/jsonlint:
+    title: DevTol vs JSONLint — JSON-Formatter ohne Ads
+    description: JSON validieren, formatieren, minifizieren und vergleichen, dazu Konvertierung zu TypeScript, SQL, YAML oder CSV im RAM.
+  vs/regex101:
+    title: DevTol vs Regex101 — Regex-Tester lokal
+    description: Reguläre Ausdrücke lokal testen, mit Live-Highlighting, Capture-Gruppen und 122 Text- und Daten-Tools in einer Oberfläche.
+  vs/base64decode:
+    title: DevTol vs Base64Decode — Base64 lokal kodieren
+    description: Base64-Strings, Zugangsdaten und Binärdateien lokal im Browser kodieren und dekodieren — gratis, privat, ohne Uploads.

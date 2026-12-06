@@ -487,3 +487,41 @@ tools:
   yaml-validator:
     title: Форматувальник YAML Validator & Formatter
     description: Форматуйте та впорядковуйте YAML Validator & Formatter чисто та зручно.
+
+pages:
+  guides:
+    title: Інженерні гайди та технічна архітектура
+    description: "Детальні технічні гайди: безпека JWT, приватність без завантажень, стиснення WebP та стандарти форматування SQL-запитів."
+  deals:
+    title: Пропозиції інструментів для розробників
+    description: Кредити хмарних сервісів, ваучери на інфраструктуру та бонуси продуктивності для інженерних команд, щомісячна перевірка.
+  pdf-tools:
+    title: Безкоштовні PDF-інструменти, 100% локально
+    description: Стискайте, об'єднуйте, розрізайте, конвертуйте й редагуйте PDF прямо в браузері, без завантажень і без жодних лімітів.
+  about:
+    title: Про DevTol та редакційні стандарти
+    description: Команда, місія, приватна клієнтська архітектура та редакційні стандарти E-E-A-T, на яких побудовано 122 інструменти.
+  vs/ilovepdf:
+    title: DevTol проти iLovePDF — PDF-інструменти
+    description: "Порівняйте DevTol та iLovePDF: обробляйте PDF локально в браузері через WebAssembly без черг і щоденних обмежень."
+  vs/smallpdf:
+    title: DevTol проти Smallpdf — PDF без лімітів
+    description: "Перейдіть зі Smallpdf на DevTol: необмежене локальне стиснення, розрізання, водяні знаки та конвертація без підписки."
+  vs/cyberchef:
+    title: DevTol проти CyberChef — приватне шифрування
+    description: "DevTol проти CyberChef: шифрування AES/RSA, хеші SHA та Bcrypt, аналіз JWT і Base64 — безкоштовно й повністю локально."
+  vs/devutils:
+    title: DevTol проти DevUtils — інструменти онлайн
+    description: Усі можливості DevUtils для macOS безкоштовно в браузері — Windows, Linux, macOS і мобільні пристрої, без встановлення.
+  vs/jwt-io:
+    title: DevTol проти JWT.io — локальний JWT-декодер
+    description: Декодуйте та аналізуйте JWT з генерацією ключів RSA/HMAC, перевіркою хешів і форматуванням payload без телеметрії.
+  vs/jsonlint:
+    title: DevTol проти JSONLint — форматер без реклами
+    description: Перевіряйте, форматуруйте, мінімізуйте й порівнюйте JSON, конвертуйте в TypeScript, SQL, YAML чи CSV прямо в браузері.
+  vs/regex101:
+    title: DevTol проти Regex101 — тест регулярних виразів
+    description: Тестуйте регулярні вирази локально з миттєвим підсвічуванням, групами захоплення та 122 утилітами для тексту й даних.
+  vs/base64decode:
+    title: DevTol проти Base64Decode — Base64-декодер
+    description: Кодуйте й декодуйте рядки, облікові дані та зображення Base64 просто в пам'яті браузера, без завантаження на сервер.

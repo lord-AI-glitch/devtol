@@ -236,6 +236,21 @@ for (const lang of allLangCodes) {
 
 const enLocale = allLocales.en;
 
+// PR2a: titles and meta descriptions for the fixed and /vs/ pages live in
+// locales/<lang>.yml under `pages:`, keyed by path slug, so the localized
+// variants stop publishing the English literal. English and Arabic keep using
+// the literals in the page tables below; a page with no entry falls back to them.
+function localizedPageSeo(page, lang) {
+  if (lang === 'en' || lang === 'ar') {
+    return null;
+  }
+  const entry = allLocales[lang]?.pages?.[page.pathSlug || page.slug];
+  if (!entry?.title || !entry?.description) {
+    return null;
+  }
+  return entry;
+}
+
 // Parse tools from src/tools/index.ts
 const toolsIndexPath = path.join(rootDir, 'src', 'tools', 'index.ts');
 const toolsIndexContent = fs.readFileSync(toolsIndexPath, 'utf8');
@@ -696,6 +711,7 @@ function generatePrerenderedHtml({
   category,
   faqs = [],
   relatedTools = [],
+  descriptionIsFinal = false,
   lang = 'en',
 }) {
   const securityUnavailable = ['pdf-protect', 'pdf-redact'].includes(pathSlug);
@@ -722,7 +738,9 @@ function generatePrerenderedHtml({
 
   // Localized title & description formatting, clamped to SERP limits
   const fullTitle = buildTitle(title, isEn ? 'en' : lang);
-  const fullDesc = buildDescription(description, isEn ? 'en' : lang);
+  const fullDesc = descriptionIsFinal
+    ? clampText(description, DESC_MAX)
+    : buildDescription(description, isEn ? 'en' : lang);
 
   // Generate complete bidirectional hreflang tags
   const hreflangTags = [
@@ -1211,8 +1229,9 @@ const legalPages = [
 for (const page of legalPages) {
   for (const lang of allLangCodes) {
     const isEn = lang === 'en';
-    const title = (lang === 'ar' && page.titleAr) ? page.titleAr : page.title;
-    const description = (lang === 'ar' && page.descAr) ? page.descAr : page.description;
+    const localized = localizedPageSeo(page, lang);
+    const title = localized ? localized.title : (lang === 'ar' && page.titleAr) ? page.titleAr : page.title;
+    const description = localized ? localized.description : (lang === 'ar' && page.descAr) ? page.descAr : page.description;
 
     // Hubs link out as real <a> in served HTML: /pdf-tools lists its 10 PDF
     // tools, /guides lists the tools its five guides cover (the guides have
@@ -1243,6 +1262,7 @@ for (const page of legalPages) {
       articleHtml: getLegalPageArticleHtml(page.slug, lang),
       category: 'InformationPage',
       relatedTools: hubRelatedTools,
+      descriptionIsFinal: Boolean(localized),
       lang,
     });
 
@@ -1643,8 +1663,9 @@ function buildComparisonArticleHtml(sc, isAr = false) {
 for (const sc of programmaticScenarios) {
   for (const lang of allLangCodes) {
     const isEn = lang === 'en';
-    const title = (lang === 'ar' && sc.titleAr) ? sc.titleAr : sc.title;
-    const description = (lang === 'ar' && sc.descAr) ? sc.descAr : sc.description;
+    const localized = localizedPageSeo(sc, lang);
+    const title = localized ? localized.title : (lang === 'ar' && sc.titleAr) ? sc.titleAr : sc.title;
+    const description = localized ? localized.description : (lang === 'ar' && sc.descAr) ? sc.descAr : sc.description;
     // /vs/ pages link to the corresponding DevTol tool (they previously had
     // zero links in served HTML). Non-vs scenarios have no toolSlug.
     let vsToolCta = '';
@@ -1688,6 +1709,7 @@ for (const sc of programmaticScenarios) {
       articleHtml: compArticle,
       category: 'DeveloperTools',
       faqs: compFaqs,
+      descriptionIsFinal: Boolean(localized),
       lang,
     });
 
