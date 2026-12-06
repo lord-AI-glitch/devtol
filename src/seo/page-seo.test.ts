@@ -59,11 +59,19 @@ describe('PR2a localized page titles and descriptions', () => {
     }
   });
 
+  // PR2b extends the same `pages:` map with the 26 scenario sub-tool pages, so this
+  // checks containment (and uniqueness) instead of an exhaustive key set: a second
+  // `pages:` block in one file makes YAML.parse throw and the prerender silently loses
+  // the whole locale.
   it('declares the same 12 keys in every localized locale', () => {
     for (const lang of localizedLangs) {
       const pages = loadLocale(lang).pages;
       expect(pages, `locales/${lang}.yml has no pages: section`).toBeTypeOf('object');
-      expect(Object.keys(pages ?? {}).sort(), `locales/${lang}.yml pages keys`).toEqual([...pr2aPages].sort());
+      const keys = Object.keys(pages ?? {});
+      expect(new Set(keys).size, `locales/${lang}.yml has duplicate pages keys`).toBe(keys.length);
+      for (const slug of pr2aPages) {
+        expect(keys, `locales/${lang}.yml pages keys`).toContain(slug);
+      }
     }
   });
 

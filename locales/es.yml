@@ -546,3 +546,81 @@ pages:
   vs/base64decode:
     title: DevTol vs Base64Decode — decodificador Base64
     description: Codifica y decodifica texto, credenciales e imágenes Base64 en la memoria del navegador, con privacidad y sin servidores.
+  docker-run-to-compose/nginx:
+    title: Convertir Docker run de Nginx a Compose YML
+    description: Convierte al instante el comando docker run del servidor Nginx en un docker-compose.yml limpio y listo para producción, sin subir nada.
+  docker-run-to-compose/postgres:
+    title: Convertir Docker run de PostgreSQL a Compose
+    description: Convierte un comando docker run de PostgreSQL 16 en un archivo compose listo con volúmenes, contraseña y puerto, en tu navegador.
+  docker-run-to-compose/redis:
+    title: Convertir Docker run de Redis a Compose YML
+    description: Convierte el comando docker run de la caché Redis en un docker-compose.yml de producción con persistencia AOF, 100 % local.
+  docker-run-to-compose/mysql:
+    title: Convertir Docker run de MySQL a Compose YML
+    description: Convierte un comando docker run de MySQL 8.0 en un docker-compose.yml listo para producción con almacenamiento y autenticación.
+  docker-run-to-compose/mongodb:
+    title: Convertir Docker run de MongoDB a Compose
+    description: Convierte el comando docker run de la base de documentos MongoDB en un docker-compose.yml ordenado, sin registro ni subida.
+  docker-run-to-compose/rabbitmq:
+    title: Convertir Docker run de RabbitMQ a Compose
+    description: Convierte un comando docker run del broker RabbitMQ en un docker-compose.yml con los puertos de la consola de gestión incluidos.
+  docker-run-to-compose/wordpress:
+    title: Convertir Docker run de WordPress a Compose
+    description: Convierte el comando docker run de WordPress en un docker-compose.yml de producción enlazado con MySQL o MariaDB, sin subir datos.
+  color-converter/hex-to-rgb:
+    title: Conversor de HEX a RGB — gratis, rápido, privado
+    description: "Convierte códigos de color HEX como #ffffff en valores RGB como rgb(255, 255, 255) al momento, con vista previa y copia CSS."
+  color-converter/rgb-to-hex:
+    title: Conversor de RGB a HEX — gratis, rápido, privado
+    description: "Convierte valores RGB como 255, 255, 255 en códigos HEX limpios como #ffffff al instante, con selector de color interactivo."
+  color-converter/hex-to-hsl:
+    title: "Conversor de HEX a HSL: códigos a notación HSL"
+    description: Convierte colores HEX a formato HSL con actualización de la paleta en vivo y copia del valor CSS listo para tu hoja de estilos.
+  color-converter/rgb-to-hsl:
+    title: "Conversor de RGB a HSL: tono, saturación, luz"
+    description: Convierte valores de color RGB a notación HSL al momento para trabajar los sistemas de diseño y las hojas de estilo CSS.
+  date-converter/unix-timestamp-to-utc:
+    title: Conversor de Unix timestamp a fecha UTC
+    description: "Convierte segundos de la época Unix en una fecha y hora UTC legibles al instante, sin servidor: el cálculo ocurre en tu navegador."
+  date-converter/unix-timestamp-to-iso:
+    title: Conversor de Unix timestamp a ISO 8601
+    description: Convierte marcas de tiempo Unix al formato estándar ISO 8601 de fecha y hora sin pasos intermedios, con vista en UTC y local.
+  date-converter/iso-to-unix-timestamp:
+    title: Conversor de ISO 8601 a Unix timestamp
+    description: Convierte cadenas de fecha ISO 8601 en segundos de la época Unix, con validación inmediata y aviso claro cuando la entrada falla.
+  compress-pdf/100kb:
+    title: Comprimir PDF a 100KB gratis — 100 % local
+    description: Reduce tus PDF a 100KB en línea para solicitudes de empleo, adjuntos de correo y portales oficiales, sin subir nunca el archivo.
+  compress-pdf/200kb:
+    title: Comprimir PDF a 200KB — rápido y privado
+    description: Reduce cualquier PDF a 200KB o menos directamente en tu navegador. Rápido, gratis y seguro, porque ningún archivo sale del equipo.
+  compress-pdf/500kb:
+    title: Comprimir PDF a 500KB — alta calidad
+    description: Deja tus documentos PDF por debajo de 500KB conservando nítidos el texto y las imágenes, sin subir nada a un servidor ajeno.
+  compress-pdf/1mb:
+    title: Comprimir PDF a 1MB — compresión local instantánea
+    description: "Encoge PDF grandes hasta 1MB en un momento, sin límite de tamaño ni muro de pago: todo el proceso ocurre dentro del navegador."
+  merge-pdf/combine-two-pdfs:
+    title: Unir dos PDF en línea — gratis y privado
+    description: Fusiona dos archivos PDF en un solo documento en segundos. Todo se procesa en el navegador, sin almacenar nada en un servidor.
+  merge-pdf/merge-scanned-documents:
+    title: Unir documentos escaneados en un solo PDF
+    description: Reúne páginas escaneadas, recibos y facturas en un único PDF ordenado, de forma local y sin subir tus comprobantes a ningún sitio.
+  pdf-split/extract-pages:
+    title: Extraer páginas de un PDF gratis en línea
+    description: Saca una o varias páginas de tu PDF y guárdalas como un archivo nuevo, sin que el documento original se modifique en absoluto.
+  pdf-split/split-by-range:
+    title: Dividir PDF por rango de páginas — preciso
+    description: Separa PDF grandes en partes más pequeñas según rangos de páginas a tu medida, como 1-5 o 6-10, enteramente en el navegador.
+  pdf-to-image/pdf-to-jpg:
+    title: Convertir PDF a JPG en alta resolución gratis
+    description: Convierte cada página del PDF en imágenes JPG de alta calidad. Descarga una por una o todas juntas en un archivo ZIP.
+  pdf-to-image/pdf-to-png:
+    title: Convertir PDF a PNG transparente gratis
+    description: Convierte documentos PDF en imágenes PNG nítidas y sin pérdida directamente en tu equipo, sin subidas ni recodificación remota.
+  images-to-pdf/jpg-to-pdf:
+    title: Convertir JPG a PDF — agrupa tus fotos
+    description: Convierte fotos JPG en un PDF limpio y compacto. Reordena las páginas y ajusta los márgenes antes de descargar el resultado.
+  images-to-pdf/png-to-pdf:
+    title: Convertir PNG a PDF en alta calidad
+    description: Convierte gráficos e ilustraciones PNG sin pérdida en documentos PDF profesionales en el momento, sin salir del navegador.

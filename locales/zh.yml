@@ -489,3 +489,81 @@ pages:
   vs/base64decode:
     title: DevTol 对比 Base64Decode：免费编解码
     description: 直接在浏览器中编码与解码 Base64 字符串、账号凭据与二进制图片，支持文件与文本两种输入，隐私安全、完全免费，数据不经过任何服务器。
+  docker-run-to-compose/nginx:
+    title: Nginx docker run 转 Compose
+    description: 把 Nginx 网站服务器的 docker run 命令转换成整洁、可直接上线的 docker-compose.yml 文件，全程在浏览器本地完成，不需要上传任何内容。
+  docker-run-to-compose/postgres:
+    title: PostgreSQL docker run 转 Compose
+    description: 将 PostgreSQL 16 的 docker run 命令转换成已经配好数据卷、开箱即用的 compose 配置文件，省去手写与反复调试的时间。
+  docker-run-to-compose/redis:
+    title: Redis docker run 转 Compose
+    description: 把 Redis 缓存的 docker run 命令转换成可用于生产环境的 docker-compose.yml，并带上 AOF 持久化与常用参数设置。
+  docker-run-to-compose/mysql:
+    title: MySQL docker run 转 Compose
+    description: 将 MySQL 8.0 数据库的 docker run 命令转换成生产可用的 docker-compose.yml，存储卷与身份验证都替你配置妥当。
+  docker-run-to-compose/mongodb:
+    title: MongoDB docker run 转 Compose
+    description: 把 MongoDB 文档数据库的 docker run 命令转换成干净规范的 docker-compose.yml 文件，处理过程完全在本机浏览器内进行。
+  docker-run-to-compose/rabbitmq:
+    title: RabbitMQ docker run 转 Compose
+    description: 将 RabbitMQ 消息队列的 docker run 命令转换成 docker-compose.yml，并自动包含管理界面所需的端口映射配置。
+  docker-run-to-compose/wordpress:
+    title: WordPress docker run 转 Compose
+    description: 把 WordPress 的 docker run 命令转换成生产级 docker-compose.yml，并连接好 MySQL 或 MariaDB 数据库，无需手工改写。
+  color-converter/hex-to-rgb:
+    title: HEX 转 RGB 颜色转换工具
+    description: "把 #ffffff 这样的 HEX 色值快速转换成 rgb(255, 255, 255) 形式的 RGB 数值，配有实时预览与可一键复制的 CSS 代码。"
+  color-converter/rgb-to-hex:
+    title: RGB 转 HEX 颜色转换工具
+    description: "把 255, 255, 255 这样的 RGB 数值转换成干净的 HEX 颜色代码如 #ffffff，并提供可拖动取色的交互式颜色选择器。"
+  color-converter/hex-to-hsl:
+    title: HEX 转 HSL：色值换成 HSL 写法
+    description: 将 HEX 颜色转换成 HSL 格式，调色板会随着你的输入实时更新，生成的 CSS 值可以直接复制进样式表，无需刷新页面。
+  color-converter/rgb-to-hsl:
+    title: RGB 转 HSL：色相、饱和度与明度
+    description: 把 RGB 数值即时转换为 HSL 写法，方便你在 CSS 样式表中建立一套统一、易维护的界面色彩体系，减少反复调试配色的时间。
+  date-converter/unix-timestamp-to-utc:
+    title: Unix 时间戳转 UTC 日期
+    description: 把 Unix 纪元秒转换成易读的 UTC 日期与时间，全部计算都在浏览器内存中完成，请求不会经过任何服务器，打开页面即可使用。
+  date-converter/unix-timestamp-to-iso:
+    title: Unix 时间戳转 ISO 8601
+    description: 将 Unix 时间戳瞬间转换成标准的 ISO 8601 日期时间格式，边输入边校验结果，出现错误会立刻给出明确提示，不用安装客户端。
+  date-converter/iso-to-unix-timestamp:
+    title: ISO 8601 转 Unix 时间戳
+    description: 把 ISO 8601 日期字符串转换成 Unix 纪元秒，附带即时格式校验，输入不符合规范时会给出清楚的说明文字，省去人工排查的时间。
+  compress-pdf/100kb:
+    title: PDF 压缩到 100 KB，本地处理
+    description: 在线把 PDF 压到 100 KB，适合投递简历、邮件附件与政务办事系统，文件不需要上传到服务器，隐私更有保障，处理完即可下载。
+  compress-pdf/200kb:
+    title: PDF 压缩到 200 KB，快速私密
+    description: 在浏览器里把任意 PDF 压到 200 KB 以内。速度快、免费且安全，你的文件自始至终都不会离开这台设备，也不会被保存到任何服务器。
+  compress-pdf/500kb:
+    title: PDF 压缩到 500 KB，高清画质
+    description: 把 PDF 文档压到 500 KB 以下，同时让文字与图片保持清晰锐利，不会把任何内容发送给第三方服务器，适合合同与作品集投递。
+  compress-pdf/1mb:
+    title: PDF 压缩到 1 MB，即时本地压缩
+    description: 把体积很大的 PDF 文档压到 1 MB 左右，既不设置文件大小上限，也没有隐藏付费，处理全程留在你的浏览器里，不必注册解锁。
+  merge-pdf/combine-two-pdfs:
+    title: 在线合并两个 PDF，免费
+    description: 几秒之内把两个 PDF 合并成一份完整文档，合并顺序完全由你决定，全部在你的浏览器本地完成，服务器不会存储你的任何文件。
+  merge-pdf/merge-scanned-documents:
+    title: 把扫描件合并成一个 PDF
+    description: 将扫描的页面、收据与发票整理成一份顺序清晰、体量合适的 PDF 文档，无需事先把文件上传到网络，随时还能重新调整页面顺序。
+  pdf-split/extract-pages:
+    title: 从 PDF 中提取页面，免费
+    description: 选择 PDF 中的一页或多页，把它们另存为一份全新的文件，操作快速、免费，并且完全在浏览器本地完成，原文不会被上传到服务器。
+  pdf-split/split-by-range:
+    title: 按页码范围拆分 PDF 文档
+    description: 以你自定义的页码区间（例如 1-5、6-10）为依据，把大型 PDF 拆分成若干个小文件，拆分与下载都在本地完成，不经过任何服务器。
+  pdf-to-image/pdf-to-jpg:
+    title: PDF 转 JPG 高清图，免费
+    description: 把 PDF 的每一页都转换成高质量的 JPG 图片，可以单张下载，也可以一次性打包成一个 ZIP 压缩文件，转换全程在本地完成。
+  pdf-to-image/pdf-to-png:
+    title: PDF 转透明背景 PNG
+    description: 在浏览器本地把 PDF 转换成清晰无损的 PNG 图片，背景透明效果可自定义，不需要把文件上传到任何服务器，转好即可下载。
+  images-to-pdf/jpg-to-pdf:
+    title: JPG 转 PDF，免费合并照片
+    description: 把 JPG 照片转换成整洁紧凑的 PDF 文档，你可以在下载前调整页面顺序、方向与页边距，得到一份满意的多页排版效果，全程无需注册。
+  images-to-pdf/png-to-pdf:
+    title: PNG 转高质量 PDF
+    description: 把无损的 PNG 图形与插画即时转换成专业的 PDF 文档，转换过程全部在你的浏览器中完成，图像细节与色彩都不会有任何损失。

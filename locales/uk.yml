@@ -525,3 +525,81 @@ pages:
   vs/base64decode:
     title: DevTol проти Base64Decode — Base64-декодер
     description: Кодуйте й декодуйте рядки, облікові дані та зображення Base64 просто в пам'яті браузера, без завантаження на сервер.
+  docker-run-to-compose/nginx:
+    title: Конвертує docker run Nginx у Compose
+    description: Перетворіть команду docker run для вебсервера Nginx на охайний файл docker-compose.yml, готовий до продакшену, у браузері.
+  docker-run-to-compose/postgres:
+    title: Конвертує docker run PostgreSQL у Compose
+    description: Отримайте готовий файл compose з налаштованими томами з команди docker run для PostgreSQL 16, без ручного редагування.
+  docker-run-to-compose/redis:
+    title: Конвертує docker run Redis у Compose
+    description: Перетворіть команду docker run для кешу Redis на готовий до продакшену docker-compose.yml зі збереженням AOF.
+  docker-run-to-compose/mysql:
+    title: Конвертує docker run MySQL у Compose
+    description: Перетворіть команду docker run для бази MySQL 8.0 на робочий docker-compose.yml із томами та налаштуванням доступу.
+  docker-run-to-compose/mongodb:
+    title: Конвертує docker run MongoDB у Compose
+    description: Зробіть із команди docker run для MongoDB чистий docker-compose.yml для документної бази, без жодного завантаження файлів.
+  docker-run-to-compose/rabbitmq:
+    title: Конвертує docker run RabbitMQ у Compose
+    description: Перетворіть команду docker run для брокера RabbitMQ на docker-compose.yml із портами панелі керування.
+  docker-run-to-compose/wordpress:
+    title: Конвертує docker run WordPress у Compose
+    description: Перетворіть команду docker run для WordPress на готовий compose для продакшену з підключенням до MySQL або MariaDB.
+  color-converter/hex-to-rgb:
+    title: Конвертер HEX у RGB — безкоштовно
+    description: "Перетворюйте HEX-коди на кшталт #ffffff на значення RGB на кшталт rgb(255, 255, 255) із живим переглядом і CSS."
+  color-converter/rgb-to-hex:
+    title: Конвертер RGB у HEX — безкоштовно
+    description: "Перетворюйте значення RGB на кшталт 255, 255, 255 на чисті HEX-коди на кшталт #ffffff з інтерактивним пікапером."
+  color-converter/hex-to-hsl:
+    title: Конвертер HEX у HSL без реєстрації
+    description: Перетворюйте HEX-кольори на формат HSL із палітрою, що оновлюється на льоту, та готовим значенням CSS для стилю.
+  color-converter/rgb-to-hsl:
+    title: Конвертер RGB у HSL за секунди
+    description: Перетворюйте значення RGB на запис HSL миттєво, щоб побудувати систему кольорів у ваших таблицях стилів CSS.
+  date-converter/unix-timestamp-to-utc:
+    title: Конвертер Unix на дату UTC
+    description: Перетворюйте секунди від епохи Unix на зрозумілі дату й час UTC; обчислення відбувається в памʼяті браузера.
+  date-converter/unix-timestamp-to-iso:
+    title: Конвертер Unix на ISO 8601
+    description: Перетворюйте Unix-мітки часу на стандартний формат дати й часу ISO 8601 миттєво, із перевіркою під час введення.
+  date-converter/iso-to-unix-timestamp:
+    title: Конвертер ISO 8601 на Unix
+    description: Перетворюйте рядки дати ISO 8601 на секунди від епохи Unix із миттєвою валідацією і зрозумілим повідомленням про помилку.
+  compress-pdf/100kb:
+    title: Стисніть PDF до 100 КБ безкоштовно
+    description: Зменшуйте PDF-файли до 100 КБ в інтернеті для резюме, вкладень і державних порталів — без жодного завантаження файлу.
+  compress-pdf/200kb:
+    title: Стисніть PDF до 200 КБ безкоштовно
+    description: Отримайте будь-який PDF менше 200 КБ прямо у браузері. Швидко, безкоштовно й безпечно; файли нікуди не надсилаються.
+  compress-pdf/500kb:
+    title: Стисніть PDF до 500 КБ без втрат
+    description: Зменшіть PDF-документи до 500 КБ, зберігаючи чіткий текст і зображення, без надсилання на сторонні сервери.
+  compress-pdf/1mb:
+    title: Стисніть PDF до 1 МБ миттєво
+    description: Зменшуйте великі PDF-документи до 1 МБ без обмежень розміру та платних розблокувань — усе обробляється локально.
+  merge-pdf/combine-two-pdfs:
+    title: Обʼєднайте два PDF безкоштовно
+    description: Злийте два PDF-файли в один документ за кілька секунд. Повністю у браузері, без будь-якого зберігання на сервері.
+  merge-pdf/merge-scanned-documents:
+    title: Обʼєднайте скани в один PDF
+    description: Зʼєднайте скановані сторінки, квитанції та рахунки-фактури в один акуратний PDF-файл, нічого не завантажуючи.
+  pdf-split/extract-pages:
+    title: Виділіть сторінки з PDF
+    description: Виберіть одну або кілька сторінок PDF і збережіть їх як окремий новий файл, швидко та без завантаження на сервер.
+  pdf-split/split-by-range:
+    title: Розділіть PDF за діапазоном сторінок
+    description: Поділіть великий PDF-документ на менші частини за власними діапазонами, наприклад 1-5 та 6-10, без сервера.
+  pdf-to-image/pdf-to-jpg:
+    title: Конвертуйте PDF на JPG у високій якості
+    description: Перетворюйте кожну сторінку PDF на якісні зображення JPG і завантажуйте окремо або всі одразу в архіві ZIP.
+  pdf-to-image/pdf-to-png:
+    title: Конвертуйте PDF на прозорий PNG
+    description: Отримайте чіткі PNG без втрат просто з PDF у браузері — завантажувати нікуди нічого не потрібно.
+  images-to-pdf/jpg-to-pdf:
+    title: Конвертуйте JPG у PDF безкоштовно
+    description: "Перетворіть фотографії JPG на охайний і компактний PDF: змінюйте порядок сторінок і поля перед завантаженням."
+  images-to-pdf/png-to-pdf:
+    title: Конвертуйте PNG у якісний PDF
+    description: Перетворюйте PNG-графіку та ілюстрації без втрат на професійні PDF-документи миттєво і повністю у браузері.

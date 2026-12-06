@@ -579,3 +579,81 @@ pages:
   vs/base64decode:
     title: DevTol vs Base64Decode — Base64 lokal kodieren
     description: Base64-Strings, Zugangsdaten und Binärdateien lokal im Browser kodieren und dekodieren — gratis, privat, ohne Uploads.
+  docker-run-to-compose/nginx:
+    title: Docker run für Nginx in Compose umwandeln
+    description: Das Docker-run-Kommando des Nginx-Webservers sofort in eine saubere, produktionsreife docker-compose.yml umwandeln — lokal im Browser.
+  docker-run-to-compose/postgres:
+    title: Docker run für PostgreSQL in Compose umwandeln
+    description: Ein Docker-run-Kommando für PostgreSQL 16 in eine fertige Compose-Datei mit Volumes, Passwort und Port umwandeln, ohne Upload auf einen Server.
+  docker-run-to-compose/redis:
+    title: Docker run für Redis in Compose umwandeln
+    description: Das Docker-run-Kommando des Redis-Caches in eine produktionsreife docker-compose.yml mit AOF-Persistenz umwandeln — 100 % clientseitig.
+  docker-run-to-compose/mysql:
+    title: Docker run für MySQL in Compose umwandeln
+    description: Ein Docker-run-Kommando für MySQL 8.0 in eine produktionsreife docker-compose.yml mit Storage und Auth umwandeln, direkt im Browser.
+  docker-run-to-compose/mongodb:
+    title: Docker run für MongoDB in Compose umwandeln
+    description: Das Docker-run-Kommando der MongoDB-Dokumentendatenbank in eine saubere docker-compose.yml umwandeln — ohne Upload, ohne Anmeldung.
+  docker-run-to-compose/rabbitmq:
+    title: Docker run für RabbitMQ in Compose umwandeln
+    description: Ein Docker-run-Kommando des RabbitMQ-Brokers in eine fertige docker-compose.yml mit Management-UI-Ports umwandeln, lokal im Browser.
+  docker-run-to-compose/wordpress:
+    title: Docker run für WordPress in Compose umwandeln
+    description: Das Docker-run-Kommando von WordPress in eine produktionsreife docker-compose.yml mit MySQL- oder MariaDB-Verbindung umwandeln.
+  color-converter/hex-to-rgb:
+    title: HEX in RGB umwandeln — kostenlos und privat
+    description: "HEX-Farbcodes wie #ffffff sofort in RGB-Werte wie rgb(255, 255, 255) umwandeln, mit Live-Vorschau und Copy-Funktion für CSS."
+  color-converter/rgb-to-hex:
+    title: RGB in HEX umwandeln — kostenlos und privat
+    description: "RGB-Werte wie 255, 255, 255 sofort in saubere HEX-Codes wie #ffffff umwandeln, mit interaktivem Farbwähler direkt im Browser."
+  color-converter/hex-to-hsl:
+    title: HEX in HSL umwandeln — Farbcodes als HSL
+    description: HEX-Farben in HSL-Schreibweise umwandeln, mit Live-Palette und einem Klick den fertigen CSS-Wert kopieren — ganz ohne Upload.
+  color-converter/rgb-to-hsl:
+    title: RGB in HSL umwandeln — Farbton, Sättigung, Licht
+    description: RGB-Farbwerte sofort in HSL umrechnen, damit Design-Systeme und Stylesheets mit Farbton, Sättigung und Helligkeit weiterarbeiten.
+  date-converter/unix-timestamp-to-utc:
+    title: Unix-Timestamp in UTC-Datum umwandeln
+    description: Unix-Epokensekunden sofort in ein lesbares UTC-Datum mit Uhrzeit umwandeln — ohne Server, die Berechnung läuft im Browser-RAM.
+  date-converter/unix-timestamp-to-iso:
+    title: Unix-Timestamp in ISO 8601 umwandeln
+    description: Unix-Zeitstempel ohne Umweg in das Standard-ISO-8601-Datetime-Format umwandeln, mit Vorschau in UTC und lokaler Zeitzone.
+  date-converter/iso-to-unix-timestamp:
+    title: ISO 8601 in Unix-Timestamp umwandeln
+    description: ISO-8601-Datetime-Strings in Unix-Epokensekunden umrechnen, mit sofortiger Validierung und Fehlerhinweis bei ungültiger Eingabe.
+  compress-pdf/100kb:
+    title: PDF auf 100KB komprimieren — lokal im Browser
+    description: PDF-Dateien online auf 100KB schrumpfen, für Bewerbungen, E-Mail-Anhänge und Behördenportale — ohne dass die Dateien irgendwo hochgeladen werden.
+  compress-pdf/200kb:
+    title: PDF auf 200KB komprimieren — schnell und privat
+    description: Jede PDF auf 200KB oder weniger reduzieren, direkt im Browser. Schnell, kostenlos und sicher, weil keine Datei den Rechner verlässt.
+  compress-pdf/500kb:
+    title: PDF auf 500KB komprimieren — hohe Qualität
+    description: PDF-Dokumente unter 500KB bringen und dabei Text und Bilder gestochen scharf halten, ganz ohne Upload auf einen fremden Server.
+  compress-pdf/1mb:
+    title: PDF auf 1MB komprimieren — lokale Sofortkomprimierung
+    description: Große PDF-Dokumente sofort auf 1MB verkleinern, ohne Größenlimit und ohne Bezahlschranke — die Verarbeitung passiert im Browser.
+  merge-pdf/combine-two-pdfs:
+    title: Zwei PDFs zusammenführen — kostenlos und privat
+    description: Zwei PDF-Dateien in Sekunden zu einem Dokument verbinden. 100 % clientseitig, ohne Zwischenablage auf einem Server.
+  merge-pdf/merge-scanned-documents:
+    title: Scans zu einer PDF zusammenführen
+    description: Eingescannte Seiten, Belege und Rechnungen in einem einzigen aufgeräumten PDF bündeln — lokal im Browser, ohne Upload der Belege.
+  pdf-split/extract-pages:
+    title: Seiten aus einer PDF extrahieren
+    description: Einzelne oder mehrere Seiten aus einer PDF herauslösen und als neue Datei speichern, ohne dass das Original verändert wird.
+  pdf-split/split-by-range:
+    title: PDF nach Seitenbereich teilen — präzise
+    description: Große PDF-Dokumente in kleinere Teile aufteilen, nach frei wählbaren Seitenbereichen wie 1-5 oder 6-10, komplett im Browser.
+  pdf-to-image/pdf-to-jpg:
+    title: PDF in JPG mit hoher Auflösung umwandeln
+    description: Jede PDF-Seite in ein JPG-Bild in hoher Qualität umwandeln. Einzelne Bilder oder alle zusammen als ZIP herunterladen.
+  pdf-to-image/pdf-to-png:
+    title: PDF in transparentes PNG umwandeln
+    description: PDF-Dokumente lokal in scharfe, verlustfreie PNG-Bilder umwandeln — ohne Upload und ohne Neukodierung auf einem Server.
+  images-to-pdf/jpg-to-pdf:
+    title: JPG in PDF umwandeln — Fotos bündeln
+    description: JPG-Fotos in ein sauberes, kompaktes PDF umwandeln. Seiten umsortieren und Ränder einstellen, bevor die Datei fertig ist.
+  images-to-pdf/png-to-pdf:
+    title: PNG in PDF umwandeln — verlustfrei
+    description: Verlustfreie PNG-Grafiken und Illustrationen sofort in ein professionelles PDF-Dokument umwandeln, direkt im Browser.

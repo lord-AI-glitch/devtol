@@ -232,8 +232,8 @@ tools:
       limpa.
   docker-run-to-docker-compose-converter:
     title: Conversor de Docker run para Docker Compose
-    description: Ferramenta online para converter Docker run to Docker compose de
-      forma rápida e segura no navegador.
+    description: Ferramenta online para converter Docker run para Docker Compose
+      de forma rápida e segura no navegador.
   mac-address-lookup:
     title: Ferramenta MAC address lookup
     description: Utilitário profissional de MAC address lookup para desenvolvedores
@@ -554,3 +554,81 @@ pages:
   vs/base64decode:
     title: DevTol vs Base64Decode — decodificador de Base64
     description: Codifique e decodifique strings, credenciais e imagens Base64 na memória do navegador, com privacidade e sem servidores.
+  docker-run-to-compose/nginx:
+    title: Converter Nginx docker run para Compose
+    description: Converta o comando docker run do servidor web Nginx em um docker-compose.yml limpo e pronto para produção, tudo no navegador.
+  docker-run-to-compose/postgres:
+    title: Converter PostgreSQL docker run para Compose
+    description: Transforme um comando docker run do PostgreSQL 16 em um arquivo compose já pronto, com os volumes configurados para você.
+  docker-run-to-compose/redis:
+    title: Converter Redis docker run para Compose
+    description: Converta o comando docker run do cache Redis em um docker-compose.yml pronto para produção com persistência AOF ativada.
+  docker-run-to-compose/mysql:
+    title: Converter MySQL docker run para Compose
+    description: Converta o comando docker run do banco MySQL 8.0 em um docker-compose.yml de produção com armazenamento e autenticação.
+  docker-run-to-compose/mongodb:
+    title: Converter MongoDB docker run para Compose
+    description: Transforme o comando docker run do banco de documentos MongoDB em um docker-compose.yml limpo, sem enviar nenhum arquivo.
+  docker-run-to-compose/rabbitmq:
+    title: Converter RabbitMQ docker run para Compose
+    description: Converta o comando docker run do broker de mensagens RabbitMQ em um docker-compose.yml já com as portas do painel.
+  docker-run-to-compose/wordpress:
+    title: Converter WordPress docker run para Compose
+    description: Converta o comando docker run do WordPress em um docker-compose.yml de produção ligado ao MySQL ou MariaDB, sem upload.
+  color-converter/hex-to-rgb:
+    title: Conversor de HEX para RGB, grátis
+    description: "Converta códigos HEX como #ffffff em valores RGB como rgb(255, 255, 255) com prévia ao vivo e CSS pronto para copiar."
+  color-converter/rgb-to-hex:
+    title: Conversor de RGB para HEX, grátis
+    description: "Converta valores RGB como 255, 255, 255 em códigos HEX limpos como #ffffff com um seletor de cores interativo."
+  color-converter/hex-to-hsl:
+    title: Conversor de HEX para HSL, sem cadastro
+    description: Converta cores HEX para o formato HSL com paleta atualizada ao vivo e o valor CSS pronto para a folha de estilos.
+  color-converter/rgb-to-hsl:
+    title: Conversor de RGB para HSL em segundos
+    description: Converta valores RGB em notação HSL na hora para montar o sistema de cores da sua folha de estilos CSS.
+  date-converter/unix-timestamp-to-utc:
+    title: Conversor de Unix para data UTC
+    description: "Converta segundos da época Unix em data e hora UTC legíveis, sem servidor: o cálculo acontece na memória do navegador."
+  date-converter/unix-timestamp-to-iso:
+    title: Conversor de Unix para ISO 8601
+    description: Converta timestamps Unix para o formato padrão ISO 8601 de data e hora instantaneamente, com validação enquanto digita.
+  date-converter/iso-to-unix-timestamp:
+    title: Conversor de ISO 8601 para Unix
+    description: Converta uma string de data ISO 8601 em segundos da época Unix, com validação imediata e mensagem clara em caso de erro.
+  compress-pdf/100kb:
+    title: Comprimir PDF para 100 KB, tudo local
+    description: Reduza seus arquivos PDF a 100 KB online para currículos, anexos e portais de governo sem enviar nenhum arquivo.
+  compress-pdf/200kb:
+    title: Comprimir PDF para 200 KB, rápido
+    description: Faça qualquer PDF ficar abaixo de 200 KB direto no seu navegador. Rápido, gratuito e seguro, nenhum arquivo sai da máquina.
+  compress-pdf/500kb:
+    title: Comprimir PDF para 500 KB com qualidade
+    description: Traga seus documentos PDF para menos de 500 KB mantendo texto e imagens nítidos, sem enviar nada a servidores externos.
+  compress-pdf/1mb:
+    title: Comprimir PDF para 1 MB sem cadastro
+    description: "Encolha documentos PDF grandes até 1 MB sem limite de tamanho e sem bloqueio pago: todo o processamento fica local."
+  merge-pdf/combine-two-pdfs:
+    title: Juntar dois PDFs online, grátis
+    description: Una dois arquivos PDF em um único documento em segundos. Tudo roda no navegador, sem armazenar nada em servidor.
+  merge-pdf/merge-scanned-documents:
+    title: Juntar documentos escaneados em um PDF
+    description: Combine páginas escaneadas, recibos e faturas em um único PDF organizado, sem enviar os arquivos para um servidor.
+  pdf-split/extract-pages:
+    title: Extrair páginas de um PDF grátis
+    description: Selecione uma ou várias páginas do seu PDF e salve o recorte como um arquivo novo, de forma rápida e sem upload.
+  pdf-split/split-by-range:
+    title: Dividir PDF por faixa de páginas
+    description: Separe documentos PDF grandes em partes menores por intervalos personalizados, como 1-5 e 6-10, sem usar nenhum servidor.
+  pdf-to-image/pdf-to-jpg:
+    title: Converter PDF em JPG em alta resolução
+    description: Converta cada página do seu PDF em imagens JPG de alta qualidade e baixe uma por uma ou todas juntas em um ZIP.
+  pdf-to-image/pdf-to-png:
+    title: Converter PDF em PNG sem fundo
+    description: Transforme as páginas do PDF em imagens PNG nítidas e sem perdas, direto no navegador, sem enviar arquivos.
+  images-to-pdf/jpg-to-pdf:
+    title: Converter JPG em PDF grátis
+    description: Transforme fotos JPG em um PDF limpo e compacto, com páginas reordenáveis e margens ajustáveis antes de baixar.
+  images-to-pdf/png-to-pdf:
+    title: Converter PNG em PDF de alta qualidade
+    description: Transforme artes e ilustrações PNG sem perdas em documentos PDF profissionais na hora, sem enviar nada a um servidor.
