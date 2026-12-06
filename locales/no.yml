@@ -511,3 +511,41 @@ tools:
   yaml-validator:
     title: YAML Validator & Formatter-formaterer
     description: Formater og gjør YAML Validator & Formatter oversiktlig og ren.
+
+pages:
+  guides:
+    title: Utviklerguider og teknisk arkitektur
+    description: "Grundige tekniske guider: JWT-sikkerhet, personvern uten opplastinger, WebP-komprimering og standarder for SQL-format."
+  deals:
+    title: Tilbud for utviklere – skykreditt og goder
+    description: Skykreditt, verktøykuponger og produktivitetsfordeler for utviklerteam, sjekket og oppdatert hver eneste måned.
+  pdf-tools:
+    title: Gratis PDF-verktøy, 100 % lokalt
+    description: Komprimer, slå sammen, del, konverter og rediger PDF-filer lokalt i nettleseren, helt uten opplastinger eller grenser.
+  about:
+    title: Om DevTol og redaksjonelle standarder
+    description: Teamet, misjonen, den private klientarkitekturen og redaksjonelle E-E-A-T-standarder bak DevTols 122 utviklerverktøy.
+  vs/ilovepdf:
+    title: DevTol vs iLovePDF – gratis PDF-verktøy
+    description: "Sammenlign DevTol og iLovePDF: behandle PDF-filer lokalt i nettleseren med WebAssembly, uten kø eller daglige grenser."
+  vs/smallpdf:
+    title: DevTol vs Smallpdf – PDF uten grenser
+    description: "Bytt fra Smallpdf til DevTol: ubegrenset lokal PDF-komprimering, deling, vannmerking og konvertering uten abonnement."
+  vs/cyberchef:
+    title: DevTol vs CyberChef – krypto uten opplasting
+    description: "DevTol mot CyberChef: AES/RSA-kryptering, SHA- og Bcrypt-hashing, JWT-analyse og Base64-koding, gratis og helt lokalt."
+  vs/devutils:
+    title: DevTol vs DevUtils – gratis utviklerverktøy
+    description: Alle DevUtils-funksjonene for macOS gratis i nettleseren – Windows, Linux, macOS og mobil, helt uten installasjon.
+  vs/jwt-io:
+    title: DevTol vs JWT.io – lokal JWT-dekoder
+    description: Dekod og undersøk JWT-er med RSA/HMAC-nøkler, hash-kontroll og payload-formatering, helt uten telemetri eller server.
+  vs/jsonlint:
+    title: DevTol vs JSONLint – annonserfri formatter
+    description: Valider, formater, minimer og sammenlign JSON og konverter til TypeScript, SQL, YAML eller CSV lokalt i nettleseren.
+  vs/regex101:
+    title: DevTol vs Regex101 – lokal regex-tester
+    description: Test regulære uttrykk lokalt med direkte utheving, capture-grupper og 122 verktøy for tekst og data i ett grensesnitt.
+  vs/base64decode:
+    title: DevTol vs Base64Decode – gratis Base64
+    description: Kod og dekod Base64-strenger, legitimasjon og binære filer lokalt i nettleseren, uten opplastinger til noen server.

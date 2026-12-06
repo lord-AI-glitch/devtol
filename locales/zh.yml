@@ -451,3 +451,41 @@ tools:
   yaml-validator:
     title: YAML Validator & Formatter 格式化美化工具
     description: 格式化并整理 YAML Validator & Formatter 结构，清晰易读。
+
+pages:
+  guides:
+    title: 开发者工程指南与技术架构
+    description: 深入的技术工程指南：JWT 令牌安全、零上传隐私架构、WebP 压缩算法与 SQL 格式化规范，覆盖前端与后端的常见场景。
+  deals:
+    title: 开发者工具优惠与云额度礼包
+    description: 汇总面向工程团队的云服务商额度、基础设施代金券与效率工具福利，所有链接都指向官方领取页面，并每月人工核对有效期与使用条件。
+  pdf-tools:
+    title: 免费在线 PDF 工具，100% 本地处理
+    description: 在浏览器本地完成 PDF 压缩、合并、拆分、旋转、转换与编辑，零上传、无任务数量限制，充分保护您的合同、简历与技术文档隐私。
+  about:
+    title: 关于 DevTol 与内容编辑标准
+    description: 了解 DevTol 的工程团队、产品使命、以隐私为先的客户端架构，以及我们在 122 款工具内容上遵循的 E-E-A-T 编辑标准。
+  vs/ilovepdf:
+    title: DevTol 对比 iLovePDF：免费 PDF 工具
+    description: 对比 DevTol 与 iLovePDF：借助 WebAssembly 在浏览器本地处理 PDF，无需上传文件，没有排队与每日次数限制。
+  vs/smallpdf:
+    title: DevTol 对比 Smallpdf：PDF 无限制
+    description: 从 Smallpdf 换到 DevTol：无限次本地压缩、拆分、添加水印与格式转换 PDF，无需订阅，也不限制文件大小。
+  vs/cyberchef:
+    title: DevTol 对比 CyberChef：私有加密工具
+    description: 对比 DevTol 与 CyberChef：AES/RSA 加密、SHA 与 Bcrypt 哈希、JWT 解析和 Base64 编解码，全部在本地免费运行。
+  vs/devutils:
+    title: DevTol 对比 DevUtils：免费在线工具
+    description: 把 macOS 上的 DevUtils 功能免费搬到浏览器：支持 Windows、Linux、macOS 与移动端，无需安装任何客户端程序。
+  vs/jwt-io:
+    title: DevTol 对比 JWT.io：本地 JWT 解析
+    description: 在本地解码并检查 JWT，支持生成 RSA/HMAC 密钥、校验哈希值与格式化 payload，全程零遥测、不上传任何令牌数据。
+  vs/jsonlint:
+    title: DevTol 对比 JSONLint：无广告格式化
+    description: 校验、格式化、压缩并对比 JSON，还可在浏览器内存中转换为 TypeScript、SQL、YAML 或 CSV，页面完全没有广告。
+  vs/regex101:
+    title: DevTol 对比 Regex101：本地正则测试
+    description: 在本地测试正则表达式，实时高亮匹配结果并展示捕获分组与替换预览，另附 122 款文本与数据处理工具，无需注册即可直接使用。
+  vs/base64decode:
+    title: DevTol 对比 Base64Decode：免费编解码
+    description: 直接在浏览器中编码与解码 Base64 字符串、账号凭据与二进制图片，支持文件与文本两种输入，隐私安全、完全免费，数据不经过任何服务器。

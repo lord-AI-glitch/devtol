@@ -560,3 +560,41 @@ tools:
     title: Trình định dạng YAML Validator & Formatter
     description: Định dạng và làm đẹp YAML Validator & Formatter rõ ràng và chuyên
       nghiệp.
+
+pages:
+  guides:
+    title: Hướng dẫn kỹ thuật cho lập trình viên
+    description: "Hướng dẫn chuyên sâu: bảo mật JWT, quyền riêng tư không tải lên, nén WebP và chuẩn định dạng câu truy vấn SQL cho dự án."
+  deals:
+    title: Ưu đãi công cụ cho lập trình viên
+    description: Tín dụng cloud, voucher hạ tầng và ưu đãi năng suất cho đội ngũ kỹ thuật, được kiểm tra và cập nhật hằng tháng.
+  pdf-tools:
+    title: Công cụ PDF miễn phí, chạy 100% local
+    description: Nén, gộp, tách, chuyển đổi và chỉnh sửa PDF ngay trong trình duyệt, không tải lên và không giới hạn số lần xử lý.
+  about:
+    title: Về DevTol và tiêu chuẩn nội dung
+    description: Đội ngũ, sứ mệnh, kiến trúc client-side bảo mật và tiêu chuẩn biên tập E-E-A-T phía sau 122 công cụ của DevTol.
+  vs/ilovepdf:
+    title: DevTol so với iLovePDF — công cụ PDF
+    description: "So sánh DevTol và iLovePDF: xử lý PDF local ngay trong trình duyệt bằng WebAssembly, không hàng đợi, không giới hạn."
+  vs/smallpdf:
+    title: DevTol so với Smallpdf — PDF không giới hạn
+    description: "Chuyển từ Smallpdf sang DevTol: nén, tách, đóng dấu nước và chuyển đổi PDF không giới hạn, hoàn toàn không trả phí."
+  vs/cyberchef:
+    title: DevTol so với CyberChef — mã hóa riêng tư
+    description: "So sánh DevTol và CyberChef: mã hóa AES/RSA, băm SHA và Bcrypt, phân tích JWT cùng Base64 miễn phí, chạy local."
+  vs/devutils:
+    title: DevTol so với DevUtils — công cụ miễn phí
+    description: "Toàn bộ tính năng của DevUtils trên macOS miễn phí trong trình duyệt: Windows, Linux, macOS và di động, không cài đặt."
+  vs/jwt-io:
+    title: DevTol so với JWT.io — trình giải mã JWT
+    description: Giải mã và kiểm tra JWT với tạo khóa RSA/HMAC, đối chiếu hash và định dạng payload ngay trong trình duyệt, không thu thập dữ liệu.
+  vs/jsonlint:
+    title: DevTol so với JSONLint — định dạng JSON
+    description: Kiểm tra, định dạng, tối giản và so sánh JSON, chuyển sang TypeScript, SQL, YAML hoặc CSV ngay trong RAM của trình duyệt.
+  vs/regex101:
+    title: DevTol so với Regex101 — kiểm tra regex
+    description: Kiểm tra biểu thức chính quy local với tô sáng kết quả tức thì, nhóm capture và 122 tiện ích xử lý văn bản và dữ liệu.
+  vs/base64decode:
+    title: DevTol so với Base64Decode — mã hóa Base64
+    description: Mã hóa và giải mã chuỗi, thông tin đăng nhập cùng ảnh nhị phân Base64 ngay trong trình duyệt, riêng tư và miễn phí.
