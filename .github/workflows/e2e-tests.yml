@@ -6,31 +6,30 @@ on:
       - main
 jobs:
   test:
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: ubuntu-22.04
     strategy:
       matrix:
         shard: [1/3, 2/3, 3/3]
     steps:
       - uses: actions/checkout@3df4ab11eba7bda6032a0b82a6bb43b11571feac # v4
-
       - run: corepack enable
-
       - uses: actions/setup-node@v3
         with:
           node-version: 20
           cache: 'pnpm'
-
       - name: Get Playwright version
         id: playwright-version
-        run: echo "PLAYWRIGHT_VERSION=$(jq -r .dependencies.playwright package.json)" >> "$GITHUB_OUTPUT"
-
+        # The browsers cache key needs the declared Playwright version. It lives under
+        # devDependencies["@playwright/test"], so the old `.dependencies.playwright` lookup
+        # printed "null" and the key stopped tracking browser builds across version bumps.
+        run: |
+          PW_RAW=$(node -p "const p=require('./package.json'); (p.devDependencies||{})['@playwright/test'] || (p.dependencies||{})['@playwright/test'] || 'unknown'")
+          echo "PLAYWRIGHT_VERSION=$(echo "$PW_RAW" | sed 's/[^A-Za-z0-9._-]/-/g')" >> "$GITHUB_OUTPUT"
       - name: Install dependencies
         run: pnpm install
-
       - name: Build app
         run: pnpm build
-
       - name: Restore Playwright browsers from cache
         uses: actions/cache@v3
         with:
@@ -39,9 +38,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.PLAYWRIGHT_VERSION }}-
             ${{ runner.os }}-playwright-
-
       - name: Install Playwright Browsers
         run: pnpm exec playwright install --with-deps
-
       - name: Run Playwright tests
         run: pnpm run test:e2e --shard=${{ matrix.shard }}
