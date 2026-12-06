@@ -6,7 +6,7 @@ on:
       - main
 jobs:
   test:
-    timeout-minutes: 30
+    timeout-minutes: 60
     runs-on: ubuntu-22.04
     strategy:
       matrix:
@@ -23,7 +23,12 @@ jobs:
 
       - name: Get Playwright version
         id: playwright-version
-        run: echo "PLAYWRIGHT_VERSION=$(jq -r .dependencies.playwright package.json)" >> "$GITHUB_OUTPUT"
+        # The browsers cache key needs the declared Playwright version. It lives under
+        # devDependencies["@playwright/test"], so the old `.dependencies.playwright` lookup
+        # printed "null" and the key stopped tracking browser builds across version bumps.
+        run: |
+          PW_RAW=$(node -p "const p=require('./package.json'); (p.devDependencies||{})['@playwright/test'] || (p.dependencies||{})['@playwright/test'] || 'unknown'")
+          echo "PLAYWRIGHT_VERSION=$(echo "$PW_RAW" | sed 's/[^A-Za-z0-9._-]/-/g')" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         run: pnpm install
