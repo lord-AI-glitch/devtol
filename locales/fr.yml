@@ -568,3 +568,81 @@ pages:
   vs/base64decode:
     title: DevTol vs Base64Decode — décodeur Base64
     description: Encodez et décodez chaînes, identifiants et images Base64 dans la mémoire du navigateur, gratuitement et sans serveur.
+  docker-run-to-compose/nginx:
+    title: Convertir Docker run Nginx en Compose YML
+    description: Convertissez sur-le-champ la commande docker run du serveur Nginx en fichier docker-compose.yml propre et prêt pour la production.
+  docker-run-to-compose/postgres:
+    title: Convertir Docker run PostgreSQL en Compose
+    description: Transformez une commande docker run de PostgreSQL 16 en fichier compose prêt, avec volumes, mot de passe et port, dans le navigateur.
+  docker-run-to-compose/redis:
+    title: Convertir Docker run Redis en Compose YML
+    description: Convertissez la commande docker run du cache Redis en docker-compose.yml de production avec persistance AOF, sans aucun envoi.
+  docker-run-to-compose/mysql:
+    title: Convertir Docker run MySQL en Compose YML
+    description: Transformez une commande docker run de MySQL 8.0 en docker-compose.yml prêt pour la production, avec stockage et authentification.
+  docker-run-to-compose/mongodb:
+    title: Convertir Docker run MongoDB en Compose YML
+    description: Convertissez la commande docker run de la base de documents MongoDB en un docker-compose.yml clair, sans compte ni téléversement.
+  docker-run-to-compose/rabbitmq:
+    title: Convertir Docker run RabbitMQ en Compose
+    description: Transformez la commande docker run du courtier RabbitMQ en docker-compose.yml incluant les ports de l’interface de gestion.
+  docker-run-to-compose/wordpress:
+    title: Convertir Docker run WordPress en Compose
+    description: Convertissez la commande docker run de WordPress en docker-compose.yml de production relié à MySQL ou MariaDB, sans téléverser.
+  color-converter/hex-to-rgb:
+    title: Convertisseur HEX vers RGB — gratuit, privé
+    description: "Convertissez un code couleur HEX comme #ffffff en valeur RGB comme rgb(255, 255, 255) instantanément, avec aperçu et copie CSS."
+  color-converter/rgb-to-hex:
+    title: Convertisseur RGB vers HEX — gratuit, privé
+    description: "Convertissez des valeurs RVB comme 255, 255, 255 en codes HEX nets comme #ffffff, avec une pipette à couleurs interactive."
+  color-converter/hex-to-hsl:
+    title: "Convertisseur HEX vers HSL: codes en notation HSL"
+    description: Convertissez les couleurs HEX au format HSL avec une palette mise à jour en direct et la valeur CSS prête à copier dans la feuille.
+  color-converter/rgb-to-hsl:
+    title: "Convertisseur RGB vers HSL: teinte, saturation"
+    description: Convertissez instantanément vos valeurs RVB en notation HSL pour alimenter vos systèmes de design et vos feuilles de style CSS.
+  date-converter/unix-timestamp-to-utc:
+    title: Convertisseur Unix vers date UTC
+    description: "Convertissez les secondes d’époque Unix en date et heure UTC lisibles, sans serveur : le calcul se fait dans la RAM du navigateur."
+  date-converter/unix-timestamp-to-iso:
+    title: Convertisseur Unix vers ISO 8601
+    description: Convertissez vos horodatages Unix au format normalisé ISO 8601 date-heure, sans étape intermédiaire, avec aperçu UTC et local.
+  date-converter/iso-to-unix-timestamp:
+    title: Convertisseur ISO 8601 vers Unix
+    description: Convertissez une chaîne de date ISO 8601 en secondes d’époque Unix, avec validation immédiate et message clair si la saisie échoue.
+  compress-pdf/100kb:
+    title: Compresser un PDF à 100KB — 100 % local
+    description: Réduisez vos PDF à 100KB en ligne pour les candidatures, les pièces jointes et les portails administratifs, sans téléversement.
+  compress-pdf/200kb:
+    title: Compresser un PDF à 200KB — rapide et privé
+    description: Faites passer n’importe quel PDF sous 200KB directement dans votre navigateur. Rapide, gratuit et sûr, aucun fichier ne part.
+  compress-pdf/500kb:
+    title: Compresser un PDF à 500KB — haute qualité
+    description: Ramenez vos documents PDF sous 500KB en gardant un texte et des images parfaitement nets, sans rien envoyer à un serveur tiers.
+  compress-pdf/1mb:
+    title: Compresser un PDF à 1MB — compression instantanée
+    description: "Allégez de gros documents PDF jusqu’à 1MB sans limite de taille ni paywall : tout le traitement reste dans votre navigateur."
+  merge-pdf/combine-two-pdfs:
+    title: Fusionner deux PDF en ligne — gratuit, privé
+    description: Assemblez deux fichiers PDF en un seul document en quelques secondes. Tout se traite côté client, sans stockage sur un serveur.
+  merge-pdf/merge-scanned-documents:
+    title: Fusionner des scans en un seul PDF
+    description: Rassemblez pages scannées, reçus et factures dans un unique PDF bien rangé, en local, sans téléverser vos justificatifs.
+  pdf-split/extract-pages:
+    title: Extraire des pages d un PDF — gratuit
+    description: Sortez une ou plusieurs pages de votre PDF et enregistrez-les dans un nouveau fichier, sans que l original soit modifié.
+  pdf-split/split-by-range:
+    title: Diviser un PDF par plage de pages — précis
+    description: Découpez de gros documents PDF en parties plus petites selon des plages choisies, par exemple 1-5 ou 6-10, dans le navigateur.
+  pdf-to-image/pdf-to-jpg:
+    title: Convertir un PDF en JPG haute résolution
+    description: Convertissez chaque page de votre PDF en images JPG de haute qualité, à télécharger une par une ou toutes ensemble en ZIP.
+  pdf-to-image/pdf-to-png:
+    title: Convertir un PDF en PNG transparent
+    description: Convertissez vos documents PDF en images PNG nettes et sans perte, directement en local, sans téléversement ni recodage distant.
+  images-to-pdf/jpg-to-pdf:
+    title: Convertir des JPG en PDF — regroupez vos photos
+    description: Transformez vos photos JPG en un PDF propre et compact. Réordonnez les pages et ajustez les marges avant le téléchargement.
+  images-to-pdf/png-to-pdf:
+    title: Convertir des PNG en PDF — haute qualité
+    description: Convertissez instantanément graphismes et illustrations PNG sans perte en documents PDF professionnels, dans votre navigateur.

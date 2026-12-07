@@ -549,3 +549,81 @@ pages:
   vs/base64decode:
     title: DevTol vs Base64Decode – gratis Base64
     description: Kod og dekod Base64-strenger, legitimasjon og binære filer lokalt i nettleseren, uten opplastinger til noen server.
+  docker-run-to-compose/nginx:
+    title: Konverter Nginx docker run til Compose
+    description: Gjør docker run-kommandoen for Nginx om til en ryddig docker-compose.yml-fil som er klar til produksjon, hele tiden i nettleseren.
+  docker-run-to-compose/postgres:
+    title: Konverter PostgreSQL docker run til Compose
+    description: Lag en klar docker-compose.yml-fil med volumer av docker run-kommandoen for PostgreSQL 16, uten å skrive noe selv.
+  docker-run-to-compose/redis:
+    title: Konverter Redis docker run til Compose
+    description: Gjør docker run-kommandoen for Redis-hurtiglageret om til en produksjonsklar compose-fil med AOF-vedvarende lagring.
+  docker-run-to-compose/mysql:
+    title: Konverter MySQL docker run til Compose
+    description: Gjør docker run-kommandoen for MySQL 8.0-databasen om til en produksjonsklar docker-compose.yml-fil med lagring og pålogging.
+  docker-run-to-compose/mongodb:
+    title: Konverter MongoDB docker run til Compose
+    description: Gjør docker run-kommandoen for dokumentdatabasen MongoDB om til en ren docker-compose.yml-fil, uten at noen fil lastes opp.
+  docker-run-to-compose/rabbitmq:
+    title: Konverter RabbitMQ docker run til Compose
+    description: Gjør docker run-kommandoen for RabbitMQ-køtjeneren om til en docker-compose.yml-fil med porter for administrasjonsgrensesnittet.
+  docker-run-to-compose/wordpress:
+    title: Konverter WordPress docker run til Compose
+    description: Gjør docker run-kommandoen for WordPress om til en produksjonsklar compose-fil koblet til MySQL eller MariaDB, uten opplasting.
+  color-converter/hex-to-rgb:
+    title: HEX til RGB-fargekonverterer, gratis
+    description: "Gjør HEX-koder som #ffffff om til RGB-verdier som rgb(255, 255, 255) med levende forhåndsvisning og CSS du kan kopiere."
+  color-converter/rgb-to-hex:
+    title: RGB til HEX-fargekonverterer, gratis
+    description: "Gjør RGB-verdier som 255, 255, 255 om til rene HEX-koder som #ffffff med en interaktiv fargeplukker ved siden av."
+  color-converter/hex-to-hsl:
+    title: "HEX til HSL: hexkoder om til HSL-notasjon"
+    description: Konverter HEX-farger til HSL-format med en palett som oppdateres mens du skriver, og klar CSS til stylesheetet.
+  color-converter/rgb-to-hsl:
+    title: "RGB til HSL: nyanse, metning og lyshet"
+    description: Gjør RGB-fargeverdier om til HSL-notasjon med en gang, slik at du får et gjenbrukbart fargesystem i CSS.
+  date-converter/unix-timestamp-to-utc:
+    title: Unix-tidsstempel om til UTC-dato
+    description: Gjør Unix-epokesekunder om til lesbare UTC-datoer og klokkeslett. Regnestyppet skjer i minnet til nettleseren.
+  date-converter/unix-timestamp-to-iso:
+    title: Unix-tidsstempel om til ISO 8601
+    description: Konverter Unix-tidsstempler til standardformatet ISO 8601 for dato og klokkeslett, med umiddelbar kontroll av svaret.
+  date-converter/iso-to-unix-timestamp:
+    title: ISO 8601 om til Unix-tidsstempel
+    description: Gjør en ISO 8601-datostreng om til Unix-epokesekunder med øyeblikkelig validering og tydelig melding når noe er feil.
+  compress-pdf/100kb:
+    title: Komprimer PDF til 100 KB, helt lokalt
+    description: Gjør PDF-filene dine mindre enn 100 KB på nett, til søknader, vedlegg og offentlige porter, helt uten opplasting.
+  compress-pdf/200kb:
+    title: Komprimer PDF til 200 KB, raskt og privat
+    description: Få enhver PDF under 200 KB direkte i nettleseren. Raskt, gratis og trygt, ingen fil forlater maskinen din.
+  compress-pdf/500kb:
+    title: Komprimer PDF til 500 KB, god kvalitet
+    description: Hold tekst og bilder skarpe mens du bringer PDF-dokumentet under 500 KB, uten å sende noe til en tredjepartsserver.
+  compress-pdf/1mb:
+    title: Komprimer PDF til 1 MB umiddelbart
+    description: Krymp store PDF-dokumenter ned mot 1 MB uten størrelsesgrense og uten betalingsmur, siden hele behandlingen er lokal.
+  merge-pdf/combine-two-pdfs:
+    title: Slå sammen to PDF-filer, gratis
+    description: Legg to PDF-filer sammen til ett dokument på noen sekunder. Hele jobben gjøres i nettleseren, uten mellomlagring.
+  merge-pdf/merge-scanned-documents:
+    title: Slå sammen skannede ark til én PDF
+    description: Sett sammen skannede sider, kvitteringer og fakturaer til ett ryddig PDF-dokument, uten å laste opp filene først.
+  pdf-split/extract-pages:
+    title: Trekk ut sider fra en PDF, gratis
+    description: Velg én eller flere sider i PDF-en og lag dem som en egen ny fil. Raskt, gratis og helt uten opplasting av dokumentet.
+  pdf-split/split-by-range:
+    title: Del PDF etter valgt sideintervall
+    description: Del store PDF-dokumenter i mindre deler etter egne sideintervaller, for eksempel 1-5 og 6-10, uten noen server.
+  pdf-to-image/pdf-to-jpg:
+    title: Gjør PDF om til JPG i høy oppløsning
+    description: Konverter hver side av PDF-en til JPG-bilder i god kvalitet, og last dem ned enkeltvis eller alle sammen i en ZIP.
+  pdf-to-image/pdf-to-png:
+    title: Gjør PDF om til PNG uten bakgrunn
+    description: Lag skarpe, tapsfrie PNG-bilder av PDF-dokumentet direkte i nettleseren, uten at noen fil lastes opp til en server.
+  images-to-pdf/jpg-to-pdf:
+    title: Gjør JPG om til PDF, gratis
+    description: Lag en ren og kompakt PDF av JPG-fotografiene dine. Bytt rekkefølge på sidene og juster margene før nedlasting.
+  images-to-pdf/png-to-pdf:
+    title: Gjør PNG om til PDF i høy kvalitet
+    description: Sett tapsfri PNG-grafikk og illustrasjoner sammen til profesjonelle PDF-dokumenter med en gang, helt lokalt.

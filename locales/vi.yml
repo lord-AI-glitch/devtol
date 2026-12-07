@@ -598,3 +598,81 @@ pages:
   vs/base64decode:
     title: DevTol so với Base64Decode — mã hóa Base64
     description: Mã hóa và giải mã chuỗi, thông tin đăng nhập cùng ảnh nhị phân Base64 ngay trong trình duyệt, riêng tư và miễn phí.
+  docker-run-to-compose/nginx:
+    title: Đổi lệnh docker run Nginx sang Compose
+    description: Biến lệnh docker run của máy chủ Nginx thành tệp docker-compose.yml gọn gàng, sẵn sàng chạy thật, xử lý ngay trên trình duyệt.
+  docker-run-to-compose/postgres:
+    title: Đổi docker run PostgreSQL sang Compose
+    description: Biến lệnh docker run của PostgreSQL 16 thành tệp compose đã cấu sẵn volume, bạn không phải viết tay thêm dòng nào.
+  docker-run-to-compose/redis:
+    title: Đổi lệnh docker run Redis sang Compose
+    description: Biến lệnh docker run của bộ nhớ đệm Redis thành tệp docker-compose.yml chạy thật được ngay, kèm lưu trữ bền vững AOF.
+  docker-run-to-compose/mysql:
+    title: Đổi docker run MySQL sang Compose
+    description: Biến lệnh docker run của cơ sở dữ liệu MySQL 8.0 thành docker-compose.yml hoàn chỉnh, có sẵn phần lưu trữ và xác thực.
+  docker-run-to-compose/mongodb:
+    title: Đổi docker run MongoDB sang Compose
+    description: Biến lệnh docker run của MongoDB thành tệp docker-compose.yml cho cơ sở dữ liệu dạng tài liệu, không phải tải tệp lên.
+  docker-run-to-compose/rabbitmq:
+    title: Đổi docker run RabbitMQ sang Compose
+    description: Biến lệnh docker run của RabbitMQ thành docker-compose.yml kèm sẵn các cổng của giao diện quản trị hàng đợi.
+  docker-run-to-compose/wordpress:
+    title: Đổi docker run WordPress sang Compose
+    description: Biến lệnh docker run của WordPress thành tệp compose cho môi trường thật, nối sẵn với MySQL hoặc MariaDB.
+  color-converter/hex-to-rgb:
+    title: Chuyển màu HEX sang RGB, miễn phí
+    description: "Chuyển mã HEX như #ffffff thành giá trị RGB như rgb(255, 255, 255) với xem trước trực tiếp và CSS sẵn để sao chép."
+  color-converter/rgb-to-hex:
+    title: Chuyển màu RGB sang HEX, miễn phí
+    description: "Chuyển giá trị RGB như 255, 255, 255 thành mã HEX gọn như #ffffff kèm công cụ chọn màu tương tác ngay bên cạnh."
+  color-converter/hex-to-hsl:
+    title: Chuyển mã HEX sang ký pháp HSL
+    description: Chuyển màu HEX sang định dạng HSL với bảng màu cập nhật trực tiếp và giá trị CSS đã sẵn sàng để dán vào stylesheet.
+  color-converter/rgb-to-hsl:
+    title: "Chuyển RGB sang HSL: tông, no, sáng"
+    description: Chuyển giá trị RGB sang ký pháp HSL ngay lập tức để bạn thiết kế hệ thống màu thống nhất cho stylesheet CSS.
+  date-converter/unix-timestamp-to-utc:
+    title: Đổi timestamp Unix sang ngày giờ UTC
+    description: Chuyển giây tính từ epoch Unix thành ngày giờ UTC dễ đọc; toàn bộ tính toán nằm trong RAM trình duyệt, không có máy chủ.
+  date-converter/unix-timestamp-to-iso:
+    title: Đổi timestamp Unix sang ISO 8601
+    description: Chuyển mốc thời gian Unix sang định dạng chuẩn ISO 8601 tức thì, có kiểm tra tính hợp lệ ngay khi bạn nhập.
+  date-converter/iso-to-unix-timestamp:
+    title: Đổi ISO 8601 sang timestamp Unix
+    description: Chuyển chuỗi ngày giờ ISO 8601 thành giây tính từ epoch Unix, kèm báo lỗi rõ ràng mỗi khi định dạng đầu vào chưa đúng.
+  compress-pdf/100kb:
+    title: Nén PDF xuống 100 KB, chạy tại máy
+    description: Giảm tệp PDF xuống 100 KB trực tuyến để nộp hồ sơ, đính kèm thư điện tử và cổng thủ tục, không cần tải tệp lên.
+  compress-pdf/200kb:
+    title: Nén PDF xuống 200 KB, nhanh và riêng tư
+    description: Đưa mọi tệp PDF về dưới 200 KB ngay trên trình duyệt. Nhanh, miễn phí và an toàn, không tệp nào rời khỏi máy bạn.
+  compress-pdf/500kb:
+    title: Nén PDF xuống 500 KB, giữ chất lượng
+    description: Giảm tài liệu PDF xuống dưới 500 KB mà chữ và ảnh vẫn sắc nét, không gửi bất cứ dữ liệu nào tới máy chủ bên thứ ba.
+  compress-pdf/1mb:
+    title: Nén PDF xuống 1 MB, nén ngay tại máy
+    description: Thu nhỏ các tệp PDF dung lượng lớn xuống còn 1 MB mà không giới hạn kích thước hay thu phí ẩn; mọi xử lý ở lại trình duyệt.
+  merge-pdf/combine-two-pdfs:
+    title: Gộp hai tệp PDF, miễn phí
+    description: Gộp hai tệp PDF thành một tài liệu chỉ trong vài giây, xử lý toàn bộ trên trình duyệt và không lưu trữ tệp ở đâu cả.
+  merge-pdf/merge-scanned-documents:
+    title: Gộp trang quét thành một tệp PDF
+    description: Gộp các trang quét, biên lai và hóa đơn thành một tệp PDF gọn gàng, sắp xếp theo đúng thứ tự bạn muốn.
+  pdf-split/extract-pages:
+    title: Tách trang khỏi tệp PDF miễn phí
+    description: Chọn một hoặc nhiều trang trong tệp PDF rồi lưu thành một tệp mới tách riêng, nhanh, miễn phí và không tải lên.
+  pdf-split/split-by-range:
+    title: Chia PDF theo khoảng trang tự đặt
+    description: Chia tài liệu PDF lớn thành các phần nhỏ hơn theo khoảng trang bạn tự đặt, ví dụ 1-5 hay 6-10, mà không cần máy chủ.
+  pdf-to-image/pdf-to-jpg:
+    title: Đổi PDF sang JPG độ phân giải cao
+    description: Chuyển từng trang PDF thành ảnh JPG chất lượng cao, tải lẻ từng trang hoặc gộp hết trong một tệp ZIP về máy.
+  pdf-to-image/pdf-to-png:
+    title: Đổi PDF sang PNG trong suốt
+    description: Chuyển tài liệu PDF thành ảnh PNG sắc nét, không mất dữ liệu, xử lý tại máy người dùng, không tải tệp lên server.
+  images-to-pdf/jpg-to-pdf:
+    title: Đổi JPG sang PDF, miễn phí
+    description: Chuyển ảnh JPG thành tệp PDF gọn nhẹ, sắp lại thứ tự trang và chỉnh lề trước khi tải kết quả về máy.
+  images-to-pdf/png-to-pdf:
+    title: Đổi PNG sang PDF chất lượng cao
+    description: Chuyển ảnh đồ hoạ và minh hoạ PNG không mất dữ liệu thành tài liệu PDF chuyên nghiệp ngay tức thì, mọi thứ chạy cục bộ.
