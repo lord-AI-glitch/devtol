@@ -676,3 +676,15 @@ pages:
   images-to-pdf/png-to-pdf:
     title: Đổi PNG sang PDF chất lượng cao
     description: Chuyển ảnh đồ hoạ và minh hoạ PNG không mất dữ liệu thành tài liệu PDF chuyên nghiệp ngay tức thì, mọi thứ chạy cục bộ.
+  contact:
+    title: Liên hệ và hỗ trợ kỹ thuật
+    description: Viết cho đội ngũ DevTol để đề xuất tính năng, đóng góp công cụ hoặc báo một kết quả tính toán bị sai lệch.
+  disclaimer:
+    title: Miễn trừ trách nhiệm và chuẩn RFC
+    description: Giới hạn của các phép tính, công cụ mật mã và tiện ích DevTol, kèm dẫn chiếu các quy trình chuẩn hóa theo RFC.
+  privacy-policy:
+    title: Chính sách quyền riêng tư DevTol
+    description: "Chính sách quyền riêng tư của DevTol: mọi thứ xử lý ngay trong trình duyệt, không tải tệp lên và không lưu dữ liệu người dùng."
+  terms-of-service:
+    title: Điều khoản sử dụng DevTol
+    description: Các điều khoản và quy tắc sử dụng hợp lý dành cho những tiện ích mã nguồn mở phục vụ lập trình viên của DevTol.

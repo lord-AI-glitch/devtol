@@ -627,3 +627,15 @@ pages:
   images-to-pdf/png-to-pdf:
     title: Gjør PNG om til PDF i høy kvalitet
     description: Sett tapsfri PNG-grafikk og illustrasjoner sammen til profesjonelle PDF-dokumenter med en gang, helt lokalt.
+  contact:
+    title: Kontakt og teknisk støtte
+    description: "Skriv til DevTol-teamet: foreslå nye funksjoner og verktøy, eller meld om en feil i et bestemt beregningsresultat."
+  disclaimer:
+    title: Ansvarsfraskrivelse og tekniske rammer
+    description: Grensene for beregninger, kryptografiverktøy og utviklerverktøy i DevTol, med henvisning til normaliserte RFC-prosedyrer.
+  privacy-policy:
+    title: Personvern og lokal databehandling
+    description: "Personvernerklæringen til DevTol: alt regnes ut i nettleseren din, uten at filer lastes opp eller data logges."
+  terms-of-service:
+    title: Betingelser for bruk av DevTol
+    description: Vilkårene og reglene for akseptabel bruk av DevTols open source-verktøy for utviklere, samlet på ett sted.

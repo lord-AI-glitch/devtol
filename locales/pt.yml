@@ -632,3 +632,15 @@ pages:
   images-to-pdf/png-to-pdf:
     title: Converter PNG em PDF de alta qualidade
     description: Transforme artes e ilustrações PNG sem perdas em documentos PDF profissionais na hora, sem enviar nada a um servidor.
+  contact:
+    title: Contato e suporte técnico
+    description: "Fale com a equipe do DevTol: sugira recursos, proponha ferramentas ou informe um erro em um cálculo específico."
+  disclaimer:
+    title: Aviso legal e normas técnicas
+    description: Os limites dos cálculos, das ferramentas de criptografia e dos utilitários do DevTol, com referência aos procedimentos RFC.
+  privacy-policy:
+    title: Privacidade e processamento local
+    description: "A política de privacidade do DevTol: tudo roda no seu navegador, sem enviar arquivos e sem registrar dados das pessoas usuárias."
+  terms-of-service:
+    title: Termos de serviço do DevTol
+    description: As condições e as regras de uso aceitável dos utilitários open source para desenvolvimento oferecidos pelo DevTol.

@@ -646,3 +646,15 @@ pages:
   images-to-pdf/png-to-pdf:
     title: Convertir des PNG en PDF — haute qualité
     description: Convertissez instantanément graphismes et illustrations PNG sans perte en documents PDF professionnels, dans votre navigateur.
+  contact:
+    title: Contact et assistance technique
+    description: "Écrire à l'équipe DevTol : proposer des fonctionnalités, ajouter des outils ou signaler un résultat de calcul erroné."
+  disclaimer:
+    title: Avertissement et normes techniques
+    description: Limites des calculs, des outils de cryptographie et des utilitaires DevTol, avec rappel des procédures normalisées par les RFC.
+  privacy-policy:
+    title: Confidentialité et traitement local
+    description: "La politique de confidentialité de DevTol : tout est calculé dans votre navigateur, sans téléversement de fichier ni journalisation."
+  terms-of-service:
+    title: Conditions d'utilisation de DevTol
+    description: Les conditions et les règles d'usage acceptable des utilitaires open source pour développeurs mis à disposition par DevTol.

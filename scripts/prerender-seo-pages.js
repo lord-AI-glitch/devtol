@@ -6,6 +6,7 @@ import MarkdownIt from 'markdown-it';
 import katex from 'katex';
 import { getHomePrerenderContent, getLegalPageArticleHtml } from './seo-content-templates.js';
 import { vsComparisons } from '../src/data/vs-comparisons.js';
+import { SUBTOOL_CARD_BLURB, SUBTOOL_PARENT_SLUG, SUBTOOL_SCENARIOS } from './subtool-scenario-content.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -250,6 +251,39 @@ function localizedPageSeo(page, lang) {
     return null;
   }
   return entry;
+}
+
+// Scenario sub-pages: the URL prefix is not always the parent tool's registry
+// path, and only registry paths get their own prerendered page, so link
+// targets come from SUBTOOL_PARENT_SLUG rather than from the prefix.
+const scenarioChildrenByParent = new Map();
+for (const scenarioPath of Object.keys(SUBTOOL_SCENARIOS)) {
+  const parent = SUBTOOL_PARENT_SLUG[scenarioPath.split('/')[0]];
+  if (!parent) continue;
+  if (!scenarioChildrenByParent.has(parent)) scenarioChildrenByParent.set(parent, []);
+  scenarioChildrenByParent.get(parent).push(scenarioPath);
+}
+
+// English how-to + FAQ block, so a scenario page stops shipping 24-37 words.
+// Localised variants keep the PR2b titles and descriptions and gain the
+// related-scenario links below rather than untranslated prose.
+function buildSubtoolScenarioHtml(scenarioPath) {
+  const copy = SUBTOOL_SCENARIOS[scenarioPath];
+  if (!copy) return '';
+  const faqHeading = 'Frequently asked questions';
+  return `
+    <section class="scenario-howto">
+      <h2>${escapeHtml(copy.h2)}</h2>
+      <p>${escapeHtml(copy.intro)}</p>
+      <ol>
+        ${copy.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('\n        ')}
+      </ol>
+    </section>
+    <section class="scenario-faq">
+      <h2>${escapeHtml(faqHeading)}</h2>
+      ${copy.faqs.map(f => `<h3>${escapeHtml(f.q)}</h3>\n      <p>${escapeHtml(f.a)}</p>`).join('      ')}
+    </section>
+  `;
 }
 
 // Parse tools from src/tools/index.ts
@@ -1012,6 +1046,15 @@ for (let i = 0; i < totalTools; i++) {
       description: 'Compress, merge, split, convert, and edit PDF documents locally in your browser. Zero file uploads, unlimited tasks, total privacy.',
     });
   }
+  // Task-sized scenario pages (compress to 100 KB, split by range, ...) used to
+  // be reachable only by URL, which is why ordinary crawling never found them.
+  for (const childPath of scenarioChildrenByParent.get(tool.slug) || []) {
+    relatedTools.push({
+      slug: childPath,
+      title: SUBTOOL_SCENARIOS[childPath].label,
+      description: SUBTOOL_CARD_BLURB[childPath],
+    });
+  }
 
   // 1A. English (Default)
   const enHtml = generatePrerenderedHtml({
@@ -1051,10 +1094,12 @@ for (let i = 0; i < totalTools; i++) {
       faqs: locData.faqs,
       relatedTools: relatedTools.map(rt => {
         const rtDict = allLocales[lang]?.tools?.[rt.slug] || {};
+        // Scenario children are keyed by path slug under `pages:`, not `tools:`.
+        const pageDict = allLocales[lang]?.pages?.[rt.slug] || {};
         return {
           slug: `${lang}/${rt.slug}`,
-          title: rtDict.title || rt.title,
-          description: rtDict.description || rt.description,
+          title: pageDict.title || rtDict.title || rt.title,
+          description: pageDict.description || rtDict.description || rt.description,
         };
       }),
       lang,
@@ -1575,6 +1620,10 @@ function buildComparisonArticleHtml(sc, isAr = false) {
   `;
 }
 
+// Arabic sibling cards fall back to the literals in this table, which the
+// locales map does not cover.
+const scenarioMetaBySlug = new Map(programmaticScenarios.map(s => [s.pathSlug, s]));
+
 for (const sc of programmaticScenarios) {
   for (const lang of allLangCodes) {
     const isEn = lang === 'en';
@@ -1616,14 +1665,48 @@ for (const sc of programmaticScenarios) {
       },
     ] : [];
 
+    // Scenario sub-pages carry their own prose in English and a parent +
+    // siblings nav in every language; /vs/ pages keep the comparison block.
+    const isScenarioPage = !sc.competitor && Boolean(SUBTOOL_SCENARIOS[sc.pathSlug]);
+    const scenarioPrefix = sc.pathSlug.split('/')[0];
+    const parentToolSlug = SUBTOOL_PARENT_SLUG[scenarioPrefix];
+    const scenarioRelatedTools = [];
+    if (isScenarioPage && parentToolSlug) {
+      const hrefPrefix = isEn ? '' : `${lang}/`;
+      const parentTool = toolBySlug.get(parentToolSlug);
+      if (parentTool) {
+        const parentLoc = (!isEn && allLocales[lang]?.tools?.[parentToolSlug]) || {};
+        scenarioRelatedTools.push({
+          slug: `${hrefPrefix}${parentToolSlug}`,
+          title: parentLoc.title || parentTool.title,
+          description: parentLoc.description || parentTool.description,
+        });
+      }
+      for (const sibling of Object.keys(SUBTOOL_SCENARIOS)) {
+        if (sibling === sc.pathSlug || sibling.split('/')[0] !== scenarioPrefix) continue;
+        const siblingMeta = scenarioMetaBySlug.get(sibling) || {};
+        const siblingLoc = (!isEn && lang !== 'ar') ? allLocales[lang]?.pages?.[sibling] : null;
+        scenarioRelatedTools.push({
+          slug: `${hrefPrefix}${sibling}`,
+          title: siblingLoc?.title || siblingMeta.titleAr || SUBTOOL_SCENARIOS[sibling].label,
+          description: siblingLoc?.description || siblingMeta.descAr || SUBTOOL_CARD_BLURB[sibling],
+        });
+      }
+    }
+    const scenarioArticle = isScenarioPage && isEn ? buildSubtoolScenarioHtml(sc.pathSlug) : '';
+    const scenarioFaqs = isScenarioPage && isEn
+      ? SUBTOOL_SCENARIOS[sc.pathSlug].faqs.map(f => ({ question: f.q, answer: f.a }))
+      : [];
+
     const pageHtml = generatePrerenderedHtml({
       pathSlug: sc.pathSlug,
       title,
       description,
       keywords: sc.keywords,
-      articleHtml: compArticle,
+      articleHtml: compArticle + scenarioArticle,
       category: 'DeveloperTools',
-      faqs: compFaqs,
+      faqs: compFaqs.length > 0 ? compFaqs : scenarioFaqs,
+      relatedTools: scenarioRelatedTools,
       descriptionIsFinal: Boolean(localized),
       lang,
     });
