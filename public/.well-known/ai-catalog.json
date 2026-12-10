@@ -16,31 +16,31 @@
       "tools": [
         {
           "id": "pdf-editor",
-          "title": "PDF Editor",
+          "title": "PDF Editor Without Login — Free",
           "url": "https://devtol.online/pdf-editor",
           "description": "100% Free Client-Side PDF Editor. Edit PDF text directly, find & replace text with full Arabic support, load system fonts, add signatures, draw, and redact PDFs securely in your browser."
         },
         {
           "id": "pdf-merge",
-          "title": "Merge PDF",
+          "title": "Merge PDF — Combine Files Into One",
           "url": "https://devtol.online/pdf-merge",
           "description": "Merge multiple PDF files into one. 100% client-side - files never leave your browser."
         },
         {
           "id": "pdf-split",
-          "title": "Split PDF",
+          "title": "Split PDF — Extract Pages Free",
           "url": "https://devtol.online/pdf-split",
           "description": "Split or extract specific pages from a PDF file. Client-side processing, total privacy."
         },
         {
           "id": "pdf-compress",
-          "title": "Compress PDF",
+          "title": "Compress PDF — Reduce File Size",
           "url": "https://devtol.online/pdf-compress",
           "description": "Reduce PDF file size with adjustable quality. 100% browser-based, no uploads."
         },
         {
           "id": "pdf-to-image",
-          "title": "PDF to Image",
+          "title": "PDF to Image — Convert Pages to PNG",
           "url": "https://devtol.online/pdf-to-image",
           "description": "Convert PDF pages to PNG or JPG images. Download all pages as a ZIP. Client-side only."
         },
@@ -67,6 +67,12 @@
           "title": "PDF Watermark",
           "url": "https://devtol.online/pdf-watermark-tool",
           "description": "Add text watermarks to all pages of a PDF. Custom position, opacity, and font."
+        },
+        {
+          "id": "pdf-signature-checker",
+          "title": "PDF signature checker",
+          "url": "https://devtol.online/pdf-signature-checker",
+          "description": "Verify PDF signatures to check if file contents were altered."
         }
       ]
     },
@@ -77,19 +83,19 @@
           "id": "ai-token-cost-calculator",
           "title": "AI token & LLM cost calculator",
           "url": "https://devtol.online/ai-token-cost-calculator",
-          "description": "Estimate prompt tokens via BPE heuristic and compare live pricing across OpenAI, Anthropic, Gemini, and DeepSeek with prompt caching discounts."
+          "description": "Estimate LLM prompt tokens and compare pricing across providers."
         },
         {
           "id": "ai-regex-generator-explainer",
           "title": "AI regex generator & structural explainer",
           "url": "https://devtol.online/ai-regex-generator-explainer",
-          "description": "Generate regular expressions from natural language prompts, disassemble pattern structures, test live strings with capture groups, and export production code."
+          "description": "Generate regex from plain words, test strings live, and export code."
         },
         {
           "id": "sql-to-orm-converter",
           "title": "SQL to ORM schema converter",
           "url": "https://devtol.online/sql-to-orm-converter",
-          "description": "Convert raw SQL CREATE TABLE DDL statements into Prisma schemas, SQLAlchemy 2.0 models, Drizzle ORM, TypeORM, Go GORM, and TypeScript interfaces."
+          "description": "Convert SQL CREATE TABLE statements into Prisma, SQLAlchemy or Drizzle models."
         }
       ]
     },
@@ -128,7 +134,7 @@
         },
         {
           "id": "video-to-gif",
-          "title": "Video to GIF",
+          "title": "Video to GIF — Convert Clips Free",
           "url": "https://devtol.online/video-to-gif",
           "description": "Convert video clips to animated GIF. Set start/end time, size and FPS. Client-side."
         },
@@ -142,13 +148,13 @@
           "id": "favicon-generator",
           "title": "Favicon Generator",
           "url": "https://devtol.online/favicon-generator",
-          "description": "Generate all favicon sizes (16x16 to 512x512) and app icons from a single image. Download as ZIP."
+          "description": "Generate all favicon sizes and app icons from one image, as a ZIP."
         },
         {
           "id": "image-watermark",
           "title": "Image Watermark",
           "url": "https://devtol.online/image-watermark",
-          "description": "Add text or image watermarks to photos with custom position, opacity and style."
+          "description": "Add text watermarks to photos with custom position, opacity and style."
         },
         {
           "id": "qr-scanner",
@@ -193,9 +199,9 @@
         },
         {
           "id": "jwt-builder",
-          "title": "JWT Builder & Signer",
+          "title": "JWT Generator — Free, No Sign Up",
           "url": "https://devtol.online/jwt-builder",
-          "description": "Build, sign and decode JSON Web Tokens with custom header, payload and HMAC-SHA256 secret."
+          "description": "Build, sign and decode JWTs with custom header, payload and secret."
         },
         {
           "id": "image-ocr",
@@ -207,7 +213,7 @@
           "id": "mock-data-generator",
           "title": "Mock Data Generator",
           "url": "https://devtol.online/mock-data-generator",
-          "description": "Generate realistic dummy data: names, emails, addresses, UUIDs, dates. Export as JSON or CSV."
+          "description": "Generate realistic dummy data: names, emails, UUIDs, dates."
         },
         {
           "id": "line-deduplicator",
@@ -230,29 +236,29 @@
           "id": "token-generator",
           "title": "Token generator",
           "url": "https://devtol.online/token-generator",
-          "description": "Generate random string with the chars you want, uppercase or lowercase letters, numbers and/or symbols."
+          "description": "Generate random strings with letters, numbers and symbols."
         },
         {
           "id": "hash-text",
-          "title": "Hash text",
+          "title": "Hash Text Generator — MD5, SHA & SHA256",
           "url": "https://devtol.online/hash-text",
-          "description": "Hash a text string using the function you need : MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 or RIPEMD160"
+          "description": "Hash text with MD5, SHA1, SHA256, SHA512, SHA3 or RIPEMD160."
         },
         {
           "id": "bcrypt",
-          "title": "Bcrypt",
+          "title": "Bcrypt Password Hash Generator — Free",
           "url": "https://devtol.online/bcrypt",
-          "description": "Hash and compare text string using bcrypt. Bcrypt is a password-hashing function based on the Blowfish cipher."
+          "description": "Hash and compare text with bcrypt, the Blowfish password hash."
         },
         {
           "id": "uuid-generator",
           "title": "UUIDs generator",
           "url": "https://devtol.online/uuid-generator",
-          "description": "A Universally Unique Identifier (UUID) is a 128-bit number used to identify information in computer systems. The number of possible UUIDs is 16^32, which is 2^128 or about 3.4x10^38 (which is a lot!)."
+          "description": "Generate UUIDs — 128-bit unique IDs for your systems."
         },
         {
           "id": "ulid-generator",
-          "title": "ULID generator",
+          "title": "ULID Generator — Unique IDs Free",
           "url": "https://devtol.online/ulid-generator",
           "description": "Generate random Universally Unique Lexicographically Sortable Identifier (ULID)."
         },
@@ -260,13 +266,13 @@
           "id": "encryption",
           "title": "Encrypt / decrypt text",
           "url": "https://devtol.online/encryption",
-          "description": "Encrypt clear text and decrypt ciphertext using crypto algorithms like AES, TripleDES, Rabbit or RC4."
+          "description": "Encrypt and decrypt text with AES, TripleDES, Rabbit or RC4."
         },
         {
           "id": "bip39-generator",
           "title": "BIP39 passphrase generator",
           "url": "https://devtol.online/bip39-generator",
-          "description": "Generate a BIP39 passphrase from an existing or random mnemonic, or get the mnemonic from the passphrase."
+          "description": "Generate a BIP39 passphrase from a mnemonic, or get the mnemonic back."
         },
         {
           "id": "hmac-generator",
@@ -282,7 +288,7 @@
         },
         {
           "id": "password-strength-analyser",
-          "title": "Password strength analyser",
+          "title": "Password Strength Checker — Free",
           "url": "https://devtol.online/password-strength-analyser",
           "description": "Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool."
         },
@@ -290,7 +296,7 @@
           "id": "pdf-signature-checker",
           "title": "PDF signature checker",
           "url": "https://devtol.online/pdf-signature-checker",
-          "description": "Verify the signatures of a PDF file. A signed PDF file contains one or more signatures that may be used to determine whether the contents of the file have been altered since the file was signed."
+          "description": "Verify PDF signatures to check if file contents were altered."
         }
       ]
     },
@@ -377,19 +383,19 @@
         },
         {
           "id": "json-to-toml",
-          "title": "JSON to TOML",
+          "title": "JSON to TOML Converter — Free",
           "url": "https://devtol.online/json-to-toml",
           "description": "Parse and convert JSON to TOML."
         },
         {
           "id": "list-converter",
-          "title": "List converter",
+          "title": "List Converter — Sort, Reverse & Format",
           "url": "https://devtol.online/list-converter",
-          "description": "This tool can process column-based data and apply various changes (transpose, add prefix and suffix, reverse list, sort list, lowercase values, truncate values) to each row."
+          "description": "Process column data: transpose, sort, reverse, and add prefixes."
         },
         {
           "id": "toml-to-json",
-          "title": "TOML to JSON",
+          "title": "TOML to JSON Converter — Free",
           "url": "https://devtol.online/toml-to-json",
           "description": "Parse and convert TOML to JSON."
         },
@@ -401,13 +407,13 @@
         },
         {
           "id": "xml-to-json",
-          "title": "XML to JSON",
+          "title": "XML to JSON Converter — Free",
           "url": "https://devtol.online/xml-to-json",
           "description": "Convert XML to JSON"
         },
         {
           "id": "json-to-xml",
-          "title": "JSON to XML",
+          "title": "JSON to XML Converter — Free",
           "url": "https://devtol.online/json-to-xml",
           "description": "Convert JSON to XML"
         },
@@ -426,19 +432,19 @@
           "id": "url-encoder",
           "title": "Encode/decode URL-formatted strings",
           "url": "https://devtol.online/url-encoder",
-          "description": "Encode text to URL-encoded format (also known as \"percent-encoded\"), or decode from it."
+          "description": "Encode text to URL format, or decode it back."
         },
         {
           "id": "html-entities",
           "title": "Escape HTML entities",
           "url": "https://devtol.online/html-entities",
-          "description": "Escape or unescape HTML entities (replace characters like <,>, &, \" and \\' with their HTML version)"
+          "description": "Escape or unescape HTML entities like angle brackets and quotes."
         },
         {
           "id": "url-parser",
-          "title": "URL parser",
+          "title": "URL Parser — Protocol, Params & Parts",
           "url": "https://devtol.online/url-parser",
-          "description": "Parse a URL into its separate constituent parts (protocol, origin, params, port, username-password, ...)"
+          "description": "Parse a URL into protocol, origin, params, port and more."
         },
         {
           "id": "device-information",
@@ -466,25 +472,25 @@
         },
         {
           "id": "mime-types",
-          "title": "MIME types",
+          "title": "MIME Types — Extensions Converter",
           "url": "https://devtol.online/mime-types",
           "description": "Convert MIME types to file extensions and vice-versa."
         },
         {
           "id": "jwt-parser",
-          "title": "JWT parser",
+          "title": "JWT Decoder — Free, No Sign Up",
           "url": "https://devtol.online/jwt-parser",
           "description": "Parse and decode your JSON Web Token (jwt) and display its content."
         },
         {
           "id": "keycode-info",
-          "title": "Keycode info",
+          "title": "Keycode Info — Find Any Key Code",
           "url": "https://devtol.online/keycode-info",
           "description": "Find the javascript keycode, code, location and modifiers of any pressed key."
         },
         {
           "id": "slugify-string",
-          "title": "Slugify string",
+          "title": "Slugify String — URL-Safe Slugs",
           "url": "https://devtol.online/slugify-string",
           "description": "Make a string url, filename and id safe."
         },
@@ -492,7 +498,7 @@
           "id": "html-wysiwyg-editor",
           "title": "HTML WYSIWYG editor",
           "url": "https://devtol.online/html-wysiwyg-editor",
-          "description": "Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately."
+          "description": "Feature-rich WYSIWYG HTML editor that outputs source code instantly."
         },
         {
           "id": "user-agent-parser",
@@ -508,7 +514,7 @@
         },
         {
           "id": "json-diff",
-          "title": "JSON diff",
+          "title": "JSON Diff — Compare JSON Objects",
           "url": "https://devtol.online/json-diff",
           "description": "Compare two JSON objects and get the differences between them."
         },
@@ -554,7 +560,7 @@
       "tools": [
         {
           "id": "git-memo",
-          "title": "Git cheatsheet",
+          "title": "Git Cheatsheet — Common Commands",
           "url": "https://devtol.online/git-memo",
           "description": "Git is a decentralized version management software. With this cheatsheet, you will have quick access to the most common git commands."
         },
@@ -572,25 +578,25 @@
         },
         {
           "id": "json-prettify",
-          "title": "JSON prettify and format",
+          "title": "JSON Formatter — Free, No Sign Up",
           "url": "https://devtol.online/json-prettify",
           "description": "Prettify your JSON string into a friendly, human-readable format."
         },
         {
           "id": "json-minify",
-          "title": "JSON minify",
+          "title": "JSON Minifier — Free, No Sign Up",
           "url": "https://devtol.online/json-minify",
           "description": "Minify and compress your JSON by removing unnecessary whitespace."
         },
         {
           "id": "json-to-csv",
-          "title": "JSON to CSV",
+          "title": "JSON to CSV Converter — Headers Included",
           "url": "https://devtol.online/json-to-csv",
           "description": "Convert JSON to CSV with automatic header detection."
         },
         {
           "id": "sql-prettify",
-          "title": "SQL prettify and format",
+          "title": "SQL Formatter — Free, No Sign Up",
           "url": "https://devtol.online/sql-prettify",
           "description": "Format and prettify your SQL queries online (it supports various SQL dialects)."
         },
@@ -626,7 +632,7 @@
         },
         {
           "id": "regex-tester",
-          "title": "Regex Tester",
+          "title": "Regex Tester — Test Patterns Live",
           "url": "https://devtol.online/regex-tester",
           "description": "Test your regular expressions with sample text."
         },
@@ -640,7 +646,7 @@
           "id": "curl-to-code-converter",
           "title": "cURL to code converter",
           "url": "https://devtol.online/curl-to-code-converter",
-          "description": "Convert cURL commands into clean, production-ready code in Python, JavaScript, TypeScript, Go, PHP, Rust, and Java with 100% client-side privacy."
+          "description": "Convert cURL commands into clean code in Python, JS, Go, PHP and more."
         }
       ]
     },
@@ -657,13 +663,13 @@
           "id": "ipv4-address-converter",
           "title": "IPv4 address converter",
           "url": "https://devtol.online/ipv4-address-converter",
-          "description": "Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it."
+          "description": "Convert an IP address to decimal, binary, hex, or IPv6."
         },
         {
           "id": "ipv4-range-expander",
           "title": "IPv4 range expander",
           "url": "https://devtol.online/ipv4-range-expander",
-          "description": "Given a start and an end IPv4 address, this tool calculates a valid IPv4 subnet along with its CIDR notation."
+          "description": "Calculate a valid IPv4 subnet and CIDR from a start and end IP."
         },
         {
           "id": "mac-address-lookup",
@@ -675,7 +681,7 @@
           "id": "mac-address-generator",
           "title": "MAC address generator",
           "url": "https://devtol.online/mac-address-generator",
-          "description": "Enter the quantity and prefix. MAC addresses will be generated in your chosen case (uppercase or lowercase)"
+          "description": "Generate MAC addresses in bulk, uppercase or lowercase."
         },
         {
           "id": "ipv6-ula-generator",
@@ -692,13 +698,13 @@
           "id": "math-evaluator",
           "title": "Math evaluator",
           "url": "https://devtol.online/math-evaluator",
-          "description": "A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc."
+          "description": "Evaluate math expressions with functions like sqrt, cos, sin, abs."
         },
         {
           "id": "eta-calculator",
-          "title": "ETA calculator",
+          "title": "ETA Calculator — Arrival & End Time",
           "url": "https://devtol.online/eta-calculator",
-          "description": "An ETA (Estimated Time of Arrival) calculator to determine the approximate end time of a task, for example, the end time and duration of a file download."
+          "description": "Calculate the end time of a task or download from its duration."
         },
         {
           "id": "percentage-calculator",
@@ -713,7 +719,7 @@
       "tools": [
         {
           "id": "chronometer",
-          "title": "Chronometer",
+          "title": "Chronometer — Online Stopwatch & Timer",
           "url": "https://devtol.online/chronometer",
           "description": "Monitor the duration of a thing. Basically a chronometer with simple chronometer features."
         },
@@ -721,7 +727,7 @@
           "id": "temperature-converter",
           "title": "Temperature converter",
           "url": "https://devtol.online/temperature-converter",
-          "description": "Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer."
+          "description": "Convert temperatures: Kelvin, Celsius, Fahrenheit, Rankine and more."
         },
         {
           "id": "benchmark-builder",
@@ -738,17 +744,17 @@
           "id": "lorem-ipsum-generator",
           "title": "Lorem ipsum generator",
           "url": "https://devtol.online/lorem-ipsum-generator",
-          "description": "Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content"
+          "description": "Generate placeholder text to preview document and typeface layouts."
         },
         {
           "id": "text-statistics",
           "title": "Text statistics",
           "url": "https://devtol.online/text-statistics",
-          "description": "Get information about a text, the number of characters, the number of words, its size in bytes, ..."
+          "description": "Count characters, words and bytes in any text, instantly."
         },
         {
           "id": "emoji-picker",
-          "title": "Emoji picker",
+          "title": "Emoji Picker — Copy & Paste Emojis",
           "url": "https://devtol.online/emoji-picker",
           "description": "Copy and paste emojis easily and get the unicode and code points value of each emoji."
         },
@@ -760,7 +766,7 @@
         },
         {
           "id": "text-diff",
-          "title": "Text diff",
+          "title": "Text Diff — Compare Two Texts",
           "url": "https://devtol.online/text-diff",
           "description": "Compare two texts and see the differences between them."
         },
@@ -768,7 +774,7 @@
           "id": "numeronym-generator",
           "title": "Numeronym generator",
           "url": "https://devtol.online/numeronym-generator",
-          "description": "A numeronym is a word where a number is used to form an abbreviation. For example, \"i18n\" is a numeronym of \"internationalization\" where 18 stands for the number of letters between the first i and the last n in the word."
+          "description": "A numeronym shortens a word with a number, like i18n for internationalization."
         },
         {
           "id": "ascii-text-drawer",

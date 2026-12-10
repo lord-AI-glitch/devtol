@@ -10,22 +10,21 @@
 ## Developer Utilities Directory
 
 ### PDF Tools
-- [PDF Editor](https://devtol.online/pdf-editor): 100% Free Client-Side PDF Editor. Edit PDF text directly, find & replace text with full Arabic support, load system fonts, add signatures, draw, and redact PDFs securely in your browser.
-- [Merge PDF](https://devtol.online/pdf-merge): Merge multiple PDF files into one. 100% client-side - files never leave your browser.
-- [Split PDF](https://devtol.online/pdf-split): Split or extract specific pages from a PDF file. Client-side processing, total privacy.
-- [Compress PDF](https://devtol.online/pdf-compress): Reduce PDF file size with adjustable quality. 100% browser-based, no uploads.
-- [PDF to Image](https://devtol.online/pdf-to-image): Convert PDF pages to PNG or JPG images. Download all pages as a ZIP. Client-side only.
+- [PDF Editor Without Login — Free](https://devtol.online/pdf-editor): 100% Free Client-Side PDF Editor. Edit PDF text directly, find & replace text with full Arabic support, load system fonts, add signatures, draw, and redact PDFs securely in your browser.
+- [Merge PDF — Combine Files Into One](https://devtol.online/pdf-merge): Merge multiple PDF files into one. 100% client-side - files never leave your browser.
+- [Split PDF — Extract Pages Free](https://devtol.online/pdf-split): Split or extract specific pages from a PDF file. Client-side processing, total privacy.
+- [Compress PDF — Reduce File Size](https://devtol.online/pdf-compress): Reduce PDF file size with adjustable quality. 100% browser-based, no uploads.
+- [PDF to Image — Convert Pages to PNG](https://devtol.online/pdf-to-image): Convert PDF pages to PNG or JPG images. Download all pages as a ZIP. Client-side only.
 - [Images to PDF](https://devtol.online/images-to-pdf): Convert JPG, PNG, or WebP images into a single PDF document. No server uploads.
-- [PDF Protect & Unlock](https://devtol.online/pdf-protect): Password-protect or unlock PDF files directly in your browser. Zero server uploads.
 - [Organize PDF Pages](https://devtol.online/pdf-organize): Reorder and rotate PDF pages visually. Drag and rearrange pages then download.
 - [PDF OCR Text Extractor](https://devtol.online/pdf-ocr): Extract text from scanned PDFs and images using OCR. Supports multiple languages.
-- [PDF Redaction Tool](https://devtol.online/pdf-redact): Permanently redact sensitive text from PDF files. Client-side privacy guaranteed.
 - [PDF Watermark](https://devtol.online/pdf-watermark-tool): Add text watermarks to all pages of a PDF. Custom position, opacity, and font.
+- [PDF signature checker](https://devtol.online/pdf-signature-checker): Verify PDF signatures to check if file contents were altered.
 
 ### AI Tools
-- [AI token & LLM cost calculator](https://devtol.online/ai-token-cost-calculator): Estimate prompt tokens via BPE heuristic and compare live pricing across OpenAI, Anthropic, Gemini, and DeepSeek with prompt caching discounts.
-- [AI regex generator & structural explainer](https://devtol.online/ai-regex-generator-explainer): Generate regular expressions from natural language prompts, disassemble pattern structures, test live strings with capture groups, and export production code.
-- [SQL to ORM schema converter](https://devtol.online/sql-to-orm-converter): Convert raw SQL CREATE TABLE DDL statements into Prisma schemas, SQLAlchemy 2.0 models, Drizzle ORM, TypeORM, Go GORM, and TypeScript interfaces.
+- [AI token & LLM cost calculator](https://devtol.online/ai-token-cost-calculator): Estimate LLM prompt tokens and compare pricing across providers.
+- [AI regex generator & structural explainer](https://devtol.online/ai-regex-generator-explainer): Generate regex from plain words, test strings live, and export code.
+- [SQL to ORM schema converter](https://devtol.online/sql-to-orm-converter): Convert SQL CREATE TABLE statements into Prisma, SQLAlchemy or Drizzle models.
 
 ### Image & Media
 - [Image Compressor](https://devtol.online/image-compressor): Compress JPG, PNG, and WebP images up to 90% smaller. Real-time preview, no uploads.
@@ -33,10 +32,10 @@
 - [Image Resizer & Cropper](https://devtol.online/image-resizer): Resize images to exact dimensions or crop to standard aspect ratios. No server uploads.
 - [SVG to PNG/JPG Converter](https://devtol.online/svg-converter): Convert SVG vector files to PNG, JPG at any scale. Upload file or paste SVG code.
 - [EXIF Metadata Viewer](https://devtol.online/exif-viewer): View and strip EXIF metadata from photos. See camera settings, GPS location and more.
-- [Video to GIF](https://devtol.online/video-to-gif): Convert video clips to animated GIF. Set start/end time, size and FPS. Client-side.
+- [Video to GIF — Convert Clips Free](https://devtol.online/video-to-gif): Convert video clips to animated GIF. Set start/end time, size and FPS. Client-side.
 - [Color Palette Generator](https://devtol.online/color-palette): Generate color palettes, convert between HEX/RGB/HSL/CMYK and check WCAG contrast ratios.
-- [Favicon Generator](https://devtol.online/favicon-generator): Generate all favicon sizes (16x16 to 512x512) and app icons from a single image. Download as ZIP.
-- [Image Watermark](https://devtol.online/image-watermark): Add text or image watermarks to photos with custom position, opacity and style.
+- [Favicon Generator](https://devtol.online/favicon-generator): Generate all favicon sizes and app icons from one image, as a ZIP.
+- [Image Watermark](https://devtol.online/image-watermark): Add text watermarks to photos with custom position, opacity and style.
 - [QR Code Scanner](https://devtol.online/qr-scanner): Scan QR codes from images or your camera. Detects URLs, WiFi, vCards and plain text.
 
 ### Text Utilities
@@ -45,24 +44,24 @@
 - [Text Sorter & Deduplicator](https://devtol.online/text-sorter): Sort lines, remove duplicates, trim whitespace and clean text. Multiple sort options.
 - [YAML Validator & Formatter](https://devtol.online/yaml-validator): Validate, format, and convert YAML to JSON. Get detailed syntax error messages.
 - [Text Encrypt & Decrypt](https://devtol.online/text-encrypt): Encrypt and decrypt text with AES-GCM using a password. Runs 100% in your browser.
-- [JWT Builder & Signer](https://devtol.online/jwt-builder): Build, sign and decode JSON Web Tokens with custom header, payload and HMAC-SHA256 secret.
+- [JWT Generator — Free, No Sign Up](https://devtol.online/jwt-builder): Build, sign and decode JWTs with custom header, payload and secret.
 - [Image OCR Text Extractor](https://devtol.online/image-ocr): Extract text from images using OCR. Supports English, Arabic, French, German and more.
-- [Mock Data Generator](https://devtol.online/mock-data-generator): Generate realistic dummy data: names, emails, addresses, UUIDs, dates. Export as JSON or CSV.
+- [Mock Data Generator](https://devtol.online/mock-data-generator): Generate realistic dummy data: names, emails, UUIDs, dates.
 - [Line Deduplicator](https://devtol.online/line-deduplicator): Remove duplicate lines, sort, trim whitespace and clean text lists instantly.
 - [Text to Speech](https://devtol.online/text-to-speech): Convert text to audio with browser-native speech synthesis. Adjust voice, speed, and pitch.
 
 ### Crypto
-- [Token generator](https://devtol.online/token-generator): Generate random string with the chars you want, uppercase or lowercase letters, numbers and/or symbols.
-- [Hash text](https://devtol.online/hash-text): Hash a text string using the function you need : MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 or RIPEMD160
-- [Bcrypt](https://devtol.online/bcrypt): Hash and compare text string using bcrypt. Bcrypt is a password-hashing function based on the Blowfish cipher.
-- [UUIDs generator](https://devtol.online/uuid-generator): A Universally Unique Identifier (UUID) is a 128-bit number used to identify information in computer systems. The number of possible UUIDs is 16^32, which is 2^128 or about 3.4x10^38 (which is a lot!).
-- [ULID generator](https://devtol.online/ulid-generator): Generate random Universally Unique Lexicographically Sortable Identifier (ULID).
-- [Encrypt / decrypt text](https://devtol.online/encryption): Encrypt clear text and decrypt ciphertext using crypto algorithms like AES, TripleDES, Rabbit or RC4.
-- [BIP39 passphrase generator](https://devtol.online/bip39-generator): Generate a BIP39 passphrase from an existing or random mnemonic, or get the mnemonic from the passphrase.
+- [Token generator](https://devtol.online/token-generator): Generate random strings with letters, numbers and symbols.
+- [Hash Text Generator — MD5, SHA & SHA256](https://devtol.online/hash-text): Hash text with MD5, SHA1, SHA256, SHA512, SHA3 or RIPEMD160.
+- [Bcrypt Password Hash Generator — Free](https://devtol.online/bcrypt): Hash and compare text with bcrypt, the Blowfish password hash.
+- [UUIDs generator](https://devtol.online/uuid-generator): Generate UUIDs — 128-bit unique IDs for your systems.
+- [ULID Generator — Unique IDs Free](https://devtol.online/ulid-generator): Generate random Universally Unique Lexicographically Sortable Identifier (ULID).
+- [Encrypt / decrypt text](https://devtol.online/encryption): Encrypt and decrypt text with AES, TripleDES, Rabbit or RC4.
+- [BIP39 passphrase generator](https://devtol.online/bip39-generator): Generate a BIP39 passphrase from a mnemonic, or get the mnemonic back.
 - [Hmac generator](https://devtol.online/hmac-generator): Computes a hash-based message authentication code (HMAC) using a secret key and your favorite hashing function.
 - [RSA key pair generator](https://devtol.online/rsa-key-pair-generator): Generate a new random RSA private and public pem certificate key pair.
-- [Password strength analyser](https://devtol.online/password-strength-analyser): Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
-- [PDF signature checker](https://devtol.online/pdf-signature-checker): Verify the signatures of a PDF file. A signed PDF file contains one or more signatures that may be used to determine whether the contents of the file have been altered since the file was signed.
+- [Password Strength Checker — Free](https://devtol.online/password-strength-analyser): Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
+- [PDF signature checker](https://devtol.online/pdf-signature-checker): Verify PDF signatures to check if file contents were altered.
 
 ### Converter
 - [Date-time converter](https://devtol.online/date-converter): Convert date and time into the various different formats
@@ -78,30 +77,30 @@
 - [YAML to JSON converter](https://devtol.online/yaml-to-json-converter): Simply convert YAML to JSON with this online live converter.
 - [YAML to TOML](https://devtol.online/yaml-to-toml): Parse and convert YAML to TOML.
 - [JSON to YAML converter](https://devtol.online/json-to-yaml-converter): Simply convert JSON to YAML with this online live converter.
-- [JSON to TOML](https://devtol.online/json-to-toml): Parse and convert JSON to TOML.
-- [List converter](https://devtol.online/list-converter): This tool can process column-based data and apply various changes (transpose, add prefix and suffix, reverse list, sort list, lowercase values, truncate values) to each row.
-- [TOML to JSON](https://devtol.online/toml-to-json): Parse and convert TOML to JSON.
+- [JSON to TOML Converter — Free](https://devtol.online/json-to-toml): Parse and convert JSON to TOML.
+- [List Converter — Sort, Reverse & Format](https://devtol.online/list-converter): Process column data: transpose, sort, reverse, and add prefixes.
+- [TOML to JSON Converter — Free](https://devtol.online/toml-to-json): Parse and convert TOML to JSON.
 - [TOML to YAML](https://devtol.online/toml-to-yaml): Parse and convert TOML to YAML.
-- [XML to JSON](https://devtol.online/xml-to-json): Convert XML to JSON
-- [JSON to XML](https://devtol.online/json-to-xml): Convert JSON to XML
+- [XML to JSON Converter — Free](https://devtol.online/xml-to-json): Convert XML to JSON
+- [JSON to XML Converter — Free](https://devtol.online/json-to-xml): Convert JSON to XML
 - [Markdown to HTML](https://devtol.online/markdown-to-html): Convert Markdown to Html and allow to print (as PDF)
 
 ### Web
-- [Encode/decode URL-formatted strings](https://devtol.online/url-encoder): Encode text to URL-encoded format (also known as "percent-encoded"), or decode from it.
-- [Escape HTML entities](https://devtol.online/html-entities): Escape or unescape HTML entities (replace characters like <,>, &, " and \' with their HTML version)
-- [URL parser](https://devtol.online/url-parser): Parse a URL into its separate constituent parts (protocol, origin, params, port, username-password, ...)
+- [Encode/decode URL-formatted strings](https://devtol.online/url-encoder): Encode text to URL format, or decode it back.
+- [Escape HTML entities](https://devtol.online/html-entities): Escape or unescape HTML entities like angle brackets and quotes.
+- [URL Parser — Protocol, Params & Parts](https://devtol.online/url-parser): Parse a URL into protocol, origin, params, port and more.
 - [Device information](https://devtol.online/device-information): Get information about your current device (screen size, pixel-ratio, user agent, ...)
 - [Basic auth generator](https://devtol.online/basic-auth-generator): Generate a base64 basic auth header from a username and password.
 - [Open graph meta generator](https://devtol.online/og-meta-generator): Generate open-graph and socials HTML meta tags for your website.
 - [OTP code generator](https://devtol.online/otp-generator): Generate and validate time-based OTP (one time password) for multi-factor authentication.
-- [MIME types](https://devtol.online/mime-types): Convert MIME types to file extensions and vice-versa.
-- [JWT parser](https://devtol.online/jwt-parser): Parse and decode your JSON Web Token (jwt) and display its content.
-- [Keycode info](https://devtol.online/keycode-info): Find the javascript keycode, code, location and modifiers of any pressed key.
-- [Slugify string](https://devtol.online/slugify-string): Make a string url, filename and id safe.
-- [HTML WYSIWYG editor](https://devtol.online/html-wysiwyg-editor): Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately.
+- [MIME Types — Extensions Converter](https://devtol.online/mime-types): Convert MIME types to file extensions and vice-versa.
+- [JWT Decoder — Free, No Sign Up](https://devtol.online/jwt-parser): Parse and decode your JSON Web Token (jwt) and display its content.
+- [Keycode Info — Find Any Key Code](https://devtol.online/keycode-info): Find the javascript keycode, code, location and modifiers of any pressed key.
+- [Slugify String — URL-Safe Slugs](https://devtol.online/slugify-string): Make a string url, filename and id safe.
+- [HTML WYSIWYG editor](https://devtol.online/html-wysiwyg-editor): Feature-rich WYSIWYG HTML editor that outputs source code instantly.
 - [User-agent parser](https://devtol.online/user-agent-parser): Detect and parse Browser, Engine, OS, CPU, and Device type/model from an user-agent string.
 - [HTTP status codes](https://devtol.online/http-status-codes): The list of all HTTP status codes, their name, and their meaning.
-- [JSON diff](https://devtol.online/json-diff): Compare two JSON objects and get the differences between them.
+- [JSON Diff — Compare JSON Objects](https://devtol.online/json-diff): Compare two JSON objects and get the differences between them.
 - [Outlook Safelink decoder](https://devtol.online/safelink-decoder): Decode Outlook SafeLink links
 
 ### Images and videos
@@ -111,47 +110,47 @@
 - [Camera recorder](https://devtol.online/camera-recorder): Take a picture or record a video from your webcam or camera.
 
 ### Development
-- [Git cheatsheet](https://devtol.online/git-memo): Git is a decentralized version management software. With this cheatsheet, you will have quick access to the most common git commands.
+- [Git Cheatsheet — Common Commands](https://devtol.online/git-memo): Git is a decentralized version management software. With this cheatsheet, you will have quick access to the most common git commands.
 - [Random port generator](https://devtol.online/random-port-generator): Generate random port numbers outside of the range of "known" ports (0-1023).
 - [Crontab generator](https://devtol.online/crontab-generator): Validate and generate crontab and get the human-readable description of the cron schedule.
-- [JSON prettify and format](https://devtol.online/json-prettify): Prettify your JSON string into a friendly, human-readable format.
-- [JSON minify](https://devtol.online/json-minify): Minify and compress your JSON by removing unnecessary whitespace.
-- [JSON to CSV](https://devtol.online/json-to-csv): Convert JSON to CSV with automatic header detection.
-- [SQL prettify and format](https://devtol.online/sql-prettify): Format and prettify your SQL queries online (it supports various SQL dialects).
+- [JSON Formatter — Free, No Sign Up](https://devtol.online/json-prettify): Prettify your JSON string into a friendly, human-readable format.
+- [JSON Minifier — Free, No Sign Up](https://devtol.online/json-minify): Minify and compress your JSON by removing unnecessary whitespace.
+- [JSON to CSV Converter — Headers Included](https://devtol.online/json-to-csv): Convert JSON to CSV with automatic header detection.
+- [SQL Formatter — Free, No Sign Up](https://devtol.online/sql-prettify): Format and prettify your SQL queries online (it supports various SQL dialects).
 - [Chmod calculator](https://devtol.online/chmod-calculator): Compute your chmod permissions and commands with this online chmod calculator.
 - [Docker run to Docker compose converter](https://devtol.online/docker-run-to-docker-compose-converter): Transforms "docker run" commands into docker-compose files!
 - [XML formatter](https://devtol.online/xml-formatter): Prettify your XML string into a friendly, human-readable format.
 - [YAML prettify and format](https://devtol.online/yaml-prettify): Prettify your YAML string into a friendly, human-readable format.
 - [Email normalizer](https://devtol.online/email-normalizer): Normalize email addresses to a standard format for easier comparison. Useful for deduplication and data cleaning.
-- [Regex Tester](https://devtol.online/regex-tester): Test your regular expressions with sample text.
+- [Regex Tester — Test Patterns Live](https://devtol.online/regex-tester): Test your regular expressions with sample text.
 - [Regex cheatsheet](https://devtol.online/regex-memo): Javascript Regex/Regular Expression cheatsheet
-- [cURL to code converter](https://devtol.online/curl-to-code-converter): Convert cURL commands into clean, production-ready code in Python, JavaScript, TypeScript, Go, PHP, Rust, and Java with 100% client-side privacy.
+- [cURL to code converter](https://devtol.online/curl-to-code-converter): Convert cURL commands into clean code in Python, JS, Go, PHP and more.
 
 ### Network
 - [IPv4 subnet calculator](https://devtol.online/ipv4-subnet-calculator): Parse your IPv4 CIDR blocks and get all the info you need about your subnet.
-- [IPv4 address converter](https://devtol.online/ipv4-address-converter): Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it.
-- [IPv4 range expander](https://devtol.online/ipv4-range-expander): Given a start and an end IPv4 address, this tool calculates a valid IPv4 subnet along with its CIDR notation.
+- [IPv4 address converter](https://devtol.online/ipv4-address-converter): Convert an IP address to decimal, binary, hex, or IPv6.
+- [IPv4 range expander](https://devtol.online/ipv4-range-expander): Calculate a valid IPv4 subnet and CIDR from a start and end IP.
 - [MAC address lookup](https://devtol.online/mac-address-lookup): Find the vendor and manufacturer of a device by its MAC address.
-- [MAC address generator](https://devtol.online/mac-address-generator): Enter the quantity and prefix. MAC addresses will be generated in your chosen case (uppercase or lowercase)
+- [MAC address generator](https://devtol.online/mac-address-generator): Generate MAC addresses in bulk, uppercase or lowercase.
 - [IPv6 ULA generator](https://devtol.online/ipv6-ula-generator): Generate your own local, non-routable IP addresses for your network according to RFC4193.
 
 ### Math
-- [Math evaluator](https://devtol.online/math-evaluator): A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc.
-- [ETA calculator](https://devtol.online/eta-calculator): An ETA (Estimated Time of Arrival) calculator to determine the approximate end time of a task, for example, the end time and duration of a file download.
+- [Math evaluator](https://devtol.online/math-evaluator): Evaluate math expressions with functions like sqrt, cos, sin, abs.
+- [ETA Calculator — Arrival & End Time](https://devtol.online/eta-calculator): Calculate the end time of a task or download from its duration.
 - [Percentage calculator](https://devtol.online/percentage-calculator): Easily calculate percentages from a value to another value, or from a percentage to a value.
 
 ### Measurement
-- [Chronometer](https://devtol.online/chronometer): Monitor the duration of a thing. Basically a chronometer with simple chronometer features.
-- [Temperature converter](https://devtol.online/temperature-converter): Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer.
+- [Chronometer — Online Stopwatch & Timer](https://devtol.online/chronometer): Monitor the duration of a thing. Basically a chronometer with simple chronometer features.
+- [Temperature converter](https://devtol.online/temperature-converter): Convert temperatures: Kelvin, Celsius, Fahrenheit, Rankine and more.
 - [Benchmark builder](https://devtol.online/benchmark-builder): Easily compare execution time of tasks with this very simple online benchmark builder.
 
 ### Text
-- [Lorem ipsum generator](https://devtol.online/lorem-ipsum-generator): Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content
-- [Text statistics](https://devtol.online/text-statistics): Get information about a text, the number of characters, the number of words, its size in bytes, ...
-- [Emoji picker](https://devtol.online/emoji-picker): Copy and paste emojis easily and get the unicode and code points value of each emoji.
+- [Lorem ipsum generator](https://devtol.online/lorem-ipsum-generator): Generate placeholder text to preview document and typeface layouts.
+- [Text statistics](https://devtol.online/text-statistics): Count characters, words and bytes in any text, instantly.
+- [Emoji Picker — Copy & Paste Emojis](https://devtol.online/emoji-picker): Copy and paste emojis easily and get the unicode and code points value of each emoji.
 - [String obfuscator](https://devtol.online/string-obfuscator): Obfuscate a string (like a secret, an IBAN, or a token) to make it shareable and identifiable without revealing its content.
-- [Text diff](https://devtol.online/text-diff): Compare two texts and see the differences between them.
-- [Numeronym generator](https://devtol.online/numeronym-generator): A numeronym is a word where a number is used to form an abbreviation. For example, "i18n" is a numeronym of "internationalization" where 18 stands for the number of letters between the first i and the last n in the word.
+- [Text Diff — Compare Two Texts](https://devtol.online/text-diff): Compare two texts and see the differences between them.
+- [Numeronym generator](https://devtol.online/numeronym-generator): A numeronym shortens a word with a number, like i18n for internationalization.
 - [ASCII Art Text Generator](https://devtol.online/ascii-text-drawer): Create ASCII art text with many fonts and styles.
 
 ### Data
