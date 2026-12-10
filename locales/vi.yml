@@ -676,3 +676,10 @@ pages:
   images-to-pdf/png-to-pdf:
     title: Đổi PNG sang PDF chất lượng cao
     description: Chuyển ảnh đồ hoạ và minh hoạ PNG không mất dữ liệu thành tài liệu PDF chuyên nghiệp ngay tức thì, mọi thứ chạy cục bộ.
+
+  privacy-policy:
+    title: Chính sách Bảo mật — Xử lý Dữ liệu Cục bộ Không Tải lên Máy chủ
+    description: "DevTol không truyền dữ liệu người dùng: tính toán 100% phía client, không cookie, không ghi log, tuân thủ GDPR theo kiến trúc."
+  terms-of-service:
+    title: Điều khoản Dịch vụ — Công cụ Lập trình viên Mã nguồn Mở Miễn phí
+    description: "Quy tắc sử dụng DevTol: công cụ cấp phép MIT, không bảo hành, sử dụng có trách nhiệm. Không cần đăng ký."

@@ -567,3 +567,10 @@ pages:
   images-to-pdf/png-to-pdf:
     title: PNG 转高质量 PDF
     description: 把无损的 PNG 图形与插画即时转换成专业的 PDF 文档，转换过程全部在你的浏览器中完成，图像细节与色彩都不会有任何损失。
+
+  privacy-policy:
+    title: 隐私政策 — 本地数据处理，无服务器上传
+    description: "DevTol 不传输用户数据：100% 客户端计算，无 Cookie，无日志记录，架构设计符合 GDPR。"
+  terms-of-service:
+    title: 服务条款 — 免费开源开发者工具
+    description: "DevTol 使用规则：MIT 许可工具，无担保，负责任使用。无需注册。"

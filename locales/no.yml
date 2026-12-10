@@ -627,3 +627,10 @@ pages:
   images-to-pdf/png-to-pdf:
     title: Gjør PNG om til PDF i høy kvalitet
     description: Sett tapsfri PNG-grafikk og illustrasjoner sammen til profesjonelle PDF-dokumenter med en gang, helt lokalt.
+
+  privacy-policy:
+    title: Personvernerklæring — Lokal Databehandling Uten Opplasting
+    description: "DevTol overfører ingen brukerdata: 100% klientside beregning, ingen informasjonskapsler, ingen logging, GDPR-kompatibel av design."
+  terms-of-service:
+    title: Brukervilkår — Gratis Åpen Kildekode Utviklerverktøy
+    description: "Bruksregler for DevTol: MIT-lisensierte verktøy, ingen garanti, ansvarlig bruk. Ingen registrering kreves."

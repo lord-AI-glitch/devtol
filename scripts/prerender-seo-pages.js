@@ -5,6 +5,7 @@ import YAML from 'yaml';
 import MarkdownIt from 'markdown-it';
 import katex from 'katex';
 import { getHomePrerenderContent, getLegalPageArticleHtml } from './seo-content-templates.js';
+import { buildSubtoolArticleHtml, SUBTOOL_CONTENT } from './subtool-content.js';
 import { vsComparisons } from '../src/data/vs-comparisons.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -991,6 +992,23 @@ for (const tool of toolsList) {
   slugsByCategory.get(tool.category).push(tool.slug);
 }
 
+// Map tool slug → subtool scenarios (for parent tool pages to link their subtools).
+// Built from a static parent→children list; the full scenario data is defined later.
+const TOOL_PATH_TO_SUBTOOLS = {
+  'color-converter': ['hex-to-rgb', 'rgb-to-hex', 'hex-to-hsl', 'rgb-to-hsl'],
+  'date-converter': ['unix-timestamp-to-utc', 'unix-timestamp-to-iso', 'iso-to-unix-timestamp'],
+  'docker-run-to-docker-compose-converter': ['nginx', 'postgres', 'redis', 'mysql', 'mongodb', 'rabbitmq', 'wordpress'],
+  'images-to-pdf': ['jpg-to-pdf', 'png-to-pdf'],
+  'pdf-split': ['extract-pages', 'split-by-range'],
+  'pdf-to-image': ['pdf-to-jpg', 'pdf-to-png'],
+};
+const toolPathToSlug = new Map(toolsList.map(t => [t.path, t.slug]));
+const subtoolsByToolSlug = new Map();
+for (const [toolSlugOrPath, children] of Object.entries(TOOL_PATH_TO_SUBTOOLS)) {
+  const toolSlug = toolPathToSlug.get(`/${toolSlugOrPath}`) || toolSlugOrPath;
+  subtoolsByToolSlug.set(toolSlug, children);
+}
+
 // 1. Prerender all tools across all 10 languages
 for (let i = 0; i < totalTools; i++) {
   const tool = toolsList[i];
@@ -1011,6 +1029,17 @@ for (let i = 0; i < totalTools; i++) {
       title: 'Free PDF Tools Online',
       description: 'Compress, merge, split, convert, and edit PDF documents locally in your browser. Zero file uploads, unlimited tasks, total privacy.',
     });
+  }
+  // Add subtool links for parent tools that have scenario sub-pages
+  const subtoolSlugs = subtoolsByToolSlug.get(tool.slug);
+  if (subtoolSlugs) {
+    for (const childSlug of subtoolSlugs) {
+      relatedTools.push({
+        slug: `${tool.slug}/${childSlug}`,
+        title: childSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+        description: `${tool.title} — ${childSlug}`,
+      });
+    }
   }
 
   // 1A. English (Default)
@@ -1575,55 +1604,133 @@ function buildComparisonArticleHtml(sc, isAr = false) {
   `;
 }
 
+// Build parent-child map for non-vs subtool internal navigation
+const subtoolChildren = new Map();
+for (const sc of programmaticScenarios) {
+  if (sc.toolSlug !== undefined) continue;
+  const slashIdx = sc.pathSlug.indexOf('/');
+  if (slashIdx === -1) continue;
+  const parentSlug = sc.pathSlug.slice(0, slashIdx);
+  if (!subtoolChildren.has(parentSlug)) subtoolChildren.set(parentSlug, []);
+  subtoolChildren.get(parentSlug).push(sc);
+}
+
+function buildSubtoolNavHtml(sc, lang) {
+  const slashIdx = sc.pathSlug.indexOf('/');
+  if (slashIdx === -1) return '';
+  const parentSlug = sc.pathSlug.slice(0, slashIdx);
+  const siblings = subtoolChildren.get(parentSlug) || [];
+  if (siblings.length <= 1) return '';
+  const isEn = lang === 'en';
+  const isAr = lang === 'ar';
+  const parentHref = isEn ? `/${parentSlug}` : `/${lang}/${parentSlug}`;
+  const parentLabel = isAr ? `↑ ${PARENT_LABELS_AR[parentSlug] || parentSlug}` : `↑ ${PARENT_LABELS_EN[parentSlug] || parentSlug}`;
+  const siblingHeading = isAr ? 'أدوات فرعية أخرى' : 'Other sub-tools';
+  const siblingLinks = siblings
+    .filter(s => s.pathSlug !== sc.pathSlug)
+    .map(s => {
+      const href = isEn ? `/${s.pathSlug}` : `/${lang}/${s.pathSlug}`;
+      const label = isAr && s.titleAr ? s.titleAr : s.title;
+      return `<a href="${href}" style="display: inline-block; padding: 4px 10px; margin: 3px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; text-decoration: none; color: #059669; font-size: 0.85rem;">${escapeHtml(label)}</a>`;
+    }).join('');
+
+  return `
+    <nav style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+      <p style="margin: 0 0 12px 0;"><a href="${parentHref}" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 1rem;">${parentLabel}</a></p>
+      <p style="font-size: 0.9rem; color: #64748b; margin: 0 0 8px 0;">${escapeHtml(siblingHeading)}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 2px;">${siblingLinks}</div>
+    </nav>
+  `;
+}
+
+const PARENT_LABELS_EN = {
+  'color-converter': 'Color Converter',
+  'compress-pdf': 'Compress PDF',
+  'date-converter': 'Date-Time Converter',
+  'docker-run-to-compose': 'Docker Run to Compose',
+  'images-to-pdf': 'Images to PDF',
+  'merge-pdf': 'Merge PDF',
+  'pdf-split': 'PDF Split',
+  'pdf-to-image': 'PDF to Image',
+};
+const PARENT_LABELS_AR = {
+  'color-converter': 'محوّل الألوان',
+  'compress-pdf': 'ضغط PDF',
+  'date-converter': 'محوّل التاريخ والوقت',
+  'docker-run-to-compose': 'تحويل Docker Run إلى Compose',
+  'images-to-pdf': 'تحويل الصور إلى PDF',
+  'merge-pdf': 'دمج PDF',
+  'pdf-split': 'تقسيم PDF',
+  'pdf-to-image': 'تحويل PDF إلى صور',
+};
+
 for (const sc of programmaticScenarios) {
   for (const lang of allLangCodes) {
     const isEn = lang === 'en';
     const localized = localizedPageSeo(sc, lang);
     const title = localized ? localized.title : (lang === 'ar' && sc.titleAr) ? sc.titleAr : sc.title;
     const description = localized ? localized.description : (lang === 'ar' && sc.descAr) ? sc.descAr : sc.description;
-    // /vs/ pages link to the corresponding DevTol tool (they previously had
-    // zero links in served HTML). Non-vs scenarios have no toolSlug.
-    let vsToolCta = '';
+    let articleHtml = '';
+    let pageFaqs = [];
+
     if (sc.toolSlug !== undefined) {
-      const vsTool = sc.toolSlug ? toolBySlug.get(sc.toolSlug) : null;
-      const vsToolLabel = vsTool
-        ? vsTool.title
-        : (sc.toolSlug === 'pdf-tools' ? 'Free PDF Tools' : 'DevTol — 122 Free Tools');
-      const vsToolHref = !sc.toolSlug
-        ? (isEn ? '/' : `/${lang}`)
-        : (isEn ? `/${sc.toolSlug}` : `/${lang}/${sc.toolSlug}`);
-      vsToolCta = lang === 'ar'
-        ? `<p style="margin-top: 24px;">جرّب بديل DevTol الآن: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — مجاني وخاص وبدون تسجيل.</p>`
-        : `<p style="margin-top: 24px;">Try the DevTol alternative now: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — free, private, and no sign-up required.</p>`;
+      // /vs/ comparison pages
+      const vsToolCta = (() => {
+        const vsTool = sc.toolSlug ? toolBySlug.get(sc.toolSlug) : null;
+        const vsToolLabel = vsTool
+          ? vsTool.title
+          : (sc.toolSlug === 'pdf-tools' ? 'Free PDF Tools' : 'DevTol — 122 Free Tools');
+        const vsToolHref = !sc.toolSlug
+          ? (isEn ? '/' : `/${lang}`)
+          : (isEn ? `/${sc.toolSlug}` : `/${lang}/${sc.toolSlug}`);
+        return lang === 'ar'
+          ? `<p style="margin-top: 24px;">جرّب بديل DevTol الآن: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — مجاني وخاص وبدون تسجيل.</p>`
+          : `<p style="margin-top: 24px;">Try the DevTol alternative now: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — free, private, and no sign-up required.</p>`;
+      })();
+      articleHtml = buildComparisonArticleHtml(sc, lang === 'ar') + vsToolCta;
+      if (sc.competitor) {
+        pageFaqs = [
+          {
+            question: lang === 'ar'
+              ? `هل يعتبر DevTol بديلاً مجانياً وآمناً لـ ${sc.competitor}؟`
+              : `Is DevTol a completely free and private alternative to ${sc.competitor}?`,
+            answer: lang === 'ar'
+              ? `نعم، يعمل DevTol مجاناً بنسبة 100% داخل متصفحك عبر تقنية WebAssembly دون رفع أي ملفات أو بيانات إلى أي خادم خارجي.`
+              : `Yes. DevTol is 100% free with no daily limits, sign-ups, or paywalls, and runs entirely inside your browser via WebAssembly so your data never leaves your device.`,
+          },
+          {
+            question: lang === 'ar'
+              ? `ما الفرق الأمني بين DevTol و ${sc.competitor}؟`
+              : `How does DevTol protect sensitive files compared to ${sc.competitor}?`,
+            answer: lang === 'ar'
+              ? `لا يقوم DevTol بإرسال ملفات PDF أو أكواد البرمجة أو مفاتيح التشفير عبر الشبكة إطلاقاً، بل تتم المعالجة محلياً في الذاكرة العشوائية للمتصفح.`
+              : `Unlike cloud-based tools that upload documents to remote servers for processing, DevTol processes all files and tokens locally in browser RAM with zero server telemetry.`,
+          },
+        ];
+      }
+    } else {
+      // Non-vs subtool pages: how-to + FAQ content + internal nav
+      const subtoolArticle = buildSubtoolArticleHtml(sc.pathSlug, lang);
+      const subtoolNav = buildSubtoolNavHtml(sc, lang);
+      articleHtml = subtoolArticle + subtoolNav;
+      const content = SUBTOOL_CONTENT[sc.pathSlug];
+      if (content && content.faqs) {
+        pageFaqs = content.faqs.map(f =>
+          lang === 'ar'
+            ? { question: f.question, answer: f.answer }
+            : { question: f.question, answer: f.answer }
+        );
+      }
     }
-    const compArticle = buildComparisonArticleHtml(sc, lang === 'ar') + vsToolCta;
-    const compFaqs = sc.competitor ? [
-      {
-        question: lang === 'ar'
-          ? `هل يعتبر DevTol بديلاً مجانياً وآمناً لـ ${sc.competitor}؟`
-          : `Is DevTol a completely free and private alternative to ${sc.competitor}?`,
-        answer: lang === 'ar'
-          ? `نعم، يعمل DevTol مجاناً بنسبة 100% داخل متصفحك عبر تقنية WebAssembly دون رفع أي ملفات أو بيانات إلى أي خادم خارجي.`
-          : `Yes. DevTol is 100% free with no daily limits, sign-ups, or paywalls, and runs entirely inside your browser via WebAssembly so your data never leaves your device.`,
-      },
-      {
-        question: lang === 'ar'
-          ? `ما الفرق الأمني بين DevTol و ${sc.competitor}؟`
-          : `How does DevTol protect sensitive files compared to ${sc.competitor}?`,
-        answer: lang === 'ar'
-          ? `لا يقوم DevTol بإرسال ملفات PDF أو أكواد البرمجة أو مفاتيح التشفير عبر الشبكة إطلاقاً، بل تتم المعالجة محلياً في الذاكرة العشوائية للمتصفح.`
-          : `Unlike cloud-based tools that upload documents to remote servers for processing, DevTol processes all files and tokens locally in browser RAM with zero server telemetry.`,
-      },
-    ] : [];
 
     const pageHtml = generatePrerenderedHtml({
       pathSlug: sc.pathSlug,
       title,
       description,
       keywords: sc.keywords,
-      articleHtml: compArticle,
+      articleHtml,
       category: 'DeveloperTools',
-      faqs: compFaqs,
+      faqs: pageFaqs,
       descriptionIsFinal: Boolean(localized),
       lang,
     });

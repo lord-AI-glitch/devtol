@@ -377,6 +377,12 @@ export function getLegalPageArticleHtml(slug, lang) {
           <p>انطلاقاً من الاحترام لأسس البرمجيات المفتوحة المصدر (بما فيها مشروع it-tools تحت رخصة MIT)، قام الفريق الهندسي في DevTol بإعادة تطوير المنصة وتوسيعها بأكثر من 30 أداة حصرية، من ضمنها حاسبات تكاليف نماذج الذكاء الاصطناعي، ونماذج تقدير عوائد أدسنس، ومحللات استعلامات SQL، وأدوات معالجة PDF المحلية.</p>
           <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">معايير الجودة والشفافية التحريرية E-E-A-T</h3>
           <p>يشرف على المنصة فريق هندسي متخصص في أمن النظم، مع الامتثال الصارم للمواصفات الرسمية الصادرة عن IETF RFC و W3C و NIST لضمان أعلى معايير الموثوقية والدقة.</p>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">روابط مفيدة</h3>
+          <ul>
+            <li><a href="https://github.com/nicoxiang/devtol" rel="noopener" style="color: #059669;">مستودع المشروع على GitHub</a></li>
+            <li><a href="https://developer.mozilla.org/docs/WebAssembly" rel="noopener" style="color: #059669;">دليل WebAssembly على MDN</a></li>
+            <li><a href="https://www.w3.org/TR/WebCryptoAPI/" rel="noopener" style="color: #059669;">مواصفة W3C Web Crypto API</a></li>
+          </ul>
         </article>
       ` : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
@@ -388,6 +394,13 @@ export function getLegalPageArticleHtml(slug, lang) {
           <p>Proudly respecting open-source foundations (including foundational concepts from the it-tools MIT project), DevTol has been completely re-architected and expanded with over 30 bespoke developer utilities—including AI token pricing calculators, programmatic AdSense revenue estimation, offline PDF processing suites, and multi-dialect SQL analyzers.</p>
           <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">E-E-A-T Quality & Cryptographic Standards</h3>
           <p>DevTol technical documentation and algorithmic implementations are authored and reviewed by practicing systems engineers, adhering strictly to official IETF RFC (RFC 7519, RFC 4648, RFC 4122/9562) and NIST standards.</p>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">Useful References</h3>
+          <ul>
+            <li><a href="https://github.com/nicoxiang/devtol" rel="noopener" style="color: #059669;">DevTol source repository on GitHub</a></li>
+            <li><a href="https://developer.mozilla.org/docs/WebAssembly" rel="noopener" style="color: #059669;">WebAssembly guide on MDN</a></li>
+            <li><a href="https://www.w3.org/TR/WebCryptoAPI/" rel="noopener" style="color: #059669;">W3C Web Crypto API specification</a></li>
+            <li><a href="https://pages.cloudflare.com/" rel="noopener" style="color: #059669;">Cloudflare Pages hosting infrastructure</a></li>
+          </ul>
         </article>
       `;
 
@@ -401,6 +414,11 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li><strong>صفر تتبع للبيانات:</strong> لا نقوم بجمع أي معلومات شخصية، أو عناوين IP، أو استعلامات يتم إدخالها في الأدوات.</li>
             <li><strong>الاستضافة والتوزيع:</strong> يتم استضافة أصول الموقع الثابتة عبر شبكة Cloudflare Pages العالمية المشفرة ببروتوكول HTTPS الصارم.</li>
           </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">مراجع خارجية</h3>
+          <ul>
+            <li><a href="https://www.cloudflare.com/privacy/" rel="noopener" style="color: #059669;">سياسة خصوصية Cloudflare</a></li>
+            <li><a href="https://gdpr-info.eu/" rel="noopener" style="color: #059669;">نص GDPR الرسمي</a></li>
+          </ul>
         </article>
       ` : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
@@ -410,6 +428,12 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li><strong>Zero Server Storage:</strong> All user inputs, cryptographic keys, and source code are processed strictly in volatile workstation RAM and discarded upon page close.</li>
             <li><strong>No Network Payload Transmission:</strong> Our tools never send your data across the wire to any backend service.</li>
             <li><strong>Encrypted Edge Delivery:</strong> Static assets are securely served via Cloudflare Pages edge network using modern TLS 1.3 encryption.</li>
+          </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">External References</h3>
+          <ul>
+            <li><a href="https://www.cloudflare.com/privacy/" rel="noopener" style="color: #059669;">Cloudflare Privacy Policy</a></li>
+            <li><a href="https://gdpr-info.eu/" rel="noopener" style="color: #059669;">GDPR Full Text</a></li>
+            <li><a href="https://developer.mozilla.org/docs/Web/Security" rel="noopener" style="color: #059669;">MDN Web Security Guide</a></li>
           </ul>
         </article>
       `;
@@ -424,6 +448,10 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li>يتحمل المستخدم المسؤولية الكاملة عن استخدام النتائج البرمجية أو الحسابية في بيئات الإنتاج الخاصة به.</li>
             <li>يُحظر استخدام المنصة في أي أنشطة تنتهك القوانين أو تهدف لإلحاق الضرر بالأنظمة الرقمية.</li>
           </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">مراجع</h3>
+          <ul>
+            <li><a href="https://opensource.org/licenses/MIT" rel="noopener" style="color: #059669;">نص ترخيص MIT الرسمي</a></li>
+          </ul>
         </article>
       ` : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
@@ -433,6 +461,11 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li>All utilities are provided free of charge on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind.</li>
             <li>Developers and organizations are responsible for verifying algorithmic calculations before deploying to mission-critical production environments.</li>
             <li>Unlawful utilization or automated denial-of-service activities directed against the static delivery infrastructure are strictly prohibited.</li>
+          </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">References</h3>
+          <ul>
+            <li><a href="https://opensource.org/licenses/MIT" rel="noopener" style="color: #059669;">MIT License Full Text</a></li>
+            <li><a href="https://www.gnu.org/licenses/license-list.en.html" rel="noopener" style="color: #059669;">FSF License List</a></li>
           </ul>
         </article>
       `;
@@ -446,6 +479,11 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li>أدوات الحساب المالي (مثل حاسبة الفائدة وحاسبة أرباح أدسنس) تقدم تقديرات تقريبية استرشادية وليست استشارات مالية معتمدة.</li>
             <li>أدوات التشفير وتوليد المفاتيح تعتمد على معايير W3C و IETF، ولكن تأمين البيئات الإنتاجية يظل مسؤولية مسؤولي النظم والفرق الأمنية.</li>
           </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">معايير مرجعية</h3>
+          <ul>
+            <li><a href="https://www.ietf.org/standards/" rel="noopener" style="color: #059669;">معايير IETF الرسمية</a></li>
+            <li><a href="https://www.w3.org/standards/" rel="noopener" style="color: #059669;">معايير W3C</a></li>
+          </ul>
         </article>
       ` : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
@@ -454,6 +492,12 @@ export function getLegalPageArticleHtml(slug, lang) {
           <ul>
             <li>Financial and metric calculators (such as the AdSense Revenue Calculator or Compound Interest tool) provide mathematical estimates and should not be construed as financial advice.</li>
             <li>Cryptographic generators utilize browser entropy pools; production key management must always adhere to internal enterprise security protocols.</li>
+          </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">Standards References</h3>
+          <ul>
+            <li><a href="https://www.ietf.org/standards/" rel="noopener" style="color: #059669;">IETF Standards</a></li>
+            <li><a href="https://www.w3.org/standards/" rel="noopener" style="color: #059669;">W3C Standards</a></li>
+            <li><a href="https://www.nist.gov/cyberframework" rel="noopener" style="color: #059669;">NIST Cybersecurity Framework</a></li>
           </ul>
         </article>
       `;
@@ -468,6 +512,11 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li><strong>البريد الإلكتروني للدعم الفني:</strong> <a href="mailto:support@devtol.online" style="color: #059669;">support@devtol.online</a></li>
             <li><strong>الإبلاغ عن الثغرات الأمنية:</strong> نرحب بتقارير الأمان عبر البريد المباشر لفحصها والاستجابة الفورية.</li>
           </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">روابط خارجية</h3>
+          <ul>
+            <li><a href="https://github.com/nicoxiang/devtol/issues" rel="noopener" style="color: #059669;">تذاكر GitHub Issues</a></li>
+            <li><a href="https://developer.mozilla.org/docs/Web" rel="noopener" style="color: #059669;">وثائق MDN Web</a></li>
+          </ul>
         </article>
       ` : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
@@ -477,6 +526,12 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li><strong>Open-Source Contributions:</strong> Submit issues and feature requests through our GitHub repository.</li>
             <li><strong>Engineering Support Email:</strong> <a href="mailto:support@devtol.online" style="color: #059669;">support@devtol.online</a></li>
             <li><strong>Responsible Security Disclosure:</strong> Please contact our team directly regarding any security inquiries.</li>
+          </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">External Links</h3>
+          <ul>
+            <li><a href="https://github.com/nicoxiang/devtol/issues" rel="noopener" style="color: #059669;">GitHub Issues Tracker</a></li>
+            <li><a href="https://developer.mozilla.org/docs/Web" rel="noopener" style="color: #059669;">MDN Web Documentation</a></li>
+            <li><a href="https://stackoverflow.com/questions/tagged/javascript" rel="noopener" style="color: #059669;">Stack Overflow — JavaScript</a></li>
           </ul>
         </article>
       `;
@@ -490,6 +545,11 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li><strong>أرصدة سحابية للمطورين:</strong> موارد حوسبة مجانية لتجربة ونشر التطبيقات والمشاريع البرمجية.</li>
             <li><strong>خدمات استضافة مفتوحة المصدر:</strong> حلول موثوقة لحفظ البيانات وتشغيل الخدمات بدون تكاليف باهظة.</li>
           </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">روابط خارجية</h3>
+          <ul>
+            <li><a href="https://pages.cloudflare.com/" rel="noopener" style="color: #059669;">Cloudflare Pages — استضافة مجانية</a></li>
+            <li><a href="https://education.github.com/pack" rel="noopener" style="color: #059669;">GitHub Student Developer Pack</a></li>
+          </ul>
         </article>
       ` : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
@@ -498,6 +558,12 @@ export function getLegalPageArticleHtml(slug, lang) {
           <ul>
             <li><strong>Cloud Infrastructure Credits:</strong> Generous free tiers and compute vouchers for staging and production apps.</li>
             <li><strong>Developer Productivity Tools:</strong> Verified discounts for privacy-conscious engineers and developers.</li>
+          </ul>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">External Resources</h3>
+          <ul>
+            <li><a href="https://pages.cloudflare.com/" rel="noopener" style="color: #059669;">Cloudflare Pages — Free Hosting</a></li>
+            <li><a href="https://education.github.com/pack" rel="noopener" style="color: #059669;">GitHub Student Developer Pack</a></li>
+            <li><a href="https://vercel.com/docs" rel="noopener" style="color: #059669;">Vercel — Free Tier Deployment</a></li>
           </ul>
         </article>
       `;
