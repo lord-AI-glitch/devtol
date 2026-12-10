@@ -5,7 +5,7 @@ import YAML from 'yaml';
 import MarkdownIt from 'markdown-it';
 import katex from 'katex';
 import { getHomePrerenderContent, getLegalPageArticleHtml } from './seo-content-templates.js';
-import { vsComparisons } from '../src/data/vs-comparisons.ts';
+import { vsComparisons } from '../src/data/vs-comparisons.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

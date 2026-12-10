@@ -1,16 +1,4 @@
-export interface VsComparison {
-  pathSlug: string
-  toolSlug: string
-  competitor: string
-  focusArea: string
-  title: string
-  description: string
-  keywords: string[]
-  titleAr: string
-  descAr: string
-}
-
-export const vsComparisons: VsComparison[] = [
+export const vsComparisons = [
   {
     pathSlug: 'vs/ilovepdf',
     toolSlug: 'pdf-tools',
@@ -101,6 +89,6 @@ export const vsComparisons: VsComparison[] = [
   },
 ];
 
-export function getVsComparison(slug: string): VsComparison | undefined {
+export function getVsComparison(slug) {
   return vsComparisons.find(c => c.pathSlug === `vs/${slug}` || c.pathSlug === slug);
 }
