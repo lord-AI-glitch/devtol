@@ -1,13 +1,13 @@
 export interface VsComparison {
-  pathSlug: string;
-  toolSlug: string;
-  competitor: string;
-  focusArea: string;
-  title: string;
-  description: string;
-  keywords: string[];
-  titleAr: string;
-  descAr: string;
+  pathSlug: string
+  toolSlug: string
+  competitor: string
+  focusArea: string
+  title: string
+  description: string
+  keywords: string[]
+  titleAr: string
+  descAr: string
 }
 
 export const vsComparisons: VsComparison[] = [
@@ -102,5 +102,5 @@ export const vsComparisons: VsComparison[] = [
 ];
 
 export function getVsComparison(slug: string): VsComparison | undefined {
-  return vsComparisons.find((c) => c.pathSlug === `vs/${slug}` || c.pathSlug === slug);
+  return vsComparisons.find(c => c.pathSlug === `vs/${slug}` || c.pathSlug === slug);
 }
