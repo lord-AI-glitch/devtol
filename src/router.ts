@@ -341,6 +341,19 @@ const router = createRouter({
     ...programmaticRoutes,
     ...localizedProgrammaticRoutes,
     ...toolsRedirectRoutes,
+    {
+      path: '/vs/:slug',
+      name: 'vs-compare',
+      component: () => import('./pages/VsCompare.page.vue'),
+    },
+    ...supportedLangs.flatMap(lang => [
+      {
+        path: `/${lang}/vs/:slug`,
+        name: `${lang}-vs-compare`,
+        component: () => import('./pages/VsCompare.page.vue'),
+        meta: { lang },
+      },
+    ]),
     ...(config.app.env === 'development' ? demoRoutes : []),
     { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
   ],

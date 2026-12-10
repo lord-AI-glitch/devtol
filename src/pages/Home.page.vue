@@ -467,7 +467,7 @@ function compareHref(slug: string) {
       <p class="mb-6 text-sm text-slate-600 leading-relaxed dark:text-slate-300">
         {{ compareIntro }}
       </p>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-3 sm:grid-cols-2">
         <div
           v-for="card in compareCards"
           :key="card.slug"
@@ -475,14 +475,14 @@ function compareHref(slug: string) {
         >
           <div>
             <h3 class="mb-1.5 text-base text-slate-900 font-bold dark:text-white">
-              <a :href="compareHref(card.slug)" class="text-emerald-600 hover:underline dark:text-emerald-400">{{ card.title }}</a>
+              <a :href="compareHref(card.slug)" class="text-emerald-600 dark:text-emerald-400 hover:underline">{{ card.title }}</a>
             </h3>
             <p class="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
               {{ card.desc }}
             </p>
           </div>
           <div class="mt-3 text-xs">
-            <a :href="compareHref(card.slug)" class="text-indigo-600 font-semibold hover:underline dark:text-indigo-400">{{ compareReadMore }}</a>
+            <a :href="compareHref(card.slug)" class="text-indigo-600 font-semibold dark:text-indigo-400 hover:underline">{{ compareReadMore }}</a>
           </div>
         </div>
       </div>
