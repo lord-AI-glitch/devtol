@@ -996,9 +996,11 @@ for (const tool of toolsList) {
 // Built from a static parent→children list; the full scenario data is defined later.
 const TOOL_PATH_TO_SUBTOOLS = {
   'color-converter': ['hex-to-rgb', 'rgb-to-hex', 'hex-to-hsl', 'rgb-to-hsl'],
+  'compress-pdf': ['100kb', '200kb', '500kb', '1mb'],
   'date-converter': ['unix-timestamp-to-utc', 'unix-timestamp-to-iso', 'iso-to-unix-timestamp'],
   'docker-run-to-docker-compose-converter': ['nginx', 'postgres', 'redis', 'mysql', 'mongodb', 'rabbitmq', 'wordpress'],
   'images-to-pdf': ['jpg-to-pdf', 'png-to-pdf'],
+  'merge-pdf': ['combine-two-pdfs', 'merge-scanned-documents'],
   'pdf-split': ['extract-pages', 'split-by-range'],
   'pdf-to-image': ['pdf-to-jpg', 'pdf-to-png'],
 };
