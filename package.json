@@ -36,6 +36,7 @@
     "test:unit": "vitest --environment jsdom",
     "test:e2e": "playwright test",
     "test:e2e:dev": "BASE_URL=http://localhost:5173 NO_WEB_SERVER=true playwright test",
+    "test:delivered": "cross-env REQUIRE_DIST=1 vitest run --environment jsdom src/seo",
     "coverage": "vitest run --coverage",
     "typecheck": "vue-tsc --noEmit",
     "typecheck:tests": "vue-tsc --noEmit -p tsconfig.vitest.json --composite false",
