@@ -30,7 +30,7 @@ function pageEntry(lang: string, slug: string) {
 }
 
 /** The visible tail of the intro paragraph, tags and entities resolved. */
-function introTail(copy: { introBody?: string }, vars: { comp: string, focus: string }) {
+function introTail(copy: { introBody?: string }, vars: { comp: string; focus: string }) {
   const html = interpolateVs(String(copy.introBody ?? ''), vars)
     .replace(/<[^>]+>/g, '')
     .replace(/&amp;/g, '&')
