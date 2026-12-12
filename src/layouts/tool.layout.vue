@@ -6,6 +6,7 @@ import type { HeadObject } from '@vueuse/head';
 
 import BaseLayout from './base.layout.vue';
 import FavoriteButton from '@/components/FavoriteButton.vue';
+import ScenarioToolLinks from '@/components/ScenarioToolLinks.vue';
 import ToolIssueWhatsApp from '@/components/ToolIssueWhatsApp.vue';
 import AdSenseUnit from '@/components/AdSenseUnit.vue';
 import type { Tool } from '@/tools/tools.types';
@@ -386,6 +387,10 @@ watch(
         <AdSenseUnit format="horizontal" min-height="110px" />
       </div>
     </div>
+
+    <!-- Parent + sibling links for the scenario sub-pages, rendered by the app so
+         they survive the mount that replaces the prerendered markup inside #app. -->
+    <ScenarioToolLinks />
 
     <!-- Floating WhatsApp Action Button for Instant Tool Assistance / Malfunction Reporting -->
     <ToolIssueWhatsApp
