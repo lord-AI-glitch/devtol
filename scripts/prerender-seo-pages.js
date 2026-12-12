@@ -6,6 +6,7 @@ import MarkdownIt from 'markdown-it';
 import katex from 'katex';
 import { getHomePrerenderContent, getLegalPageArticleHtml } from './seo-content-templates.js';
 import { vsComparisons } from '../src/data/vs-comparisons.js';
+import { interpolateVs, vsCopyFor, vsToolLabel as vsToolCopyLabel } from '../src/data/vs-copy-locales.js';
 import { SUBTOOL_CARD_BLURB, SUBTOOL_PARENT_SLUG, SUBTOOL_SCENARIOS } from './subtool-scenario-content.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1538,10 +1539,38 @@ const programmaticScenarios = [
   ...vsComparisons,
 ];
 
-function buildComparisonArticleHtml(sc, isAr = false) {
+function buildComparisonArticleHtml(sc, lang = 'en') {
   if (!sc.competitor) return '';
   const comp = escapeHtml(sc.competitor);
   const focus = escapeHtml(sc.focusArea || 'Developer & Document Workflows');
+  const isAr = lang === 'ar';
+  const copy = vsCopyFor(lang);
+  if (copy) {
+    const vars = { comp, focus };
+    return `
+      <section class="seo-comparison-section">
+        <h2>${interpolateVs(escapeHtml(copy.introHeading), vars)}</h2>
+        <p>${interpolateVs(copy.introBody.replace(/&/g, '&amp;'), vars)}</p>
+        <table class="seo-comparison-table" border="1" cellpadding="10" cellspacing="0" style="width:100%;border-collapse:collapse;margin:1.5rem 0;">
+          <thead>
+            <tr>
+              <th>${escapeHtml(copy.tableHeaders[0])}</th>
+              <th>${escapeHtml(copy.tableHeaders[1])}</th>
+              <th>${comp}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${copy.rows.map(row => `
+            <tr>
+              <td><strong>${escapeHtml(row.metric)}</strong></td>
+              <td>${escapeHtml(row.devtol)}</td>
+              <td>${escapeHtml(row.competitor)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </section>
+    `;
+  }
   if (isAr) {
     return `
       <section class="seo-comparison-section">
@@ -1632,21 +1661,28 @@ for (const sc of programmaticScenarios) {
     const description = localized ? localized.description : (lang === 'ar' && sc.descAr) ? sc.descAr : sc.description;
     // /vs/ pages link to the corresponding DevTol tool (they previously had
     // zero links in served HTML). Non-vs scenarios have no toolSlug.
+    const vsCopy = vsCopyFor(lang);
     let vsToolCta = '';
     if (sc.toolSlug !== undefined) {
       const vsTool = sc.toolSlug ? toolBySlug.get(sc.toolSlug) : null;
-      const vsToolLabel = vsTool
-        ? vsTool.title
-        : (sc.toolSlug === 'pdf-tools' ? 'Free PDF Tools' : 'DevTol — 122 Free Tools');
+      const vsToolLabel = vsCopy
+        ? vsToolCopyLabel(vsCopy, sc.toolSlug)
+        : vsTool
+          ? vsTool.title
+          : (sc.toolSlug === 'pdf-tools' ? 'Free PDF Tools' : 'DevTol — 122 Free Tools');
       const vsToolHref = !sc.toolSlug
         ? (isEn ? '/' : `/${lang}`)
         : (isEn ? `/${sc.toolSlug}` : `/${lang}/${sc.toolSlug}`);
-      vsToolCta = lang === 'ar'
-        ? `<p style="margin-top: 24px;">جرّب بديل DevTol الآن: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — مجاني وخاص وبدون تسجيل.</p>`
-        : `<p style="margin-top: 24px;">Try the DevTol alternative now: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — free, private, and no sign-up required.</p>`;
+      vsToolCta = vsCopy
+        ? `<p style="margin-top: 24px;">${escapeHtml(vsCopy.cta.lead)} <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — ${escapeHtml(vsCopy.cta.suffix)}</p>`
+        : lang === 'ar'
+          ? `<p style="margin-top: 24px;">جرّب بديل DevTol الآن: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — مجاني وخاص وبدون تسجيل.</p>`
+          : `<p style="margin-top: 24px;">Try the DevTol alternative now: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — free, private, and no sign-up required.</p>`;
     }
-    const compArticle = buildComparisonArticleHtml(sc, lang === 'ar') + vsToolCta;
-    const compFaqs = sc.competitor ? [
+    const compArticle = buildComparisonArticleHtml(sc, lang) + vsToolCta;
+    const compFaqs = sc.competitor ? (vsCopy
+      ? vsCopy.faqs.map(faq => ({ question: interpolateVs(faq.question, { comp: sc.competitor, focus: '' }), answer: faq.answer }))
+      : [
       {
         question: lang === 'ar'
           ? `هل يعتبر DevTol بديلاً مجانياً وآمناً لـ ${sc.competitor}؟`
@@ -1663,7 +1699,7 @@ for (const sc of programmaticScenarios) {
           ? `لا يقوم DevTol بإرسال ملفات PDF أو أكواد البرمجة أو مفاتيح التشفير عبر الشبكة إطلاقاً، بل تتم المعالجة محلياً في الذاكرة العشوائية للمتصفح.`
           : `Unlike cloud-based tools that upload documents to remote servers for processing, DevTol processes all files and tokens locally in browser RAM with zero server telemetry.`,
       },
-    ] : [];
+    ]) : [];
 
     // Scenario sub-pages carry their own prose in English and a parent +
     // siblings nav in every language; /vs/ pages keep the comparison block.
