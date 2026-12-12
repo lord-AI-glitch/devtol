@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
@@ -154,7 +155,15 @@ describe('PR3 scenario content and link wiring', () => {
 });
 
 const distReady = fs.existsSync(path.join(distDir, 'color-converter', 'hex-to-rgb', 'index.html'));
-describe.skipIf(!distReady)('PR3 delivered HTML', () => {
+// The unit suite runs before the build in ci.yml, so this block used to skip itself green on every
+// PR. REQUIRE_DIST is set by the post-build step: there a missing dist is a failure, not a skip.
+const requireDist = process.env.REQUIRE_DIST === '1';
+
+describe.skipIf(!distReady && !requireDist)('PR3 delivered HTML', () => {
+  it('runs against a build, not against an absent dist', () => {
+    expect(distReady, 'REQUIRE_DIST=1 but dist/color-converter/hex-to-rgb/index.html was never built').toBe(true);
+  });
+
   it('publishes at least 250 visible words on every scenario page', () => {
     for (const slug of scenarioPages) {
       const file = path.join(distDir, `${slug}/index.html`);
