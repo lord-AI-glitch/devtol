@@ -567,3 +567,15 @@ pages:
   images-to-pdf/png-to-pdf:
     title: PNG 转高质量 PDF
     description: 把无损的 PNG 图形与插画即时转换成专业的 PDF 文档，转换过程全部在你的浏览器中完成，图像细节与色彩都不会有任何损失。
+  contact:
+    title: 联系 DevTol 与技术支持
+    description: 给 DevTol 团队写信：提出新功能需求、建议收录新的开发者工具，或者反馈某个页面的计算结果有误，我们会逐条核对并尽快修复上线。
+  disclaimer:
+    title: 免责声明与 RFC 技术标准
+    description: 说明 DevTol 各类换算、加密与开发者工具的计算边界与适用场景，其中哈希、编码等流程均依照公开的 RFC 标准实现，使用前请自行核实。
+  privacy-policy:
+    title: DevTol 隐私政策与数据处理
+    description: 阅读 DevTol 的隐私政策：所有换算与压缩都在您的浏览器本地完成，文件不会上传到服务器，我们也不收集、不记录任何可识别个人身份的数据。
+  terms-of-service:
+    title: DevTol 服务条款与使用准则
+    description: DevTol 开源开发者工具的服务条款与可接受使用准则，涵盖免费使用范围、禁止行为以及输出结果的责任归属，接入生产环境前请先阅读。
