@@ -88,7 +88,7 @@ export default {
     ],
     faqHeading: 'Câu hỏi thường gặp về kiến trúc và bảo mật',
     faqs: [
-      { question: 'Làm sao tôi xác minh dữ liệu không bao giờ rời khỏi trình duyệt?', answer: 'Hãy mở Công cụ cho nhà phát triển của trình duyệt (F12 hoặc Inspect → tab Network), rồi thực hiện bất kỳ phép chuyển đổi, ký JWT hay định dạng nào. Bạn sẽ thấy không có yêu cầu nào mang dữ liệu của mình — bản thân trang chỉ nạp phông chữ và quảng cáo — điều đó xác nhận việc xử lý diễn ra cục bộ.' },
+      { question: 'Làm sao tôi xác minh dữ liệu không bao giờ rời khỏi trình duyệt?', answer: 'Hãy mở Công cụ cho nhà phát triển của trình duyệt (F12 hoặc Kiểm tra → tab Network), rồi thực hiện bất kỳ phép chuyển đổi, ký JWT hay định dạng nào. Bạn sẽ thấy không có yêu cầu nào mang dữ liệu của mình — bản thân trang chỉ nạp phông chữ và quảng cáo — điều đó xác nhận việc xử lý diễn ra cục bộ.' },
       { question: 'DevTol có chạy hoàn toàn ngoại tuyến được không?', answer: 'Có. DevTol được xây dựng như một Progressive Web App (PWA) ưu tiên ngoại tuyến. Sau khi nạp, tài nguyên được lưu trong bộ nhớ cục bộ của trình duyệt nên các tiện ích vẫn chạy khi không có kết nối — trừ những công cụ cần tải engine lần đầu.' },
     ],
   },
