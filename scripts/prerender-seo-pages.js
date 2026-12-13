@@ -1569,6 +1569,12 @@ function buildComparisonArticleHtml(sc, lang = 'en') {
           </tbody>
         </table>
       </section>
+      <section class="seo-faq-section">
+        <h2>${interpolateVs(escapeHtml(copy.faqHeading), vars)}</h2>
+        ${copy.faqs.map(faq => `
+            <h3>${interpolateVs(escapeHtml(faq.question), vars)}</h3>
+            <p>${escapeHtml(faq.answer)}</p>`).join('')}
+      </section>
     `;
   }
   if (isAr) {

@@ -84,7 +84,8 @@ for (const lang of localizedLangs) {
 
         const introSection = page.locator('.seo-comparison-section');
         const faqSection = page.locator('section.mt-12');
-        for (const literal of englishArticleTexts) {
+        // The catalog focusArea is English, so it must not survive inside a localized H2.
+        for (const literal of [...englishArticleTexts, String(sc.focusArea)]) {
           await expect(introSection, `${urlPath} still renders "${literal}"`).not.toContainText(literal);
           await expect(faqSection, `${urlPath} still renders "${literal}"`).not.toContainText(literal);
         }
