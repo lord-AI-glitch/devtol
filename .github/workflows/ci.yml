@@ -24,11 +24,13 @@ jobs:
       - name: Run linters
         run: pnpm lint
 
+      - name: Build the app
+        run: pnpm build
+
       - name: Run unit test
         run: pnpm test
+        env:
+          REQUIRE_DIST: '1'
 
       - name: Type check
         run: pnpm typecheck
-
-      - name: Build the app
-        run: pnpm build
