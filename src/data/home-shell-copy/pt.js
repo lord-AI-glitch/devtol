@@ -100,4 +100,28 @@ export default {
       { question: 'O DevTol pode funcionar totalmente offline?', answer: 'Sim. O DevTol é construído como uma Progressive Web App (PWA) com prioridade offline. Depois de carregada, os recursos ficam no armazenamento local do navegador e os utilitários funcionam sem ligação ativa — exceto as ferramentas que exigem descarregar um motor pela primeira vez.' },
     ],
   },
+  adCard: {
+    ariaLabel: 'Recursos para desenvolvedores',
+    cards: [
+      {
+        tag: 'Arquitetura empresarial',
+        title: 'Processamento 100 % no cliente e privacidade de conhecimento zero',
+        description: 'Todas as transformações de texto, os hashes criptográficos e as conversões de documentos são executados apenas na sandbox local do seu navegador.',
+        badge: 'Privacidade verificada',
+      },
+      {
+        tag: 'Padrões para desenvolvedores',
+        title: 'Especificações compatíveis com RFC e segurança criptográfica',
+        description: 'Os algoritmos do DevTol implementam rigorosamente as especificações oficiais do IETF, do NIST e do W3C. As ferramentas do DevTol não coletam dados – suas entradas nunca saem do navegador.',
+        badge: 'Em conformidade com padrões',
+      },
+      {
+        tag: 'Ferramentas nativas de nuvem',
+        title: 'PWA instantânea: funciona offline e é rápida',
+        description: 'Criada como uma PWA offline-first: sem latência de rede, com segurança de memória no cliente e execução em menos de um milissegundo.',
+        badge: 'Sem latência',
+      },
+    ],
+    cta: 'Arquitetura e padrões →',
+  },
 };

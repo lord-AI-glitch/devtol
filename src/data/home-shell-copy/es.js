@@ -100,4 +100,28 @@ export default {
       { question: '¿DevTol puede funcionar totalmente sin conexión?', answer: 'Sí. DevTol está construido como Progressive Web App (PWA) orientada al uso sin conexión. Una vez cargada, los recursos quedan en el almacenamiento local del navegador y las utilidades funcionan sin conexión activa, salvo las herramientas que necesitan descargar un motor la primera vez.' },
     ],
   },
+  adCard: {
+    ariaLabel: 'Recursos para desarrolladores',
+    cards: [
+      {
+        tag: 'Arquitectura empresarial',
+        title: 'Procesamiento 100 % en el cliente y privacidad de conocimiento cero',
+        description: 'Todas las transformaciones de texto, los hashes criptográficos y las conversiones de documentos se ejecutan solo en el sandbox local de tu navegador.',
+        badge: 'Privacidad verificada',
+      },
+      {
+        tag: 'Estándares para desarrolladores',
+        title: 'Especificaciones conformes a RFC y seguridad criptográfica',
+        description: 'Los algoritmos de DevTol implementan estrictamente las especificaciones oficiales de IETF, NIST y W3C. Las herramientas de DevTol no recogen datos: tus entradas nunca salen del navegador.',
+        badge: 'Conforme a estándares',
+      },
+      {
+        tag: 'Herramientas nativas de la nube',
+        title: 'PWA instantánea: funciona sin conexión y es rápida',
+        description: 'Diseñada como una PWA con prioridad sin conexión: sin latencia de red, seguridad de memoria en el cliente y ejecución en menos de un milisegundo.',
+        badge: 'Sin latencia',
+      },
+    ],
+    cta: 'Arquitectura y estándares →',
+  },
 };

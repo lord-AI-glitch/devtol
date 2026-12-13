@@ -100,4 +100,28 @@ export default {
       { question: 'DevTol có chạy hoàn toàn ngoại tuyến được không?', answer: 'Có. DevTol được xây dựng như một Progressive Web App (PWA) ưu tiên ngoại tuyến. Sau khi nạp, tài nguyên được lưu trong bộ nhớ cục bộ của trình duyệt nên các tiện ích vẫn chạy khi không có kết nối — trừ những công cụ cần tải engine lần đầu.' },
     ],
   },
+  adCard: {
+    ariaLabel: 'Tài nguyên cho lập trình viên',
+    cards: [
+      {
+        tag: 'Kiến trúc doanh nghiệp',
+        title: 'Xử lý 100 % phía khách và quyền riêng tư kiểu zero-knowledge',
+        description: 'Mọi phép biến đổi văn bản, băm mật mã học và chuyển đổi tài liệu đều chạy hoàn toàn trong sandbox cục bộ trên trình duyệt của bạn.',
+        badge: 'Đã xác minh quyền riêng tư',
+      },
+      {
+        tag: 'Chuẩn mực cho lập trình viên',
+        title: 'Đặc tả tuân thủ RFC và bảo mật mật mã học',
+        description: 'Các thuật toán của DevTol triển khai nghiêm ngặt đặc tả chính thức của IETF, NIST và W3C. Công cụ DevTol không thu thập dữ liệu: dữ liệu bạn nhập không rời khỏi trình duyệt.',
+        badge: 'Tuân thủ chuẩn',
+      },
+      {
+        tag: 'Bộ công cụ gốc đám mây',
+        title: 'PWA tức thì: chạy ngoại tuyến và nhanh',
+        description: 'Được thiết kế theo hướng PWA ưu tiên ngoại tuyến: không độ trễ mạng, an toàn bộ nhớ phía khách và thực thi dưới một phần nghìn giây.',
+        badge: 'Không độ trễ',
+      },
+    ],
+    cta: 'Kiến trúc & chuẩn mực →',
+  },
 };

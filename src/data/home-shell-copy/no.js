@@ -100,4 +100,28 @@ export default {
       { question: 'Kan DevTol brukes helt uten nett?', answer: 'Ja. DevTol er bygget som en offline-first Progressive Web App (PWA). Når siden er lastet, ligger ressursene i nettleserens lokale lagring, og verktøyene fungerer uten aktiv nettforbindelse — unntatt verktøy som må laste ned en motor første gang.' },
     ],
   },
+  adCard: {
+    ariaLabel: 'Utviklerressurser',
+    cards: [
+      {
+        tag: 'Bedriftsarkitektur',
+        title: '100 % klientbasert beregning og personvern uten kunnskap',
+        description: 'Alle teksttransformasjoner, kryptografiske hashfunksjoner og dokumentskonverteringer kjører utelukkende i den lokale sandboxen i nettleseren din.',
+        badge: 'Personvern verifisert',
+      },
+      {
+        tag: 'Utviklerstandarder',
+        title: 'RFC-kompatible spesifikasjoner og kryptografisk sikkerhet',
+        description: 'DevTols algoritmer implementerer de offisielle spesifikasjonene til IETF, NIST og W3C strengt. DevTol-verktøyene samler ikke data – inputen din forlater aldri nettleseren.',
+        badge: 'I samsvar med standarder',
+      },
+      {
+        tag: 'Sky-nativ verktøykjede',
+        title: 'Øyeblikkelig progressive nettsappen: fungerer offline og rask',
+        description: 'Bygget som en offline-først-PWA: uten nettverkslatens, minnesikker kjøring på klienten og utførelse på under et millisekund.',
+        badge: 'Uten latens',
+      },
+    ],
+    cta: 'Arkitektur og standarder →',
+  },
 };

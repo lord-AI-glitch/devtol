@@ -100,4 +100,28 @@ export default {
       { question: 'DevTol 能完全离线运行吗？', answer: '可以。DevTol 按离线优先的渐进式 Web 应用（PWA）构建。加载之后，资源会被缓存到浏览器本地存储，工具在没有网络连接时依然可用——需要首次下载引擎的工具除外。' },
     ],
   },
+  adCard: {
+    ariaLabel: '开发者资源',
+    cards: [
+      {
+        tag: '企业级架构',
+        title: '100% 客户端运算与零知识隐私',
+        description: '所有文本转换、加密散列和文档格式转换都只在你浏览器的本地沙箱中执行。',
+        badge: '隐私已验证',
+      },
+      {
+        tag: '开发者标准',
+        title: '符合 RFC 的规范与加密安全',
+        description: 'DevTol 的算法严格实现 IETF、NIST 与 W3C 的官方规范。DevTol 的工具不收集数据：你输入的内容从不离开浏览器。',
+        badge: '符合规范',
+      },
+      {
+        tag: '云原生工具链',
+        title: '即时可用的 PWA：可离线且快速',
+        description: '按离线优先的 PWA 设计：没有网络延迟，客户端内存安全，执行时间不到一毫秒。',
+        badge: '零延迟',
+      },
+    ],
+    cta: '架构与规范 →',
+  },
 };

@@ -100,4 +100,28 @@ export default {
       { question: 'DevTol peut-il fonctionner entièrement hors ligne ?', answer: 'Oui. DevTol est conçu comme une Progressive Web App (PWA) pensée pour le hors ligne. Une fois chargée, les ressources sont mises en cache dans le stockage local du navigateur et les utilitaires fonctionnent sans connexion active, sauf les outils devant télécharger un moteur une première fois.' },
     ],
   },
+  adCard: {
+    ariaLabel: 'Ressources pour développeurs',
+    cards: [
+      {
+        tag: 'Architecture d’entreprise',
+        title: 'Traitement 100 % local et confidentialité à connaissance nulle',
+        description: 'Toutes les transformations de texte, les empreintes cryptographiques et les conversions de documents s’exécutent uniquement dans le bac à sable local de votre navigateur.',
+        badge: 'Confidentialité vérifiée',
+      },
+      {
+        tag: 'Normes pour développeurs',
+        title: 'Spécifications conformes aux RFC et sécurité cryptographique',
+        description: 'Les algorithmes de DevTol implémentent strictement les spécifications officielles de l’IETF, du NIST et du W3C. Les outils DevTol ne collectent aucune donnée : vos saisies ne quittent jamais le navigateur.',
+        badge: 'Conforme aux normes',
+      },
+      {
+        tag: 'Outillage natif du cloud',
+        title: 'PWA instantanée : hors ligne et rapide',
+        description: 'Conçue comme une PWA « priorité à l’offline » : aucune latence réseau, une sécurité mémoire côté client et une exécution inférieure à la milliseconde.',
+        badge: 'Sans latence',
+      },
+    ],
+    cta: 'Architecture et normes →',
+  },
 };

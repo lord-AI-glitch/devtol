@@ -92,12 +92,36 @@ export default {
       { metric: 'Payload-Übertragung', devtol: 'Deine Eingaben: 0 Bytes Upload zu DevTol-Servern', cloud: 'Übertragen zu fremden Cloud-Servern' },
       { metric: 'Server-Logging & Storage', devtol: 'Kein DevTol-Server-Logging – deine Eingaben werden nie an DevTol-Server gesendet', cloud: 'In Access-Logs und Datenbanken gespeichert' },
       { metric: 'Ausführungslatenz', devtol: 'Nahezu sofort (kein Netzwerk-Round-Trip)', cloud: 'Round-Trip-Latenz und Kontingenten ausgesetzt' },
-      { metric: 'Air-gapped Workstations', devtol: 'Nach dem Laden offline-fähig (außer Tools, die einen einmaligen Engine-Download brauchen)', cloud: 'Ohne aktive Internetverbindung unmöglich' },
+      { metric: 'Workstations ohne Netzverbindung', devtol: 'Nach dem Laden offline-fähig (außer Tools, die einen einmaligen Engine-Download brauchen)', cloud: 'Ohne aktive Internetverbindung unmöglich' },
     ],
     faqHeading: 'Häufige Fragen zu Architektur und Sicherheit',
     faqs: [
       { question: 'Wie prüfe ich, dass meine Daten nie meinen Browser verlassen?', answer: 'Öffne die Entwicklerwerkzeuge deines Browsers (F12 oder Untersuchen → Network-Tab) und führe eine Umwandlung, eine JWT-Signierung oder eine Formatierung aus. Du siehst null Anfragen, die deine Daten tragen – die Seite selbst lädt nur Schriften und Werbung –, was die lokale Ausführung belegt.' },
       { question: 'Kann DevTol völlig offline arbeiten?', answer: 'Ja. DevTol ist als Offline-first Progressive Web App (PWA) gebaut. Nach dem Laden liegen die Assets im lokalen Browser-Storage, sodass die Utilities ohne aktive Internetverbindung funktionieren – außer Tools, die einen einmaligen Engine-Download brauchen.' },
     ],
+  },
+  adCard: {
+    ariaLabel: 'Entwickler-Ressourcen',
+    cards: [
+      {
+        tag: 'Unternehmensarchitektur',
+        title: '100 % clientseitige Berechnung und Zero-Knowledge-Privatsphäre',
+        description: 'Alle Textumwandlungen, kryptografischen Hashes und Dokumentkonvertierungen laufen ausschließlich in der lokalen Sandbox deines Browsers.',
+        badge: 'Privatsphäre geprüft',
+      },
+      {
+        tag: 'Entwicklerstandards',
+        title: 'RFC-konforme Spezifikationen und kryptografische Sicherheit',
+        description: 'Die Algorithmen von DevTol setzen die offiziellen Spezifikationen von IETF, NIST und W3C streng um. Die DevTol-Werkzeuge sammeln keine Daten – deine Eingaben verlassen nie den Browser.',
+        badge: 'Normkonform',
+      },
+      {
+        tag: 'Cloud-native Werkzeugkette',
+        title: 'Sofort einsatzbereite PWA: offlinefähig und schnell',
+        description: 'Als Offline-first-PWA gebaut: ohne Netzwerklatenz, mit speichersicherer Ausführung im Browser und Laufzeiten unter einer Millisekunde.',
+        badge: 'Ohne Latenz',
+      },
+    ],
+    cta: 'Architektur & Standards →',
   },
 };

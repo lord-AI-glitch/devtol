@@ -5,6 +5,8 @@ import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { shallowMount } from '@vue/test-utils';
 import { createI18n } from 'vue-i18n';
+import { nextTick } from 'vue';
+import { createPinia } from 'pinia';
 import { getHomePrerenderContent } from '../../scripts/seo-content-templates';
 import {
   homeShellCopyFor,
@@ -14,6 +16,7 @@ import {
   interpolateHome,
 } from '../data/home-shell-copy-locales.js';
 import HomeEditorialGuide from '../components/HomeEditorialGuide.vue';
+import AdSenseUnit from '../components/AdSenseUnit.vue';
 
 // The eight localized home pages published a localized H1 over an English body:
 // the tool-directory headings, the architectural manual, the comparison block,
@@ -27,6 +30,7 @@ const templateScript = path.join(repoRoot, 'scripts', 'seo-content-templates.js'
 const prerenderScript = path.join(repoRoot, 'scripts', 'prerender-seo-pages.js');
 const homePage = path.join(repoRoot, 'src', 'pages', 'Home.page.vue');
 const guideComponent = path.join(repoRoot, 'src', 'components', 'HomeEditorialGuide.vue');
+const adComponent = path.join(repoRoot, 'src', 'components', 'AdSenseUnit.vue');
 
 const localizedLangs = ['de', 'es', 'fr', 'no', 'pt', 'uk', 'vi', 'zh'];
 
@@ -69,6 +73,23 @@ const englishShellTexts = [
   'Disclaimer',
   'Developer Deals',
   '100% Client-Side Open-Source Developer Suite',
+  // The ad unit renders these client-side only, so they never reach the prerendered
+  // HTML, but they were the last English block in the localized home body.
+  'Developer Resources',
+  'Enterprise Architecture',
+  '100% Client-Side Computing & Zero-Knowledge Privacy',
+  'All string transformations, cryptographic hashing',
+  'Privacy Verified',
+  'Developer Standards',
+  'RFC-Compliant Specifications & Cryptographic Security',
+  'No data collection by DevTol tools',
+  'Standards Compliant',
+  'Cloud-Native Tooling',
+  'Instant Progressive Web App: Offline Capable & Fast',
+  'Engineered as an offline-first PWA with zero latency',
+  'Zero Latency',
+  'Architecture & Standards',
+  'Air-gapped Workstations',
 ];
 
 // Same argument as the hero spec: a locale is proved to be written in its own
@@ -294,7 +315,7 @@ function sourceFiles(dir: string, found: string[] = []): string[] {
 const englishDoc = localeDoc('en');
 const englishHomeKeys = [...new Set(
   sourceFiles(path.join(repoRoot, 'src'))
-    .flatMap((file) => [...fs.readFileSync(file, 'utf8').matchAll(/["'](home\.[A-Za-z0-9_.]+)["']/g)]
+    .flatMap(file => [...fs.readFileSync(file, 'utf8').matchAll(/["'](home\.[A-Za-z0-9_.]+)["']/g)]
       .map(match => match[1])),
 )];
 
@@ -386,5 +407,68 @@ describe('hydrated home reads the same catalog', () => {
     expect(interpolateHome(homeShellCopyFor('de').shell.searchResults, { query: 'pdf', count: 4 }))
       .toBe('Suchergebnisse für „pdf" (4)');
     expect(interpolateHome('Plain {year} text', { year: '2026' })).toBe('Plain 2026 text');
+  });
+});
+
+// The ad unit ships a card of its own while no ad fills the slot. It is rendered by
+// `Home.page.vue` twice, only after mount, so the served HTML never carried it and the
+// eight localized homes showed English platform copy under a localized body.
+const englishAdCards = [
+  { tag: 'Enterprise Architecture', title: '100% Client-Side Computing & Zero-Knowledge Privacy', badge: 'Privacy Verified' },
+  { tag: 'Developer Standards', title: 'RFC-Compliant Specifications & Cryptographic Security', badge: 'Standards Compliant' },
+  { tag: 'Cloud-Native Tooling', title: 'Instant Progressive Web App: Offline Capable & Fast', badge: 'Zero Latency' },
+];
+
+describe('hydrated ad-unit fallback card', () => {
+  const i18n = createI18n({ legacy: false, locale: 'de', messages: {} });
+  const pinia = createPinia();
+
+  async function mountCard(lang: string) {
+    i18n.global.locale.value = lang;
+    const wrapper = shallowMount(AdSenseUnit, {
+      global: {
+        plugins: [i18n, pinia],
+        stubs: { RouterLink: { template: '<a><slot /></a>' } },
+      },
+    });
+    // The card is a post-mount fallback, so it needs one flush before it is in the DOM.
+    await nextTick();
+    return wrapper;
+  }
+
+  it.each(localizedLangs)('%s renders one of its own highlight cards', async (lang) => {
+    const wrapper = await mountCard(lang);
+    const text = wrapper.text();
+    const copy = homeShellCopyFor(lang).adCard;
+
+    // The card is picked at random, so prove membership instead of naming one.
+    expect(copy.cards.some(card => text.includes(card.title)), `${lang} rendered no localized card title`).toBe(true);
+    expect(copy.cards.some(card => text.includes(card.badge))).toBe(true);
+    expect(copy.cards.some(card => text.includes(card.tag))).toBe(true);
+    expect(text).toContain(copy.cta);
+    expect(wrapper.attributes('aria-label')).toBe(copy.ariaLabel);
+
+    for (const card of englishAdCards) {
+      for (const value of Object.values(card)) {
+        expect(text, `${lang} card still shows "${value}"`).not.toContain(value);
+      }
+    }
+    expect(text).not.toContain('Engineered as an offline-first PWA');
+    expect(text).not.toContain('No data collection by DevTol tools');
+  });
+
+  it.each(['en', 'ar'])('leaves the %s ad-unit card on its English literals', async (lang) => {
+    const wrapper = await mountCard(lang);
+    const text = wrapper.text();
+    expect(englishAdCards.some(card => text.includes(card.title))).toBe(true);
+    expect(text).toContain('Architecture & Standards →');
+    expect(wrapper.attributes('aria-label')).toBe('Developer Resources');
+  });
+
+  it('wires the component to the catalog', () => {
+    const component = fs.readFileSync(adComponent, 'utf8');
+    expect(component).toMatch(/homeShellCopyFor\(locale\.value\)\?\.adCard/);
+    expect(component).toMatch(/:aria-label="cardAriaLabel"/);
+    expect(component).toMatch(/\{\{ cardCta \}\}/);
   });
 });
