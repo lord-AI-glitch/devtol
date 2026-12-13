@@ -16,6 +16,7 @@ import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue
 import ToolCard from '../components/ToolCard.vue';
 import AdSenseUnit from '../components/AdSenseUnit.vue';
 import HomeEditorialGuide from '../components/HomeEditorialGuide.vue';
+import { homeShellCopyFor, interpolateHome } from '../data/home-shell-copy-locales';
 import { useToolStore } from '@/tools/tools.store';
 
 const Draggable = defineAsyncComponent(() => import('vuedraggable'));
@@ -23,6 +24,12 @@ const Draggable = defineAsyncComponent(() => import('vuedraggable'));
 const toolStore = useToolStore();
 
 const { t, locale } = useI18n();
+
+// Single catalog for the localized home shell, shared with the prerender
+// (`scripts/seo-content-templates.js`). Null for English and Arabic, which keep
+// the literals below.
+const shell = computed(() => homeShellCopyFor(locale.value));
+const st = (key: string, fallback: string) => shell.value?.shell?.[key] ?? fallback;
 
 const homeSeoTitle = computed(() => {
   if (locale.value === 'ar') {
@@ -189,13 +196,23 @@ const featuredTools = computed(() => {
 // EN/AR). Links are plain <a> — not <router-link> — because the /vs/*
 // comparison pages are prerendered static pages, not Vue routes (the
 // router's catch-all would render the 404 page for them).
-const compareHeading = computed(() => locale.value === 'ar' ? 'قارن DevTol بالبدائل' : 'Compare DevTol to the Alternatives');
-const compareIntro = computed(() => locale.value === 'ar'
-  ? 'شوف DevTol بيتقارن إزاي بأشهر الأدوات السحابية — كل المقارنات والبدائل بتشتغل محلياً 100% داخل متصفحك، بدون رفع ملفات وبدون تسجيل.'
-  : 'See how DevTol stacks up against the most popular cloud tools — every alternative runs 100% locally in your browser, with no uploads and no sign-up.');
-const compareReadMore = computed(() => locale.value === 'ar' ? 'اقرأ المقارنة ←' : 'Read the comparison →');
+const compareHeading = computed(() => shell.value ? shell.value.compare.heading : (locale.value === 'ar' ? 'قارن DevTol بالبدائل' : 'Compare DevTol to the Alternatives'));
+const compareIntro = computed(() => {
+  if (shell.value) {
+    return shell.value.compare.intro;
+  }
+  return locale.value === 'ar'
+    ? 'شوف DevTol بيتقارن إزاي بأشهر الأدوات السحابية — كل المقارنات والبدائل بتشتغل محلياً 100% داخل متصفحك، بدون رفع ملفات وبدون تسجيل.'
+    : 'See how DevTol stacks up against the most popular cloud tools — every alternative runs 100% locally in your browser, with no uploads and no sign-up.';
+});
+const compareReadMore = computed(() => shell.value ? shell.value.compare.readMore : (locale.value === 'ar' ? 'اقرأ المقارنة ←' : 'Read the comparison →'));
 const compareCards = computed(() => {
   const isAr = locale.value === 'ar';
+  const localized = shell.value ? shell.value.compare.links : {};
+  const apply = (card: { slug: string; title: string; desc: string }) => {
+    const override = localized[card.slug];
+    return override ? { ...card, title: override.title || card.title, desc: override.desc || card.desc } : card;
+  };
   return [
     { slug: 'pdf-tools', title: isAr ? 'أدوات PDF المجانية' : 'Free PDF Tools', desc: isAr ? 'ضغط ودمج وتقسيم وتحويل PDF محلياً — 10 أدوات مجانية بلا حدود' : 'Compress, merge, split and convert PDFs locally — 10 free tools, no limits' },
     { slug: 'vs/ilovepdf', title: 'DevTol vs iLovePDF', desc: isAr ? 'بديل PDF خاص — دمج وتقسيم وضغط محلياً بدون رفع' : 'Private PDF alternative — merge, split & compress locally, no upload' },
@@ -206,7 +223,7 @@ const compareCards = computed(() => {
     { slug: 'vs/jsonlint', title: 'DevTol vs JSONLint', desc: isAr ? 'منسّق JSON بدون إعلانات — تنسيق ومقارنة وتحويل' : 'Ad-free JSON formatter, diff & converter' },
     { slug: 'vs/regex101', title: 'DevTol vs Regex101', desc: isAr ? 'اختبار Regex محلياً مع تظليل فوري للنتائج' : 'Client-side regex tester with live highlighting' },
     { slug: 'vs/base64decode', title: 'DevTol vs Base64Decode.org', desc: isAr ? 'ترميز Base64 خاص — أسرارك لا تغادر متصفحك' : 'Private Base64 encoder — secrets never leave your browser' },
-  ];
+  ].map(apply);
 });
 
 function compareHref(slug: string) {
@@ -221,7 +238,7 @@ function compareHref(slug: string) {
       <!-- Trust Pill Badge -->
       <div class="mb-6 inline-flex items-center gap-2 border border-emerald-500/20 rounded-full bg-emerald-500/10 px-4 py-1.5 text-xs text-emerald-600 font-semibold tracking-wide uppercase dark:text-emerald-400">
         <n-icon size="16" :component="IconShieldCheck" />
-        <span>100% Client-Side &bull; Zero Server Storage &bull; Open Source</span>
+        <span>{{ st('badge', '100% Client-Side • Zero Server Storage • Open Source') }}</span>
       </div>
 
       <!-- Main Headline -->
@@ -241,7 +258,7 @@ function compareHref(slug: string) {
             122
           </div>
           <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Built-in Utilities
+            {{ st('metricUtilities', 'Built-in Utilities') }}
           </div>
         </div>
         <div class="text-center">
@@ -249,7 +266,7 @@ function compareHref(slug: string) {
             0 ms
           </div>
           <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Server Latency
+            {{ st('metricLatency', 'Server Latency') }}
           </div>
         </div>
         <div class="text-center">
@@ -257,7 +274,7 @@ function compareHref(slug: string) {
             100%
           </div>
           <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Private & Local
+            {{ st('metricPrivate', 'Private & Local') }}
           </div>
         </div>
         <div class="text-center">
@@ -265,7 +282,7 @@ function compareHref(slug: string) {
             PWA
           </div>
           <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Offline Capable
+            {{ st('metricOffline', 'Offline Capable') }}
           </div>
         </div>
       </div>
@@ -410,12 +427,12 @@ function compareHref(slug: string) {
         <div>
           <h2 class="flex items-center gap-2 text-xl text-slate-900 font-bold dark:text-white">
             <n-icon :component="IconApps" class="text-indigo-500" />
-            <span v-if="searchQuery">Search Results for "{{ searchQuery }}" ({{ displayedTools.length }})</span>
+            <span v-if="searchQuery">{{ shell ? interpolateHome(shell.shell.searchResults, { query: searchQuery, count: displayedTools.length }) : `Search Results for "${searchQuery}" (${displayedTools.length})` }}</span>
             <span v-else-if="activeCategory !== 'all'">{{ activeCategory }} ({{ displayedTools.length }})</span>
             <span v-else>{{ $t('home.categories.allTools') }} ({{ toolStore.tools.length }})</span>
           </h2>
           <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Instant client-side execution in your local sandbox
+            {{ st('directoryHint', 'Instant client-side execution in your local sandbox') }}
           </p>
         </div>
 
@@ -424,7 +441,7 @@ function compareHref(slug: string) {
           class="cursor-pointer text-xs text-indigo-600 font-medium dark:text-indigo-400 hover:underline"
           @click="searchQuery = ''; activeCategory = 'all'"
         >
-          Reset Filters
+          {{ st('resetFilters', 'Reset Filters') }}
         </button>
       </div>
 
@@ -432,16 +449,16 @@ function compareHref(slug: string) {
       <div v-if="displayedTools.length === 0" class="border border-slate-300 rounded-2xl border-dashed bg-slate-50 px-4 py-16 text-center dark:border-slate-700 dark:bg-slate-800/40">
         <n-icon :component="IconSearch" size="36" class="mx-auto mb-3 text-slate-400" />
         <h3 class="text-base text-slate-900 font-semibold dark:text-white">
-          No tools found matching your criteria
+          {{ st('noToolsFound', 'No tools found matching your criteria') }}
         </h3>
         <p class="mx-auto mt-1 max-w-sm text-sm text-slate-500 dark:text-slate-400">
-          Try searching for a different keyword or format (e.g., PDF, Base64, Token, Format, JSON).
+          {{ st('noToolsHint', 'Try searching for a different keyword or format (e.g., PDF, Base64, Token, Format, JSON).') }}
         </p>
         <button
           class="mt-4 cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-xs text-white font-medium transition hover:bg-indigo-700"
           @click="searchQuery = ''; activeCategory = 'all'"
         >
-          Clear search & show all tools
+          {{ st('clearSearch', 'Clear search & show all tools') }}
         </button>
       </div>
 

@@ -10,9 +10,15 @@ import {
   IconShieldLock,
   IconX,
 } from '@tabler/icons-vue';
+import { homeShellCopyFor } from '../data/home-shell-copy-locales';
 
 const { locale } = useI18n();
 const isAr = computed(() => locale.value === 'ar');
+// The eight localized home pages read this block from the same catalog the
+// prerender uses, so the served HTML and the hydrated DOM carry one language.
+const localizedGuide = computed(() => homeShellCopyFor(locale.value)?.guide ?? null);
+const cardIcons = [IconCpu, IconFileCode, IconScale];
+const cardTints = ['bg-indigo-500/10 text-indigo-500', 'bg-emerald-500/10 text-emerald-500', 'bg-purple-500/10 text-purple-500'];
 </script>
 
 <template>
@@ -167,6 +173,105 @@ const isAr = computed(() => locale.value === 'ar');
             </h4>
             <p class="text-sm text-slate-600 leading-relaxed dark:text-slate-400">
               نعم، المنصة مبنية كتطبيق ويب تقدمي (PWA). بمجرد تحميلها لمرة واحدة، يمكنك تثبيتها على نظامك واستخدام الأدوات حتى في وضع عدم الاتصال بالإنترنت (Offline Mode)، باستثناء الأدوات التي تحتاج تنزيل محرك لأول مرة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Localized Version (de, es, fr, no, pt, uk, vi, zh) -->
+    <div v-else-if="localizedGuide" class="space-y-12">
+      <!-- Header -->
+      <div class="max-w-3xl">
+        <div class="mb-3 inline-flex items-center gap-2 border border-emerald-500/20 rounded-full bg-emerald-500/10 px-3 py-1 text-xs text-emerald-600 font-semibold dark:text-emerald-400">
+          <n-icon :component="IconShieldLock" size="16" />
+          <span>{{ localizedGuide.badge }}</span>
+        </div>
+        <h2 class="text-2xl text-slate-900 font-extrabold tracking-tight sm:text-3xl dark:text-white">
+          {{ localizedGuide.heading }}
+        </h2>
+        <p class="mt-3 text-base text-slate-600 leading-relaxed dark:text-slate-400">
+          {{ localizedGuide.intro }}
+        </p>
+      </div>
+
+      <!-- Core Principles Grid -->
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div
+          v-for="(card, index) in localizedGuide.cards"
+          :key="card.title"
+          class="shadow-xs border border-slate-200 rounded-2xl bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60"
+        >
+          <div class="mb-4 h-12 w-12 flex items-center justify-center rounded-xl" :class="cardTints[index]">
+            <n-icon :component="cardIcons[index]" size="24" />
+          </div>
+          <h3 class="mb-2 text-lg text-slate-900 font-bold dark:text-white">
+            {{ card.title }}
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed dark:text-slate-400">
+            {{ card.body }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Architectural Comparison Table -->
+      <div class="overflow-hidden border border-slate-200 rounded-2xl bg-white dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="border-b border-slate-200 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-800/50">
+          <h3 class="text-base text-slate-900 font-bold dark:text-white">
+            {{ localizedGuide.tableHeading }}
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100/60 text-xs text-slate-600 uppercase dark:bg-slate-800/80 dark:text-slate-300">
+              <tr>
+                <th class="px-6 py-3">
+                  {{ localizedGuide.tableHeaders[0] }}
+                </th>
+                <th class="px-6 py-3 text-emerald-600 font-bold dark:text-emerald-400">
+                  {{ localizedGuide.tableHeaders[1] }}
+                </th>
+                <th class="px-6 py-3 text-slate-500">
+                  {{ localizedGuide.tableHeaders[2] }}
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr v-for="row in localizedGuide.tableRows" :key="row.metric">
+                <td class="px-6 py-4 text-slate-900 font-medium dark:text-white">
+                  {{ row.metric }}
+                </td>
+                <td class="flex items-center gap-1.5 px-6 py-4 text-emerald-600 font-semibold dark:text-emerald-400">
+                  <n-icon :component="IconCheck" class="text-emerald-500" />
+                  <span>{{ row.devtol }}</span>
+                </td>
+                <td class="flex items-center gap-1.5 px-6 py-4 text-rose-500">
+                  <n-icon :component="IconX" />
+                  <span>{{ row.cloud }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="space-y-4">
+        <h3 class="flex items-center gap-2 text-xl text-slate-900 font-bold dark:text-white">
+          <n-icon :component="IconHelpCircle" class="text-indigo-500" />
+          <span>{{ localizedGuide.faqHeading }}</span>
+        </h3>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div
+            v-for="faq in localizedGuide.faqs"
+            :key="faq.question"
+            class="border border-slate-200 rounded-xl bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40"
+          >
+            <h4 class="mb-2 text-slate-900 font-bold dark:text-white">
+              {{ faq.question }}
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed dark:text-slate-400">
+              {{ faq.answer }}
             </p>
           </div>
         </div>

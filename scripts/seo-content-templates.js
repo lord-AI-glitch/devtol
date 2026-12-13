@@ -1,10 +1,85 @@
 // SEO Content Templates for Prerendering Homepage and Legal/Editorial Pages
 // Provides rich, authoritative semantic HTML for web crawlers, search engines, and AdSense review bots.
 
+import { homeShellCopyFor, homeShellHref, interpolateHome } from '../src/data/home-shell-copy-locales.js';
+
 export const LOCALIZED_HOME_LANGS = ['de', 'es', 'fr', 'no', 'pt', 'uk', 'vi', 'zh'];
 
-export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null) {
+const HOME_COPYRIGHT_YEAR = '2026';
+
+const HOME_CELL_OPEN = '<td style="padding: 10px; border: 1px solid #cbd5e1;';
+const HOME_ROW_ALT = ' style="background: #f8fafc;"';
+
+/**
+ * Emits the architectural manual for a localized language from the copy catalog.
+ * English and Arabic keep their literal templates below; this arm exists so the
+ * eight localized home pages publish the same structure in their own language.
+ */
+function buildLocalizedArchitectureSection(copy) {
+  const a = copy.architecture;
+  const list = items => items.map(i => `<li><strong>${i.term}</strong> ${i.text}</li>`).join('\n        ');
+  const tableRows = a.matrixRows
+    .map((r, i) => `
+            <tr${i % 2 ? HOME_ROW_ALT : ''}>
+              ${HOME_CELL_OPEN} font-weight: 600;">${r.metric}</td>
+              ${HOME_CELL_OPEN} color: #059669;">${r.devtol}</td>
+              ${HOME_CELL_OPEN} color: #dc2626;">${r.cloud}</td>
+            </tr>`)
+    .join('');
+
+  return `
+    <section class="editorial-guide" style="margin-top: 56px; border-top: 2px solid #e2e8f0; padding-top: 40px; line-height: 1.8;">
+      <h2 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin-bottom: 20px;">${a.heading}</h2>
+      <p style="color: #334155; font-size: 1.05rem;">
+        ${a.intro}
+      </p>
+
+      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${a.pillarsHeading}</h3>
+      <p style="color: #334155;">
+        ${a.pillarsIntro}
+      </p>
+      <ul style="color: #334155; padding-left: 24px;">
+        ${list(a.pillars)}
+      </ul>
+
+      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${a.matrixHeading}</h3>
+      <div style="overflow-x: auto; margin: 20px 0;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+          <thead>
+            <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+              <th style="padding: 12px; border: 1px solid #cbd5e1;">${a.matrixHeaders[0]}</th>
+              <th style="padding: 12px; border: 1px solid #cbd5e1; color: #059669;">${a.matrixHeaders[1]}</th>
+              <th style="padding: 12px; border: 1px solid #cbd5e1; color: #dc2626;">${a.matrixHeaders[2]}</th>
+            </tr>
+          </thead>
+          <tbody>${tableRows}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${a.standardsHeading}</h3>
+      <p style="color: #334155;">
+        ${a.standardsIntro}
+      </p>
+      <ul style="color: #334155; padding-left: 24px;">
+        ${list(a.standards)}
+      </ul>
+
+      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${a.faqHeading}</h3>
+      <div style="margin-top: 16px;">
+        ${a.faqs.map(f => `
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">${f.question}</h4>
+          <p style="color: #475569; margin: 0;">${f.answer}</p>
+        </div>`).join('')}
+      </div>
+    </section>
+  `;
+}
+
+export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null, toolCatalog = null) {
   const isAr = lang === 'ar';
+  const shell = homeShellCopyFor(lang);
 
   // The eight localized languages publish their hero from locales/<lang>.yml,
   // which is the same catalog Home.page.vue reads after hydration, so the served
@@ -26,30 +101,38 @@ export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null
       ? 'مجموعة PDF من 10 أدوات — تعديل وOCR مع دعم كامل للعربية، إلى جانب الدمج والتقسيم والضغط — ضمن 122 أداة مجانية تعمل محلياً بالكامل داخل المتصفح عبر WebAssembly و Web Workers و Web Crypto API. حماية مطلقة للخصوصية، صفر نقل للبيانات إلى أي خوادم، وسرعة فائقة بدون انتظار.'
       : 'A 10-tool PDF suite — edit and OCR with full Arabic support, plus merge, split and compress — inside 122 free utilities running entirely in your browser sandbox using Web Workers, WebAssembly, and the Web Crypto API. Zero server transmissions, absolute data privacy, and instantaneous local processing.';
 
-  const guidesBtnText = isAr ? 'أدلة المطورين الهندسية' : 'Developer Engineering Guides';
-  const aboutBtnText = isAr ? 'عن المنصة ومعايير الخصوصية' : 'About & Privacy Architecture';
-  const toolsHeading = isAr ? 'فهرس الأدوات البرمجية الشامل (122 أداة)' : 'Comprehensive Developer Tools Directory (122 Tools)';
+  const guidesBtnText = shell ? shell.shell.guidesBtn : (isAr ? 'أدلة المطورين الهندسية' : 'Developer Engineering Guides');
+  const aboutBtnText = shell ? shell.shell.aboutBtn : (isAr ? 'عن المنصة ومعايير الخصوصية' : 'About & Privacy Architecture');
+  const toolsHeading = shell ? shell.shell.toolsHeading : (isAr ? 'فهرس الأدوات البرمجية الشامل (122 أداة)' : 'Comprehensive Developer Tools Directory (122 Tools)');
+  const openToolText = shell ? shell.shell.openTool : (isAr ? 'فتح الأداة ←' : 'Open Tool →');
 
-  // Build tools cards
-  const toolsCardsHtml = toolsList.map(t => {
-    const href = isAr ? `/ar/${t.slug}` : `/${t.slug}`;
+  // Build tools cards. The localized pages take the card text from locales/<lang>.yml,
+  // which is the same map `src/tools/tools.store.ts` reads after hydration.
+  const toolsCardsHtml = toolsList.map((t) => {
+    const localized = toolCatalog?.[t.slug] || {};
+    const title = localized.title || t.title;
+    const description = localized.description || t.description;
+    const href = homeShellHref(lang, t.slug);
     return `
       <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow 0.2s;">
         <div>
           <h3 style="font-size: 1rem; font-weight: 700; margin: 0 0 6px 0;">
-            <a href="${href}" style="color: #059669; text-decoration: none;">${t.title}</a>
+            <a href="${href}" style="color: #059669; text-decoration: none;">${title}</a>
           </h3>
-          <p style="font-size: 0.85rem; color: #64748b; margin: 0; line-height: 1.4;">${t.description}</p>
+          <p style="font-size: 0.85rem; color: #64748b; margin: 0; line-height: 1.4;">${description}</p>
         </div>
         <div style="margin-top: 12px; font-size: 0.75rem;">
-          <a href="${href}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${isAr ? 'فتح الأداة ←' : 'Open Tool →'}</a>
+          <a href="${href}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${openToolText}</a>
         </div>
       </div>
     `;
   }).join('');
 
   // Architectural Guide in English or Arabic
-  const architectureSection = isAr ? `
+  const architectureSection = shell
+    ? buildLocalizedArchitectureSection(shell)
+    : (isAr
+        ? `
     <section class="editorial-guide" style="margin-top: 56px; border-top: 2px solid #e2e8f0; padding-top: 40px; line-height: 1.8;">
       <h2 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin-bottom: 20px;">الدليل المعماري والهندسي لمنصة DevTol</h2>
       <p style="color: #334155; font-size: 1.05rem;">
@@ -129,7 +212,8 @@ export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null
         </div>
       </div>
     </section>
-  ` : `
+  `
+        : `
     <section class="editorial-guide" style="margin-top: 56px; border-top: 2px solid #e2e8f0; padding-top: 40px; line-height: 1.8;">
       <h2 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin-bottom: 20px;">DevTol Architectural & Engineering Manual</h2>
       <p style="color: #334155; font-size: 1.05rem;">
@@ -209,15 +293,19 @@ export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null
         </div>
       </div>
     </section>
-  `;
+  `);
 
   // "Compare" section: the homepage previously linked neither the PDF hub
   // nor any /vs/ comparison page (they were discoverable only via the
   // sitemap), leaving 8 comparison pages and the hub orphaned.
-  const compareHeading = isAr ? 'قارن DevTol بالبدائل' : 'Compare DevTol to the Alternatives';
-  const compareIntro = isAr
-    ? 'شوف DevTol بيتقارن إزاي بأشهر الأدوات السحابية — كل المقارنات والبدائل بتشتغل محلياً 100% داخل متصفحك، بدون رفع ملفات وبدون تسجيل.'
-    : 'See how DevTol stacks up against the most popular cloud tools — every alternative runs 100% locally in your browser, with no uploads and no sign-up.';
+  const compareHeading = shell ? shell.compare.heading : (isAr ? 'قارن DevTol بالبدائل' : 'Compare DevTol to the Alternatives');
+  const compareIntro = shell
+    ? shell.compare.intro
+    : (isAr
+        ? 'شوف DevTol بيتقارن إزاي بأشهر الأدوات السحابية — كل المقارنات والبدائل بتشتغل محلياً 100% داخل متصفحك، بدون رفع ملفات وبدون تسجيل.'
+        : 'See how DevTol stacks up against the most popular cloud tools — every alternative runs 100% locally in your browser, with no uploads and no sign-up.');
+  const compareReadMore = shell ? shell.compare.readMore : (isAr ? 'اقرأ المقارنة ←' : 'Read the comparison →');
+  const localizedLinks = shell ? shell.compare.links : {};
   const compareLinks = [
     { slug: 'pdf-tools', title: isAr ? 'أدوات PDF المجانية' : 'Free PDF Tools', desc: isAr ? 'ضغط ودمج وتقسيم وتحويل PDF محلياً — 10 أدوات مجانية بلا حدود' : 'Compress, merge, split and convert PDFs locally — 10 free tools, no limits' },
     { slug: 'vs/ilovepdf', title: 'DevTol vs iLovePDF', desc: isAr ? 'بديل PDF خاص — دمج وتقسيم وضغط محلياً بدون رفع' : 'Private PDF alternative — merge, split & compress locally, no upload' },
@@ -228,9 +316,11 @@ export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null
     { slug: 'vs/jsonlint', title: 'DevTol vs JSONLint', desc: isAr ? 'منسّق JSON بدون إعلانات — تنسيق ومقارنة وتحويل' : 'Ad-free JSON formatter, diff & converter' },
     { slug: 'vs/regex101', title: 'DevTol vs Regex101', desc: isAr ? 'اختبار Regex محلياً مع تظليل فوري للنتائج' : 'Client-side regex tester with live highlighting' },
     { slug: 'vs/base64decode', title: 'DevTol vs Base64Decode.org', desc: isAr ? 'ترميز Base64 خاص — أسرارك لا تغادر متصفحك' : 'Private Base64 encoder — secrets never leave your browser' },
-  ];
-  const compareCardsHtml = compareLinks.map(c => {
-    const href = isAr ? `/ar/${c.slug}` : `/${c.slug}`;
+  ].map(c => (localizedLinks[c.slug]
+    ? { ...c, title: localizedLinks[c.slug].title || c.title, desc: localizedLinks[c.slug].desc || c.desc }
+    : c));
+  const compareCardsHtml = compareLinks.map((c) => {
+    const href = homeShellHref(lang, c.slug);
     return `
       <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
@@ -240,7 +330,7 @@ export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null
           <p style="font-size: 0.85rem; color: #64748b; margin: 0; line-height: 1.4;">${c.desc}</p>
         </div>
         <div style="margin-top: 12px; font-size: 0.75rem;">
-          <a href="${href}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${isAr ? 'اقرأ المقارنة ←' : 'Read the comparison →'}</a>
+          <a href="${href}" style="color: #2563eb; text-decoration: none; font-weight: 600;">${compareReadMore}</a>
         </div>
       </div>
     `;
@@ -255,18 +345,30 @@ export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null
     </section>
   `;
 
+  const footerLabels = shell
+    ? { ...shell.footer, copyright: interpolateHome(shell.footer.copyright, { year: HOME_COPYRIGHT_YEAR }) }
+    : {
+        guides: isAr ? 'أدلة المطورين' : 'Developer Guides',
+        about: isAr ? 'عن المنصة' : 'About Us',
+        privacy: isAr ? 'سياسة الخصوصية' : 'Privacy Policy',
+        terms: isAr ? 'شروط الخدمة' : 'Terms of Service',
+        disclaimer: isAr ? 'إخلاء المسؤولية' : 'Disclaimer',
+        contact: isAr ? 'اتصل بنا' : 'Contact',
+        deals: isAr ? 'عروض المطورين' : 'Developer Deals',
+        copyright: `© ${HOME_COPYRIGHT_YEAR} DevTol. 100% Client-Side Open-Source Developer Suite.`,
+      };
   const footerLinksHtml = `
     <footer style="margin-top: 56px; border-top: 2px solid #e2e8f0; padding-top: 32px; text-align: center; font-size: 0.875rem; color: #64748b;">
       <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
-        <a href="${isAr ? '/ar/guides' : '/guides'}" style="color: #059669; text-decoration: none; font-weight: 600;">${isAr ? 'أدلة المطورين' : 'Developer Guides'}</a>
-        <a href="${isAr ? '/ar/about' : '/about'}" style="color: #475569; text-decoration: none;">${isAr ? 'عن المنصة' : 'About Us'}</a>
-        <a href="${isAr ? '/ar/privacy-policy' : '/privacy-policy'}" style="color: #475569; text-decoration: none;">${isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}</a>
-        <a href="${isAr ? '/ar/terms-of-service' : '/terms-of-service'}" style="color: #475569; text-decoration: none;">${isAr ? 'شروط الخدمة' : 'Terms of Service'}</a>
-        <a href="${isAr ? '/ar/disclaimer' : '/disclaimer'}" style="color: #475569; text-decoration: none;">${isAr ? 'إخلاء المسؤولية' : 'Disclaimer'}</a>
-        <a href="${isAr ? '/ar/contact' : '/contact'}" style="color: #475569; text-decoration: none;">${isAr ? 'اتصل بنا' : 'Contact'}</a>
-        <a href="${isAr ? '/ar/deals' : '/deals'}" style="color: #475569; text-decoration: none;">${isAr ? 'عروض المطورين' : 'Developer Deals'}</a>
+        <a href="${homeShellHref(lang, 'guides')}" style="color: #059669; text-decoration: none; font-weight: 600;">${footerLabels.guides}</a>
+        <a href="${homeShellHref(lang, 'about')}" style="color: #475569; text-decoration: none;">${footerLabels.about}</a>
+        <a href="${homeShellHref(lang, 'privacy-policy')}" style="color: #475569; text-decoration: none;">${footerLabels.privacy}</a>
+        <a href="${homeShellHref(lang, 'terms-of-service')}" style="color: #475569; text-decoration: none;">${footerLabels.terms}</a>
+        <a href="${homeShellHref(lang, 'disclaimer')}" style="color: #475569; text-decoration: none;">${footerLabels.disclaimer}</a>
+        <a href="${homeShellHref(lang, 'contact')}" style="color: #475569; text-decoration: none;">${footerLabels.contact}</a>
+        <a href="${homeShellHref(lang, 'deals')}" style="color: #475569; text-decoration: none;">${footerLabels.deals}</a>
       </div>
-      <p style="margin: 0;">© 2026 DevTol. 100% Client-Side Open-Source Developer Suite.</p>
+      <p style="margin: 0;">${footerLabels.copyright}</p>
     </footer>
   `;
 
@@ -302,7 +404,8 @@ export function getLegalPageArticleHtml(slug, lang) {
 
   switch (slug) {
     case 'guides':
-      return isAr ? `
+      return isAr
+        ? `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <div style="margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid #e2e8f0;">
             <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">1. الدليل الهندسي الشامل لأمان رموز JWT والامتثال لـ RFC 7519</h2>
@@ -340,7 +443,8 @@ export function getLegalPageArticleHtml(slug, lang) {
             <p>تحدث هجمات ReDoS عند استخدام تعبيرات نمطية تعاني من التراجع الكارثي (Catastrophic Backtracking) مثل <code>(a+)+$</code>. يشرح الدليل كيفية استخدام محركات التعبيرات الآمنة لتجنب انهيار المتصفح أو الخادم.</p>
           </div>
         </article>
-      ` : `
+      `
+        : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <div style="margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid #e2e8f0;">
             <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 8px;">1. The Definitive Guide to JWT Security: Cryptographic Verification & RFC 7519 Compliance</h2>
@@ -381,7 +485,8 @@ export function getLegalPageArticleHtml(slug, lang) {
       `;
 
     case 'about':
-      return isAr ? `
+      return isAr
+        ? `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">من نحن — منصة DevTol والمعايير الهندسية التحريرية E-E-A-T</h2>
           <p>تأسست <strong>منصة DevTol</strong> لتكون بيئة العمل البرمجية والإنتاجية الرائدة للمطورين، ومهندسي النظم، ومصممي واجهات المستخدم حول العالم. تقدم المنصة بديلاً هندسياً آمناً وسريعاً للمحولات السحابية التقليدية التي تنتهك خصوصية الشفرات وقواعد البيانات.</p>
@@ -392,7 +497,8 @@ export function getLegalPageArticleHtml(slug, lang) {
           <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 20px;">معايير الجودة والشفافية التحريرية E-E-A-T</h3>
           <p>يشرف على المنصة فريق هندسي متخصص في أمن النظم، مع الامتثال الصارم للمواصفات الرسمية الصادرة عن IETF RFC و W3C و NIST لضمان أعلى معايير الموثوقية والدقة.</p>
         </article>
-      ` : `
+      `
+        : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">About DevTol — Editorial Standards & Engineering Mission</h2>
           <p><strong>DevTol</strong> is an enterprise-grade, client-side developer toolbox designed for software engineers, DevOps professionals, sysadmins, and UI/UX designers worldwide.</p>
@@ -406,7 +512,8 @@ export function getLegalPageArticleHtml(slug, lang) {
       `;
 
     case 'privacy-policy':
-      return isAr ? `
+      return isAr
+        ? `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">سياسة الخصوصية — ميثاق الحوسبة المحلية صفرية البيانات</h2>
           <p>تلتزم منصة DevTol بأعلى معايير حماية الخصوصية الرقمية (GDPR & CCPA Compliant by Design):</p>
@@ -416,7 +523,8 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li><strong>الاستضافة والتوزيع:</strong> يتم استضافة أصول الموقع الثابتة عبر شبكة Cloudflare Pages العالمية المشفرة ببروتوكول HTTPS الصارم.</li>
           </ul>
         </article>
-      ` : `
+      `
+        : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">Privacy Policy — Zero-Knowledge Local Computing Charter</h2>
           <p>DevTol enforces the highest standards of data privacy compliance (GDPR, CCPA, and SOC2 aligned by mathematical architecture):</p>
@@ -429,7 +537,8 @@ export function getLegalPageArticleHtml(slug, lang) {
       `;
 
     case 'terms-of-service':
-      return isAr ? `
+      return isAr
+        ? `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">شروط الخدمة والاستخدام</h2>
           <p>استخدامك لمنصة DevTol يخضع للشروط التالية المنظمة للأدوات البرمجية مفتوحة المصدر تحت ترخيص MIT:</p>
@@ -439,7 +548,8 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li>يُحظر استخدام المنصة في أي أنشطة تنتهك القوانين أو تهدف لإلحاق الضرر بالأنظمة الرقمية.</li>
           </ul>
         </article>
-      ` : `
+      `
+        : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">Terms of Service</h2>
           <p>By accessing and utilizing DevTol, you agree to the standard terms governing open-source software distributed under the MIT license:</p>
@@ -452,7 +562,8 @@ export function getLegalPageArticleHtml(slug, lang) {
       `;
 
     case 'disclaimer':
-      return isAr ? `
+      return isAr
+        ? `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">إخلاء المسؤولية القانونية والمعايير التقنية</h2>
           <p>تخضع كافة الأدوات الحسابية والتشفيرية في DevTol لمعايير دقيقة، ومع ذلك نوضح ما يلي:</p>
@@ -461,7 +572,8 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li>أدوات التشفير وتوليد المفاتيح تعتمد على معايير W3C و IETF، ولكن تأمين البيئات الإنتاجية يظل مسؤولية مسؤولي النظم والفرق الأمنية.</li>
           </ul>
         </article>
-      ` : `
+      `
+        : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">Technical & Legal Disclaimer</h2>
           <p>All algorithms and utilities on DevTol are implemented against verified standards, subject to the following technical disclaimers:</p>
@@ -473,7 +585,8 @@ export function getLegalPageArticleHtml(slug, lang) {
       `;
 
     case 'contact':
-      return isAr ? `
+      return isAr
+        ? `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">اتصل بنا والدعم الفني الهندسي</h2>
           <p>نرحب باقتراحاتكم البرمجية ومشاركاتكم في تطوير الأدوات وإصلاح الأخطاء:</p>
@@ -483,7 +596,8 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li><strong>الإبلاغ عن الثغرات الأمنية:</strong> نرحب بتقارير الأمان عبر البريد المباشر لفحصها والاستجابة الفورية.</li>
           </ul>
         </article>
-      ` : `
+      `
+        : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">Contact Us & Technical Support</h2>
           <p>We welcome developer contributions, feature suggestions, and technical feedback:</p>
@@ -496,7 +610,8 @@ export function getLegalPageArticleHtml(slug, lang) {
       `;
 
     case 'deals':
-      return isAr ? `
+      return isAr
+        ? `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">عروض المطورين وأرصدة البنية التحتية السحابية</h2>
           <p>قائمة منتقاة بعناية لأفضل أرصدة السحابة المجانية، وأدوات الاستضافة الموثوقة للمطورين والفرق الناشئة:</p>
@@ -505,7 +620,8 @@ export function getLegalPageArticleHtml(slug, lang) {
             <li><strong>خدمات استضافة مفتوحة المصدر:</strong> حلول موثوقة لحفظ البيانات وتشغيل الخدمات بدون تكاليف باهظة.</li>
           </ul>
         </article>
-      ` : `
+      `
+        : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a;">Curated Developer Deals & Cloud Credits</h2>
           <p>Hand-picked developer discounts, cloud infrastructure credits, and productivity vouchers for engineering teams:</p>
@@ -517,7 +633,8 @@ export function getLegalPageArticleHtml(slug, lang) {
       `;
 
     case 'pdf-tools':
-      return isAr ? `
+      return isAr
+        ? `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.8rem; font-weight: 800; color: #0f172a;">مركز أدوات PDF الشامل — معالجة محلية 100% بدون خوادم وبلا قيود</h2>
           <p>توفر منصة DevTol باقة هندسية متكاملة من أدوات إدارة ومعالجة مستندات PDF الاحترافية، مصممة بالكامل وفق مبدأ <strong>الحوسبة من جانب العميل (Strictly Client-Side Execution)</strong>. بخلاف المواقع السحابية المنافسة (مثل iLovePDF و Smallpdf و Sejda)، فإن مستنداتك لا تُرفع مطلقاً إلى أي خوادم وسيطة، ولا توجد قيود على عدد المهام اليومية أو أحجام الملفات.</p>
@@ -574,7 +691,8 @@ export function getLegalPageArticleHtml(slug, lang) {
           <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">3. الأدوات المتاحة في الحزمة</h3>
           <p>تشمل أدوات PDF في DevTol ما يلي: محرر PDF متقدم، دمج ملفات PDF متعددة، تقسيم واستخراج الصفحات، ضغط وتقليص حجم المستندات، تحويل PDF إلى صور JPG/PNG، تحويل الصور إلى مستندات PDF، إضافة علامة مائية نصية، التعرف الضوئي على المحارف (OCR)، وتنظيم وإعادة ترتيب وتدوير الصفحات، وفحص التوقيعات الرقمية المشفرة.</p>
         </article>
-      ` : `
+      `
+        : `
         <article class="prose" style="line-height: 1.8; color: #334155;">
           <h2 style="font-size: 1.8rem; font-weight: 800; color: #0f172a;">DevTol PDF Tools Suite — 100% Client-Side, Secure & Unlimited</h2>
           <p>DevTol delivers an enterprise-grade suite of document utilities designed strictly around <strong>Client-Side Execution</strong>. Unlike legacy cloud converters (such as iLovePDF, Smallpdf, or Sejda), your private files are never transmitted across the wire or stored on remote servers. Enjoy unlimited operations, zero file size paywalls, and uncompromising data security.</p>

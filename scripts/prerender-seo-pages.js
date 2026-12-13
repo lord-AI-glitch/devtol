@@ -1163,7 +1163,7 @@ for (const lang of supportedLangs) {
   homeHtml = homeHtml.replace(/<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:description" content="${escapeHtml(homeDesc)}" />`);
   homeHtml = homeHtml.replace('</head>', `\n    <!-- International Hreflangs -->\n    ${homeHreflangs}\n  </head>`);
 
-  const homePrerenderBody = getHomePrerenderContent(lang, toolsList, allLocales[lang]?.home);
+  const homePrerenderBody = getHomePrerenderContent(lang, toolsList, allLocales[lang]?.home, allLocales[lang]?.tools);
   homeHtml = homeHtml.replace(/<div id="app">[\s\S]*?<\/div>/i, homePrerenderBody.trim());
 
   fs.writeFileSync(path.join(homeTargetDir, 'index.html'), homeHtml, 'utf8');
