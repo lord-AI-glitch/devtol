@@ -42,7 +42,7 @@ export default {
       { term: 'Browser-Sandboxing:', text: 'Jede Textanalyse, AST-Erzeugung, YAML/JSON-Umwandlung und Binärkonvertierung läuft vollständig in der lokalen V8- bzw. JavaScript-Engine-Sandbox, ohne ausgehende HTTP-Anfragen.' },
       { term: 'W3C Web Crypto API:', text: 'Kryptografische Zufallsgenerierung mit hoher Entropie, SHA-256-/SHA-512-Hashing, HMAC-Berechnungen und Signaturprüfung laufen über die native Browser-Krypto.' },
       { term: 'Isolierte Web Workers:', text: 'Rechenintensive Aufgaben wie Myers-AST-Diffing, großes XML-Parsing oder Bild-Quantisierung arbeiten in Hintergrund-Threads, damit die Oberfläche nie blockiert.' },
-      { term: 'Offline-first als PWA:', text: 'Service Worker cachen die statischen Bundles lokal auf deinem Rechner, sodass die Tools auch in air-gapped oder tamamen Offline-Umgebungen sofort bereitstehen.' },
+      { term: 'Offline-first als PWA:', text: 'Service Worker cachen die statischen Bundles lokal auf deinem Rechner, sodass die Tools auch in abgeschotteten oder reinen Offline-Umgebungen sofort bereitstehen.' },
     ],
     matrixHeading: '2. Sicherheits- und Datenschutz-Vergleichsmatrix',
     matrixHeaders: ['Engineering-Kriterium', 'DevTol (clientseitige Suite)', 'Klassische Cloud-Konverter'],
