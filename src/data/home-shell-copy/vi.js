@@ -52,14 +52,6 @@ export default {
       { metric: 'Tuân thủ quy định (GDPR/SOC2)', devtol: 'Tuân thủ 100 % ngay theo thiết kế', cloud: 'Phải ký thỏa thuận xử lý dữ liệu' },
       { metric: 'Độ trễ thực thi', devtol: 'Gần như tức thì, theo tốc độ CPU của máy bạn', cloud: 'Cộng thêm độ trễ vòng gọi mạng và thời gian xếp hàng' },
     ],
-    standardsHeading: '3. Chuẩn kỹ thuật và đặc tả RFC',
-    standardsIntro: 'Mọi thuật toán trong DevTol đều tuân thủ nghiêm ngặt các đặc tả chính thức của IETF và W3C:',
-    standards: [
-      { term: 'RFC 7519:', text: 'Xác minh claims của JSON Web Token (JWT), giải mã phần đầu và kiểm tra chữ ký.' },
-      { term: 'RFC 4122:', text: 'Đặc tả định danh duy nhất toàn cầu (UUID) cho các biến thể v1, v4 và v5 băm theo không gian tên.' },
-      { term: 'RFC 4648:', text: 'Các bảng mã dữ liệu Base16, Base32, Base64 và Base64URL.' },
-      { term: 'W3C WebP và Canvas:', text: 'Thuật toán chuyển mã ảnh có tổn hao và không tổn hao, hướng tới tối ưu Core Web Vitals (LCP/CLS).' },
-    ],
     faqHeading: '4. Câu hỏi thường gặp',
     faqs: [
       { question: 'H: DevTol có gửi dữ liệu hay mã nguồn của tôi lên máy chủ không?', answer: 'Đ: Tuyệt đối không. Mọi thao tác đều chạy 100 % trong hộp cát của trình duyệt bằng JavaScript và WebAssembly. Bạn có thể mở tab Network trong Công cụ cho nhà phát triển và xác nhận không có yêu cầu nào mang theo dữ liệu của mình.' },

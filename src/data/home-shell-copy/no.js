@@ -52,14 +52,6 @@ export default {
       { metric: 'Regulatorisk etterlevelse (GDPR/SOC2)', devtol: '100 % i samsvar ved selve utformingen', cloud: 'Krever databehandleravtaler' },
       { metric: 'Kjøreforsinkelse', devtol: 'Nesten øyeblikkelig, i lokal CPU-fart', cloud: 'Nettverksrundtur pluss køtid' },
     ],
-    standardsHeading: '3. Ingeniørstandarder og RFC-spesifikasjoner',
-    standardsIntro: 'Alle algoritmene i DevTol følger strengt de formelle spesifikasjonene fra IETF og W3C:',
-    standards: [
-      { term: 'RFC 7519:', text: 'Verifikasjon av JSON Web Token (JWT)-claims, dekoding av header og signaturkontroll.' },
-      { term: 'RFC 4122:', text: 'Spesifikasjon for Universally Unique Identifier (UUID) i variantene v1, v4 og namespace-hashet v5.' },
-      { term: 'RFC 4648:', text: 'Datakodingene Base16, Base32, Base64 og Base64URL.' },
-      { term: 'W3C WebP og Canvas:', text: 'Algoritmer for tapsfull og tapsfri omkoding av bilder, laget for å forbedre Core Web Vitals (LCP/CLS).' },
-    ],
     faqHeading: '4. Oftest stilte spørsmål',
     faqs: [
       { question: 'S: Sender DevTol dataene eller koden min til en server?', answer: 'S: Absolutt ikke. Hvert eneste steg kjøres 100 % lokalt i sandkasten til nettleseren, med JavaScript og WebAssembly. Du kan åpne Netverkfane i utviklerverktøyene og se at ingen forespørsel bærer dataene dine.' },

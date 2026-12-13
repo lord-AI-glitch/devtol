@@ -52,14 +52,6 @@ export default {
       { metric: '法规合规（GDPR/SOC2）', devtol: '由设计本身保证 100% 合规', cloud: '需要签订数据处理协议' },
       { metric: '执行延迟', devtol: '近乎即时，取决于本地 CPU 速度', cloud: '网络往返时间加上排队时间' },
     ],
-    standardsHeading: '3. 工程标准与 RFC 规范',
-    standardsIntro: 'DevTol 中实现的每一种算法都严格遵循 IETF 与 W3C 的正式规范：',
-    standards: [
-      { term: 'RFC 7519：', text: 'JSON Web Token（JWT）声明校验、头部解码与签名验证。' },
-      { term: 'RFC 4122：', text: '通用唯一标识符（UUID）规范，涵盖 v1、v4 以及基于命名空间哈希的 v5。' },
-      { term: 'RFC 4648：', text: 'Base16、Base32、Base64 与 Base64URL 数据编码。' },
-      { term: 'W3C WebP 与 Canvas：', text: '有损与无损图像转码算法，旨在优化 Core Web Vitals（LCP/CLS）。' },
-    ],
     faqHeading: '4. 常见问题',
     faqs: [
       { question: '问：DevTol 会把我的数据或代码发送到服务器吗？', answer: '答：完全不会。每一步操作都用 JavaScript 和 WebAssembly 在你的浏览器沙箱内 100% 本地运行。你可以打开开发者工具的 Network 面板，确认没有任何请求携带你的数据。' },

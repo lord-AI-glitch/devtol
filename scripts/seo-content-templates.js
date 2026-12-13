@@ -14,9 +14,12 @@ const HOME_ROW_ALT = ' style="background: #f8fafc;"';
  * Emits the architectural manual for a localized language from the copy catalog.
  * English and Arabic keep their literal templates below; this arm exists so the
  * eight localized home pages publish the same structure in their own language.
+ * This arm is the condensed manual Brari decided on: no RFC/standards subsection,
+ * and the numbering is applied here so the catalog never has to renumber a block.
  */
 function buildLocalizedArchitectureSection(copy) {
   const a = copy.architecture;
+  const numbered = (n, text) => `${n}. ${String(text).replace(/^\s*\d+[.)]\s*/, '')}`;
   const list = items => items.map(i => `<li><strong>${i.term}</strong> ${i.text}</li>`).join('\n        ');
   const tableRows = a.matrixRows
     .map((r, i) => `
@@ -34,7 +37,7 @@ function buildLocalizedArchitectureSection(copy) {
         ${a.intro}
       </p>
 
-      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${a.pillarsHeading}</h3>
+      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${numbered(1, a.pillarsHeading)}</h3>
       <p style="color: #334155;">
         ${a.pillarsIntro}
       </p>
@@ -42,7 +45,7 @@ function buildLocalizedArchitectureSection(copy) {
         ${list(a.pillars)}
       </ul>
 
-      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${a.matrixHeading}</h3>
+      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${numbered(2, a.matrixHeading)}</h3>
       <div style="overflow-x: auto; margin: 20px 0;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
           <thead>
@@ -57,15 +60,7 @@ function buildLocalizedArchitectureSection(copy) {
         </table>
       </div>
 
-      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${a.standardsHeading}</h3>
-      <p style="color: #334155;">
-        ${a.standardsIntro}
-      </p>
-      <ul style="color: #334155; padding-left: 24px;">
-        ${list(a.standards)}
-      </ul>
-
-      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${a.faqHeading}</h3>
+      <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 28px;">${numbered(3, a.faqHeading)}</h3>
       <div style="margin-top: 16px;">
         ${a.faqs.map(f => `
         <div style="margin-bottom: 20px;">

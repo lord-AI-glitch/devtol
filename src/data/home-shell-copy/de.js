@@ -2,7 +2,7 @@
 export default {
   shell: {
     guidesBtn: 'Engineering-Leitfäden für Entwickler',
-    aboutBtn: 'Über die Plattform & Privacy-Architektur',
+    aboutBtn: 'Über die Plattform & Datenschutz-Architektur',
     toolsHeading: 'Umfassendes Verzeichnis der Entwickler-Tools (122 Tools)',
     openTool: 'Tool öffnen →',
     badge: '100 % clientseitig • Kein Server-Storage • Open Source',
@@ -44,21 +44,13 @@ export default {
       { term: 'Isolierte Web Workers:', text: 'Rechenintensive Aufgaben wie Myers-AST-Diffing, großes XML-Parsing oder Bild-Quantisierung arbeiten in Hintergrund-Threads, damit die Oberfläche nie blockiert.' },
       { term: 'Offline-first als PWA:', text: 'Service Worker cachen die statischen Bundles lokal auf deinem Rechner, sodass die Tools auch in air-gapped oder tamamen Offline-Umgebungen sofort bereitstehen.' },
     ],
-    matrixHeading: '2. Sicherheits- und Privacy-Vergleichsmatrix',
+    matrixHeading: '2. Sicherheits- und Datenschutz-Vergleichsmatrix',
     matrixHeaders: ['Engineering-Kriterium', 'DevTol (clientseitige Suite)', 'Klassische Cloud-Konverter'],
     matrixRows: [
       { metric: 'Datentransfer', devtol: 'Null (0 Bytes übertragen)', cloud: 'Komplettes Payload per HTTP hochgeladen' },
       { metric: 'Server-Logging & Telemetrie', devtol: 'Technisch unmöglich (kein Backend)', cloud: 'Eingaben in Access-Logs und CDNs gespeichert' },
       { metric: 'Regulatorische Compliance (GDPR/SOC2)', devtol: 'Durch das Design zu 100 % konform', cloud: 'Erfordert Auftragsverarbeitungsverträge (AVV)' },
       { metric: 'Ausführungslatenz', devtol: 'Nahezu sofort, mit lokaler CPU-Geschwindigkeit', cloud: 'Netzwerk-Round-Trip plus Warteschlangenzeit' },
-    ],
-    standardsHeading: '3. Engineering-Standards & RFC-Spezifikationen',
-    standardsIntro: 'Alle in DevTol umgesetzten Algorithmen halten sich strikt an die formellen Spezifikationen von IETF und W3C:',
-    standards: [
-      { term: 'RFC 7519:', text: 'Verifizierung von JSON Web Token (JWT) Claims, Dekodieren des Headers und Signaturprüfung.' },
-      { term: 'RFC 4122:', text: 'Spezifikation für Universally Unique Identifier (UUID): die Varianten v1, v4 und das namespace-hasierte v5.' },
-      { term: 'RFC 4648:', text: 'Die Datenkodierungen Base16, Base32, Base64 und Base64URL.' },
-      { term: 'W3C WebP & Canvas:', text: 'Verlustbehaftete und verlustfreie Bild-Transcoding-Algorithmen, darauf ausgelegt, die Core Web Vitals (LCP/CLS) zu verbessern.' },
     ],
     faqHeading: '4. Häufig gestellte Fragen (FAQ)',
     faqs: [
@@ -80,7 +72,7 @@ export default {
   guide: {
     badge: 'Engineering-Architektur & Enterprise-Security',
     heading: 'Der große Entwickler-Leitfaden: Clientseitiges Computing und Zero-Knowledge-Architektur',
-    intro: 'DevTol ist von Grund auf als Privacy-first-Plattform für Web-Utilities gebaut, in der jede Berechnung, jede kryptografische Operation und jede Datenserialisierung ausschließlich in deiner lokalen Browser-Sandbox ausgeführt wird.',
+    intro: 'DevTol ist von Grund auf als Datenschutz-zuerst-Plattform für Web-Utilities gebaut, in der jede Berechnung, jede kryptografische Operation und jede Datenserialisierung ausschließlich in deiner lokalen Browser-Sandbox ausgeführt wird.',
     cards: [
       { title: '100 % clientseitige Verarbeitung', body: 'Alle Algorithmen, kryptografischen Hashes, JSON-/YAML-Parsing-Schritte und JWT-Prüfungen laufen lokal auf der V8- oder JavaScriptCore-Laufzeitumgebung deines Geräts – und schließen Abfangen oder Lecken über das Netz aus.' },
       { title: 'Strenge RFC-Konformität', body: 'Jedes Utility folgt anerkannten internationalen Normen: RFC 7519 für JWTs, RFC 4648 für Base64, W3C XML 1.0 sowie NIST FIPS PUB 180-4 für SHA-256 und HMAC.' },

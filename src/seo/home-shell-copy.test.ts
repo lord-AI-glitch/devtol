@@ -224,10 +224,24 @@ describe('prerendered home body for the localized languages', () => {
   it.each(localizedLangs)('/%s/ keeps product and tool names as the only Latin exceptions', (lang) => {
     const { home, toolCatalog } = localeNodes(lang);
     const body = getHomePrerenderContent(lang, toolsFixture, home, toolCatalog);
-    // DevTol, the compared services and the RFC identifiers are names, not prose.
-    for (const name of ['DevTol', 'iLovePDF', 'Smallpdf', 'CyberChef', 'JWT.io', 'JSONLint', 'Regex101', 'RFC 7519', 'WebAssembly', 'PWA']) {
+    // DevTol, the compared services and the format names are names, not prose.
+    for (const name of ['DevTol', 'iLovePDF', 'Smallpdf', 'CyberChef', 'JWT.io', 'JSONLint', 'Regex101', 'WebAssembly', 'PWA', 'JWT']) {
       expect(body).toContain(name);
     }
+  });
+
+  it.each(localizedLangs)('/%s/ prerenders the condensed manual, not the full one', (lang) => {
+    const copy = homeShellCopyFor(lang);
+    const { home, toolCatalog } = localeNodes(lang);
+    const body = getHomePrerenderContent(lang, toolsFixture, home, toolCatalog);
+
+    for (const key of ['standardsHeading', 'standardsIntro', 'standards']) {
+      expect(copy.architecture, `/${lang}/ still carries architecture.${key}`).not.toHaveProperty(key);
+    }
+    // The manual keeps three numbered subsections, renumbered by the renderer.
+    expect([...body.matchAll(/<h3[^>]*>\s*(\d+)\./g)].map(m => m[1])).toEqual(['1', '2', '3']);
+    expect(body).toContain(copy.architecture.matrixHeading.replace(/^\s*\d+[.)]\s*/, ''));
+    expect(body).toContain(copy.architecture.faqHeading.replace(/^\s*\d+[.)]\s*/, ''));
   });
 
   it('falls back to the English tool text when no tool catalog is passed', () => {
@@ -401,6 +415,26 @@ describe('hydrated home reads the same catalog', () => {
     expect(page).toMatch(/shell\.value\.compare\.links/);
     expect(guide).toMatch(/homeShellCopyFor\(locale\.value\)\?\.guide/);
     expect(guide).toMatch(/v-else-if="localizedGuide"/);
+  });
+
+  it('blanks the app div idempotently, whichever template layout it reads', () => {
+    const prerender = fs.readFileSync(prerenderScript, 'utf8');
+    const literal = prerender.match(/\.replace\((\/<div id="app">.*?\/i), '<div id="app"><\/div>'\)/);
+    expect(literal, 'no app-div blanking replace found in the prerender script').toBeTruthy();
+
+    const pattern = literal[1].slice(1, literal[1].lastIndexOf('/'));
+    const blank = (html: string) => html.replace(new RegExp(pattern, 'i'), '<div id="app"></div>');
+
+    // vite output: the app div is blank and a module script follows it.
+    const fresh = '<body>\n    <div id="app"></div>\n    <script type="module" src="/assets/main.js"></script>\n  </body>';
+    expect(blank(fresh)).toContain('<script type="module"');
+    expect(blank(fresh).match(/<div id="app"/g)).toHaveLength(1);
+
+    // this script's own output: the app div wraps the whole body and closes before </body>.
+    const dirty = '<body>\n    <div id="app"><main><section><div>x</div>English home tail</main></div>\n  </body>';
+    const once = blank(dirty);
+    expect(once).not.toContain('English home tail');
+    expect(blank(once)).toBe(once);
   });
 
   it('interpolates the localized search-results label', () => {

@@ -52,14 +52,6 @@ export default {
       { metric: 'Conformidade regulatória (GDPR/SOC2)', devtol: '100 % conforme pelo próprio desenho', cloud: 'Exige acordos de tratamento de dados' },
       { metric: 'Latência de execução', devtol: 'Quase instantânea, à velocidade da CPU local', cloud: 'Ida e volta da rede mais tempo na fila' },
     ],
-    standardsHeading: '3. Padrões de engenharia e especificações RFC',
-    standardsIntro: 'Todos os algoritmos implementados no DevTol seguem rigorosamente as especificações formais do IETF e do W3C:',
-    standards: [
-      { term: 'RFC 7519:', text: 'Verificação de claims de JSON Web Token (JWT), decodificação do cabeçalho e validação da assinatura.' },
-      { term: 'RFC 4122:', text: 'Especificação do identificador único universal (UUID) nas variantes v1, v4 e v5 com hash de espaço de nomes.' },
-      { term: 'RFC 4648:', text: 'As codificações de dados Base16, Base32, Base64 e Base64URL.' },
-      { term: 'W3C WebP e Canvas:', text: 'Algoritmos de transcodificação de imagem com e sem perdas, pensados para melhorar as Core Web Vitals (LCP/CLS).' },
-    ],
     faqHeading: '4. Perguntas frequentes',
     faqs: [
       { question: 'P: O DevTol envia os meus dados ou o meu código para algum servidor?', answer: 'R: De forma alguma. Cada operação corre 100 % na caixa do seu navegador, com JavaScript e WebAssembly. Abra o separador Network das ferramentas de desenvolvimento e verifique que nenhum pedido transporta os seus dados.' },
