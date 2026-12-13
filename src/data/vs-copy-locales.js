@@ -5,11 +5,13 @@
  * this module is the single source both consumers read, so the served HTML and
  * the hydrated DOM publish the same sentences.
  *
- * `{comp}` and `{focus}` are filled from `src/data/vs-comparisons.js`.
+ * `{comp}` is filled from `src/data/vs-comparisons.js`. `{focus}` stays available to the
+ * interpolator for the English and Arabic literals, but no localized template uses it: the
+ * catalog value is English prose and would land untranslated inside a localized heading.
  */
 export const vsLocalizedCopy = {
   de: {
-    introHeading: 'Warum Ingenieurteams bei {focus} DevTol statt {comp} wählen',
+    introHeading: 'Warum Ingenieurteams DevTol statt {comp} wählen',
     introBody: '<strong>DevTol</strong> ist die kostenlose, offene und zu 100 % clientseitige Alternative zu <strong>{comp}</strong> – gebaut für Software-Ingenieure, DevOps-Teams und Organisationen, die Datenhoheit verlangen. Während klassische Utilities Dokumente in fremde Clouds hochladen, Tageslimits erzwingen oder bezahlte Abos voraussetzen, führt DevTol jede Umwandlung lokal in deinem Browser aus: natives WebAssembly (WASM), HTML5 Canvas und die Web Crypto API. Dein Quellcode, JWT-Tokens, Produktions-Zugangsdaten und vertrauliche PDF-Verträge verlassen das Gerät nie.',
     tableHeaders: ['Funktion & Sicherheitsmerkmal', 'DevTol (devtol.online)'],
     rows: [
@@ -39,7 +41,7 @@ export const vsLocalizedCopy = {
     notFound: { heading: 'Vergleich nicht gefunden', back: 'Zurück zur Startseite' },
   },
   es: {
-    introHeading: 'Por qué la ingeniería elige DevTol en lugar de {comp} para {focus}',
+    introHeading: 'Por qué la ingeniería elige DevTol en lugar de {comp}',
     introBody: '<strong>DevTol</strong> es la alternativa gratuita, abierta y 100 % del lado del cliente frente a <strong>{comp}</strong>, pensada para ingenieros de software, equipos de DevOps y organizaciones preocupadas por la privacidad. Mientras las utilidades tradicionales suben documentos a nubes ajenas, imponen límites diarios o exigen suscripciones, DevTol ejecuta cada conversión localmente en tu navegador con WebAssembly (WASM), HTML5 Canvas y la API Web Crypto. Tu código, tus tokens JWT, tus credenciales de producción y tus contratos PDF confidenciales nunca salen del dispositivo.',
     tableHeaders: ['Capacidad y criterio de seguridad', 'DevTol (devtol.online)'],
     rows: [
@@ -69,7 +71,7 @@ export const vsLocalizedCopy = {
     notFound: { heading: 'Comparación no encontrada', back: 'Volver al inicio' },
   },
   fr: {
-    introHeading: 'Pourquoi les ingénieurs choisissent DevTol plutôt que {comp} pour {focus}',
+    introHeading: 'Pourquoi les ingénieurs choisissent DevTol plutôt que {comp}',
     introBody: '<strong>DevTol</strong> est l’alternative gratuite, ouverte et 100 % côté client face à <strong>{comp}</strong>, conçue pour les ingénieurs logiciels, les équipes DevOps et les organisations soucieuses de confidentialité. Là où les utilitaires classiques téléversent vos documents dans un cloud tiers, imposent des quotas quotidiens ou exigent un abonnement, DevTol exécute chaque transformation localement dans votre navigateur via WebAssembly (WASM), HTML5 Canvas et la Web Crypto API. Votre code source, vos jetons JWT, vos identifiants de production et vos contrats PDF confidentiels ne quittent jamais votre appareil.',
     tableHeaders: ['Capacité et critère de sécurité', 'DevTol (devtol.online)'],
     rows: [
@@ -99,7 +101,7 @@ export const vsLocalizedCopy = {
     notFound: { heading: 'Comparaison introuvable', back: 'Retour à l’accueil' },
   },
   no: {
-    introHeading: 'Hvorfor ingeniører velger DevTol fremfor {comp} for {focus}',
+    introHeading: 'Hvorfor ingeniører velger DevTol fremfor {comp}',
     introBody: '<strong>DevTol</strong> er det gratis, åpne og 100 % klientbaserte alternativet til <strong>{comp}</strong>, bygget for programvareingeniører, DevOps-team og organisasjoner som krever personvern. Mens tradisjonelle verktøy laster dokumenter opp til en ekstern sky, håndhever daglige kvoter eller krever abonnement, utfører DevTol alle operasjoner lokalt i nettleseren din med WebAssembly (WASM), HTML5 Canvas og Web Crypto API. Kildekoden din, JWT-token, produksjonslegitimasjoner og konfidensielle PDF-avtaler forlater aldri enheten.',
     tableHeaders: ['Ytelse og sikkerhetskriterium', 'DevTol (devtol.online)'],
     rows: [
@@ -129,7 +131,7 @@ export const vsLocalizedCopy = {
     notFound: { heading: 'Sammenligningen finnes ikke', back: 'Tilbake til forsiden' },
   },
   pt: {
-    introHeading: 'Por que a engenharia escolhe o DevTol em vez do {comp} para {focus}',
+    introHeading: 'Por que a engenharia escolhe o DevTol em vez do {comp}',
     introBody: '<strong>DevTol</strong> é a alternativa gratuita, aberta e 100% do lado do cliente em relação ao <strong>{comp}</strong>, criada para engenheiros de software, times de DevOps e organizações preocupadas com privacidade. Enquanto utilitários tradicionais enviam documentos para nuvens de terceiros, impõem limites diários ou exigem assinatura paga, o DevTol executa cada transformação localmente no seu navegador com WebAssembly (WASM), HTML5 Canvas e a Web Crypto API. Seu código-fonte, tokens JWT, credenciais de produção e contratos PDF confidenciais nunca saem do dispositivo.',
     tableHeaders: ['Recurso e critério de segurança', 'DevTol (devtol.online)'],
     rows: [
@@ -159,7 +161,7 @@ export const vsLocalizedCopy = {
     notFound: { heading: 'Comparação não encontrada', back: 'Voltar ao início' },
   },
   uk: {
-    introHeading: 'Чому інженери обирають DevTol замість {comp} для {focus}',
+    introHeading: 'Чому інженери обирають DevTol замість {comp}',
     introBody: '<strong>DevTol</strong> — це безкоштовна, відкрита й на 100% клієнтська альтернатива <strong>{comp}</strong> для розробників ПЗ, DevOps-команд та організацій, які цінують конфіденційність. Тоді як традиційні утиліти вивантажують документи в чужу хмару, обмежують щоденну кількість операцій чи вимагають платної підписки, DevTol виконує кожне перетворення локально у вашому браузері завдяки WebAssembly (WASM), HTML5 Canvas та Web Crypto API. Ваш код, JWT-токени, робочі облікові дані та конфіденційні PDF-договори ніколи не покидають пристрій.',
     tableHeaders: ['Можливість і критерій безпеки', 'DevTol (devtol.online)'],
     rows: [
@@ -189,7 +191,7 @@ export const vsLocalizedCopy = {
     notFound: { heading: 'Порівняння не знайдено', back: 'На головну' },
   },
   vi: {
-    introHeading: 'Vì sao kỹ sư chọn DevTol thay vì {comp} cho {focus}',
+    introHeading: 'Vì sao kỹ sư chọn DevTol thay vì {comp}',
     introBody: '<strong>DevTol</strong> là giải pháp thay thế miễn phí, mã nguồn mở và chạy 100% phía khách hàng so với <strong>{comp}</strong>, được thiết kế cho kỹ sư phần mềm, đội DevOps và những tổ chức coi trọng quyền riêng tư. Trong khi các tiện ích truyền thống tải tài liệu lên đám mây bên thứ ba, giới hạn số thao tác mỗi ngày hoặc buộc trả phí, DevTol thực hiện mọi bước biến đổi ngay trong trình duyệt của bạn bằng WebAssembly (WASM), HTML5 Canvas và Web Crypto API. Mã nguồn, token JWT, thông tin đăng nhập production và hợp đồng PDF bảo mật của bạn không bao giờ rời khỏi thiết bị.',
     tableHeaders: ['Năng lực và tiêu chí bảo mật', 'DevTol (devtol.online)'],
     rows: [
@@ -219,7 +221,7 @@ export const vsLocalizedCopy = {
     notFound: { heading: 'Không tìm thấy bảng so sánh', back: 'Về trang chủ' },
   },
   zh: {
-    introHeading: '工程师为何在 {focus} 场景选择 DevTol 而不是 {comp}',
+    introHeading: '工程师为何选择 DevTol 而不是 {comp}',
     introBody: '<strong>DevTol</strong> 是 <strong>{comp}</strong> 的免费、开源且 100% 客户端替代方案，专为软件工程师、DevOps 团队和重视隐私的组织打造。传统工具往往要把文档上传到第三方云端、限制每日处理次数，或要求付费订阅；DevTol 则借助 WebAssembly（WASM）、HTML5 Canvas 和 Web Crypto API，让每一次转换都在你的浏览器本地完成。你的源代码、JWT 令牌、生产环境凭据与机密 PDF 合同绝不会离开你的设备。',
     tableHeaders: ['功能与安全指标', 'DevTol (devtol.online)'],
     rows: [

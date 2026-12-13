@@ -66,6 +66,19 @@ function loadPagesEntry(lang: string, slug: string) {
   return catalog.pages?.[slug];
 }
 
+/**
+ * The localized /vs/ article markup: the comparison section plus the FAQ section after it.
+ * The remainder of the page is the shared prerender shell, whose "4. Frequently Asked Questions
+ * (FAQ)" block comes from scripts/seo-content-templates.js and is English on every locale
+ * including Arabic, so it is a site-wide gap rather than something this spec governs.
+ */
+function articleRegion(html: string) {
+  const start = html.indexOf('<section class="seo-comparison-section"');
+  const faq = html.indexOf('<section class="seo-faq-section"', start);
+  const end = html.indexOf('</section>', faq);
+  return { article: html.slice(start, end), start, faq, end };
+}
+
 describe('/vs/ body copy exists for the eight PR2a locales', () => {
   it('covers exactly the locales with no body arm of their own', () => {
     expect(vsCopyLocales).toEqual(localizedLangs);
@@ -132,6 +145,26 @@ describe('/vs/ body copy exists for the eight PR2a locales', () => {
     }
   });
 
+  // The catalog focusArea is English, so a localized template that still asks for it
+  // would ship an English clause inside a German (or Chinese, or …) H2.
+  it('keeps the English focusArea phrase out of every localized template', () => {
+    for (const lang of localizedLangs) {
+      const copy = vsCopyFor(lang);
+      expect(String(copy?.introHeading), `${lang} intro heading still interpolates {focus}`)
+        .not.toContain('{focus}');
+      expect(String(copy?.introBody), `${lang} intro body still interpolates {focus}`)
+        .not.toContain('{focus}');
+      for (const faq of copy?.faqs ?? []) {
+        expect(faq.question, `${lang} FAQ question still interpolates {focus}`).not.toContain('{focus}');
+        expect(faq.answer, `${lang} FAQ answer still interpolates {focus}`).not.toContain('{focus}');
+      }
+      for (const sc of vsComparisons) {
+        expect(interpolateVs(String(copy?.introHeading ?? ''), { comp: sc.competitor ?? '', focus: sc.focusArea ?? '' }))
+          .not.toContain(String(sc.focusArea));
+      }
+    }
+  });
+
   it('is translated per language instead of copied from English', () => {
     for (const lang of localizedLangs) {
       const copy = vsCopyFor(lang);
@@ -190,6 +223,8 @@ describe('/vs/ body copy exists for the eight PR2a locales', () => {
     expect(component).toMatch(/copy\.value\.rows/);
     expect(script).toMatch(/vsCopyFor\(lang\)/);
     expect(script).toMatch(/buildComparisonArticleHtml\(sc, lang\)/);
+    expect(component).toMatch(/copy\.value\.faqHeading/);
+    expect(script).toMatch(/copy\.faqHeading/);
   });
 });
 
@@ -210,9 +245,17 @@ describe.skipIf(!distReady)('/vs/ prerendered output', () => {
         expect(html, `${lang}/${sc.pathSlug} CTA is still English`).toContain(escapeHtml(String(copy?.cta.lead)));
         // The FAQ reaches the page through JSON-LD, which is not HTML-escaped.
         expect(html, `${lang}/${sc.pathSlug} FAQ schema is still English`).toContain(localizedText(lang, 'faqQuestion', 0, sc));
+        // And it reaches a reader as markup, in the page language, not only as schema.
+        expect(html, `${lang}/${sc.pathSlug} has no localized FAQ heading`).toContain(escapeHtml(String(copy?.faqHeading)));
+        expect(html, `${lang}/${sc.pathSlug} has no localized FAQ body`).toContain(escapeHtml(String(copy?.faqs?.[0]?.answer)));
+        const { article, faq } = articleRegion(html);
+        expect(faq, `${lang}/${sc.pathSlug} ships no localized FAQ section`).toBeGreaterThan(-1);
         for (const literal of englishTexts) {
-          expect(html, `${lang}/${sc.pathSlug} still ships "${literal}"`).not.toContain(escapeHtml(literal));
+          expect(article, `${lang}/${sc.pathSlug} article still ships "${literal}"`).not.toContain(escapeHtml(literal));
         }
+        // The focusArea phrase is the English clause that used to ride inside the H2.
+        expect(html, `${lang}/${sc.pathSlug} still ships the English focusArea`).not.toContain(escapeHtml(String(sc.focusArea)));
+        expect(html, `${lang}/${sc.pathSlug} still ships the raw English focusArea`).not.toContain(String(sc.focusArea));
       }
     }
   });
