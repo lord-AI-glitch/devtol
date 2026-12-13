@@ -4,9 +4,10 @@ import { useRoute } from 'vue-router';
 import { useHead } from '@vueuse/head';
 import { useI18n } from 'vue-i18n';
 import { vsComparisons } from '../data/vs-comparisons';
+import { escapeVsHtml, interpolateVs, vsCopyFor, vsToolLabel } from '../data/vs-copy-locales';
 
 const route = useRoute();
-const { locale } = useI18n();
+const { locale, t, te } = useI18n();
 
 const slug = computed(() => route.params.slug as string);
 
@@ -15,6 +16,28 @@ const comparison = computed(() =>
 );
 
 const isAr = computed(() => locale.value === 'ar');
+
+// The eight locales PR2a gave a title and description but no article copy.
+const copy = computed(() => vsCopyFor(locale.value));
+
+const copyVars = computed(() => ({
+  comp: comparison.value?.competitor || '',
+  focus: comparison.value?.focusArea || 'Developer & Document Workflows',
+}));
+
+// The catalog key carries a slash (`pages.vs/smallpdf.title`), which the default
+// message resolver keeps inside one key because it only splits on dots.
+const localizedPageEntry = computed(() => {
+  const lang = locale.value;
+  if (!comparison.value || !copy.value || lang === 'en' || lang === 'ar') {
+    return null;
+  }
+  const base = `pages.${comparison.value.pathSlug}`;
+  if (!te(`${base}.title`, lang) || !te(`${base}.description`, lang)) {
+    return null;
+  }
+  return { title: t(`${base}.title`), description: t(`${base}.description`) };
+});
 
 const currentLangPrefix = computed(() => {
   const p = route?.path || '';
@@ -26,12 +49,18 @@ const pageTitle = computed(() => {
   if (!comparison.value) {
     return 'DevTol';
   }
+  if (localizedPageEntry.value) {
+    return localizedPageEntry.value.title;
+  }
   return isAr.value ? comparison.value.titleAr : comparison.value.title;
 });
 
 const pageDescription = computed(() => {
   if (!comparison.value) {
     return '';
+  }
+  if (localizedPageEntry.value) {
+    return localizedPageEntry.value.description;
   }
   return isAr.value ? comparison.value.descAr : comparison.value.description;
 });
@@ -61,6 +90,9 @@ const toolHref = computed(() => {
 });
 
 const toolLabel = computed(() => {
+  if (copy.value) {
+    return vsToolLabel(copy.value, comparison.value?.toolSlug);
+  }
   if (!comparison.value) {
     return 'DevTol — 122 Free Tools';
   }
@@ -75,6 +107,9 @@ const toolLabel = computed(() => {
 });
 
 const comparisonRows = computed(() => {
+  if (copy.value) {
+    return copy.value.rows.map(row => ({ ...row }));
+  }
   if (isAr.value) {
     return [
       {
@@ -128,6 +163,12 @@ const faqs = computed(() => {
     return [];
   }
   const comp = comparison.value.competitor;
+  if (copy.value) {
+    return copy.value.faqs.map(faq => ({
+      question: interpolateVs(faq.question, copyVars.value),
+      answer: faq.answer,
+    }));
+  }
   if (isAr.value) {
     return [
       {
@@ -158,6 +199,9 @@ const introHeading = computed(() => {
   }
   const comp = comparison.value.competitor;
   const focus = comparison.value.focusArea || 'Developer & Document Workflows';
+  if (copy.value) {
+    return interpolateVs(copy.value.introHeading, copyVars.value);
+  }
   if (isAr.value) {
     return `\u0644\u0645\u0627\u0630\u0627 \u064A\u064F\u0639\u062F DevTol \u0627\u0644\u0628\u062F\u064A\u0644 \u0627\u0644\u0623\u0642\u0648\u0649 \u0648\u0627\u0644\u0623\u0643\u062B\u0631 \u0623\u0645\u0627\u0646\u0627\u064B \u0644\u0640 ${comp}\u061F`;
   }
@@ -173,10 +217,19 @@ const introBodyHtml = computed(() => {
   if (isAr.value) {
     return `\u0639\u0646\u062F \u0645\u0642\u0627\u0631\u0646\u0629 <strong>DevTol</strong> \u0645\u0639 <strong>${comp}</strong> \u0641\u064A \u0645\u062C\u0627\u0644 ${focus}\u060C \u064A\u0628\u0631\u0632 \u0627\u0644\u0641\u0631\u0642 \u0627\u0644\u062C\u0648\u0647\u0631\u064A \u0641\u064A \u0627\u0644\u0645\u0639\u0645\u0627\u0631\u064A\u0629 \u0627\u0644\u0623\u0645\u0646\u064A\u0629: \u064A\u0639\u0645\u0644 DevTol \u0628\u0646\u0633\u0628\u0629 100% \u062F\u0627\u062E\u0644 \u0645\u062A\u0635\u0641\u062D\u0643 \u0639\u0628\u0631 \u062A\u0642\u0646\u064A\u0627\u062A WebAssembly \u0648 Web Crypto API \u062F\u0648\u0646 \u0631\u0641\u0639 \u0623\u064A \u0645\u0644\u0641 \u0623\u0648 \u0643\u0648\u062F \u0625\u0644\u0649 \u062E\u0648\u0627\u062F\u0645 \u062E\u0627\u0631\u062C\u064A\u0629\u060C \u0628\u064A\u0646\u0645\u0627 \u062A\u0639\u062A\u0645\u062F \u0627\u0644\u0645\u0646\u0635\u0627\u062A \u0627\u0644\u062A\u0642\u0644\u064A\u062F\u064A\u0629 \u063A\u0627\u0644\u0628\u0627\u064B \u0639\u0644\u0649 \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629 \u0627\u0644\u0633\u062D\u0627\u0628\u064A\u0629 \u0623\u0648 \u062A\u0641\u0631\u0636 \u0642\u064A\u0648\u062F\u0627\u064B \u064A\u0648\u0645\u064A\u0629 \u0648\u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A \u0645\u062F\u0641\u0648\u0639\u0629.`;
   }
+  if (copy.value) {
+    return interpolateVs(copy.value.introBody, {
+      comp: escapeVsHtml(comp),
+      focus: escapeVsHtml(focus),
+    });
+  }
   return `<strong>DevTol</strong> is a free, open, 100% client-side alternative to <strong>${comp}</strong> designed for software engineers, DevOps teams, and privacy-conscious organizations. While traditional utilities often upload documents to remote cloud buckets, enforce strict daily task limits, or require paid subscriptions, DevTol executes every transformation locally inside your browser using native WebAssembly (WASM), HTML5 Canvas, and the Web Crypto API. Your source code, JWT tokens, production credentials, and confidential PDF contracts never leave your device.`;
 });
 
 const ctaText = computed(() => {
+  if (copy.value) {
+    return copy.value.cta.lead;
+  }
   if (isAr.value) {
     return '\u062C\u0631\u0651\u0628 \u0628\u062F\u064A\u0644 DevTol \u0627\u0644\u0622\u0646:';
   }
@@ -184,6 +237,9 @@ const ctaText = computed(() => {
 });
 
 const ctaSuffix = computed(() => {
+  if (copy.value) {
+    return copy.value.cta.suffix;
+  }
   if (isAr.value) {
     return '\u0645\u062C\u0627\u0646\u064A \u0648\u062E\u0627\u0635 \u0648\u0628\u062F\u0648\u0646 \u062A\u0633\u062C\u064A\u0644.';
   }
@@ -191,10 +247,30 @@ const ctaSuffix = computed(() => {
 });
 
 const tableHeaders = computed(() => {
+  if (copy.value) {
+    return [...copy.value.tableHeaders];
+  }
   if (isAr.value) {
     return ['\u0627\u0644\u0645\u0639\u064A\u0627\u0631 \u0627\u0644\u062A\u0642\u0646\u064A', 'DevTol (devtol.online)'];
   }
   return ['Capability & Security Metric', 'DevTol (devtol.online)'];
+});
+
+const faqHeading = computed(() => {
+  if (copy.value) {
+    return copy.value.faqHeading;
+  }
+  return isAr.value ? '\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0634\u0627\u0626\u0639\u0629' : 'Frequently Asked Questions';
+});
+
+const notFoundText = computed(() => {
+  if (copy.value) {
+    return copy.value.notFound;
+  }
+  return {
+    heading: 'Comparison not found',
+    back: isAr.value ? '\u0627\u0644\u0639\u0648\u062F\u0629 \u0644\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629' : 'Back to Home',
+  };
 });
 </script>
 
@@ -262,7 +338,7 @@ const tableHeaders = computed(() => {
 
     <section class="mt-12 border-t border-slate-200 pt-8 dark:border-neutral-800">
       <h2 class="mb-6 text-2xl text-slate-900 font-bold dark:text-white">
-        {{ isAr ? '\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0634\u0627\u0626\u0639\u0629' : 'Frequently Asked Questions' }}
+        {{ faqHeading }}
       </h2>
       <div class="space-y-4">
         <div
@@ -283,10 +359,10 @@ const tableHeaders = computed(() => {
 
   <div v-else class="mx-auto max-w-4xl px-5 py-20 text-center">
     <h1 class="text-2xl text-slate-900 font-bold dark:text-white">
-      Comparison not found
+      {{ notFoundText.heading }}
     </h1>
     <a href="/" class="mt-4 inline-block text-emerald-600 dark:text-emerald-400 hover:underline">
-      {{ isAr ? '\u0627\u0644\u0639\u0648\u062f\u0629 \u0644\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629' : 'Back to Home' }}
+      {{ notFoundText.back }}
     </a>
   </div>
 </template>
