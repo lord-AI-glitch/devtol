@@ -39,6 +39,21 @@ home:
     darkMode: 深色模式
     lightMode: 浅色模式
     mode: 颜色模式
+    pdfTools: '一站式 PDF 工具'
+    guides: '开发者指南'
+    deals: '开发者优惠与权益'
+  footer:
+    pdfTools: 'PDF 工具套件'
+    guides: '开发者指南'
+    about: '关于我们'
+    privacy: '隐私政策'
+    terms: '服务条款'
+    contact: '联系我们'
+    disclaimer: '免责声明'
+    deals: '开发者优惠'
+    securityBadge: '100% 在浏览器内处理 • 无服务器存储 • 私密安全'
+    securitySubtext: '所有数据、密钥和令牌都只在你浏览器的本地沙箱中运算。'
+    copyright: '基于 GNU GPL-3.0 许可证免费开源。'
 about:
   content: '# 关于 DevTol
 

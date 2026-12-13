@@ -39,6 +39,21 @@ home:
     darkMode: Chế độ tối
     lightMode: Chế độ sáng
     mode: Chuyển đổi chế độ tối/sáng
+    pdfTools: 'Bộ công cụ PDF tất cả trong một'
+    guides: 'Cẩm nang cho lập trình viên'
+    deals: 'Ưu đãi & quyền lợi cho lập trình viên'
+  footer:
+    pdfTools: 'Bộ công cụ PDF'
+    guides: 'Cẩm nang cho lập trình viên'
+    about: 'Giới thiệu'
+    privacy: 'Chính sách quyền riêng tư'
+    terms: 'Điều khoản dịch vụ'
+    contact: 'Liên hệ'
+    disclaimer: 'Miễn trừ trách nhiệm'
+    deals: 'Ưu đãi cho lập trình viên'
+    securityBadge: 'Xử lý 100 % trên máy bạn • Không lưu trữ trên máy chủ • Riêng tư và an toàn'
+    securitySubtext: 'Mọi dữ liệu, khóa và token đều được xử lý chỉ trong môi trường sandbox của trình duyệt trên máy bạn.'
+    copyright: 'Miễn phí và mã nguồn mở theo giấy phép GNU GPL-3.0.'
 about:
   content: '# Về DevTol
 

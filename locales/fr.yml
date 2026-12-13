@@ -20,6 +20,7 @@ home:
   toggleMenu: Menu
   home: Accueil
   uiLib: UI Lib
+  support: 'Soutenez le développement de DevTol'
   buyMeACoffee: Soutenez DevTol
   follow:
     title: Vous aimez DevTol ?
@@ -38,6 +39,21 @@ home:
     darkMode: Mode sombre
     lightMode: Mode clair
     mode: Basculer le mode sombre/clair
+    pdfTools: 'Outils PDF tout-en-un'
+    guides: 'Guides pour développeurs'
+    deals: 'Offres et avantages pour développeurs'
+  footer:
+    pdfTools: 'Suite d''outils PDF'
+    guides: 'Guides pour développeurs'
+    about: 'À propos'
+    privacy: 'Politique de confidentialité'
+    terms: 'Conditions d''utilisation'
+    contact: 'Contact'
+    disclaimer: 'Avertissement légal'
+    deals: 'Offres pour développeurs'
+    securityBadge: 'Traitement 100 % local • Aucun stockage sur serveur • Privé et sécurisé'
+    securitySubtext: 'Toutes les données, clés et jetons sont traités uniquement dans le bac à sable local de votre navigateur.'
+    copyright: 'Gratuit et open source sous licence GNU GPL-3.0.'
 about:
   content: '# À propos de DevTol
 

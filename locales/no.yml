@@ -39,6 +39,21 @@ home:
     darkMode: Mørk modus
     lightMode: Lys modus
     mode: Veksle mørk/lys modus
+    pdfTools: 'PDF-verktøy i en og samme pakke'
+    guides: 'Utviklerveiledninger'
+    deals: 'Tilbud og goder for utviklere'
+  footer:
+    pdfTools: 'PDF-verktøysuite'
+    guides: 'Utviklerveiledninger'
+    about: 'Om oss'
+    privacy: 'Personvernerklæring'
+    terms: 'Vilkår for bruk'
+    contact: 'Kontakt'
+    disclaimer: 'Ansvarsfraskrivelse'
+    deals: 'Tilbud for utviklere'
+    securityBadge: '100 % behandling i nettleseren • Ingen lagring på server • Privat og sikker'
+    securitySubtext: 'Alle data, nøkler og tokens behandles kun i det lokale sandbox-miljøet i nettleseren din.'
+    copyright: 'Gratis og åpen kildekode under GNU GPL-3.0-lisensen.'
 about:
   content: '# Om DevTol
 

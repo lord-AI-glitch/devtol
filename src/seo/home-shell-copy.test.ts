@@ -237,6 +237,106 @@ describe('prerendered home body for the localized languages', () => {
   });
 });
 
+// The chrome around the home page (the navbar buttons and the site footer) is
+// rendered by the layout, not by Home.page.vue, and it already read these keys with
+// an inline English fallback. The eight locale catalogs had no `home.footer` map at
+// all, so hydration painted English over the localized prerendered footer.
+const CHROME_KEYS = [
+  'home.support',
+  'home.nav.pdfTools', 'home.nav.guides', 'home.nav.deals',
+  'home.footer.pdfTools', 'home.footer.guides', 'home.footer.about', 'home.footer.privacy',
+  'home.footer.terms', 'home.footer.contact', 'home.footer.disclaimer', 'home.footer.deals',
+  'home.footer.securityBadge', 'home.footer.securitySubtext', 'home.footer.copyright',
+];
+
+const CHROME_FALLBACKS: Record<string, string> = {
+  'home.nav.pdfTools': 'All-in-One PDF Tools',
+  'home.nav.guides': 'Developer Guides',
+  'home.nav.deals': 'Developer Deals & Perks',
+  'home.footer.pdfTools': 'PDF Tools Suite',
+  'home.footer.guides': 'Developer Guides',
+  'home.footer.about': 'About Us',
+  'home.footer.privacy': 'Privacy Policy',
+  'home.footer.terms': 'Terms of Service',
+  'home.footer.disclaimer': 'Disclaimer',
+  'home.footer.securityBadge': '100% Client-Side Processing • No Server Storage • Private & Secure',
+  'home.footer.securitySubtext': 'All data, keys, and tokens are evaluated solely in your local browser sandbox.',
+  'home.support': 'Support DevTol development',
+};
+
+// Labels spelled the same in the locale and in English: their equality proves nothing,
+// so the spec pins the expected spelling instead of demanding a difference.
+const SHARED_SPELLINGS: Record<string, Record<string, string>> = {
+  fr: { 'home.footer.contact': 'Contact' },
+};
+
+function localeDoc(lang: string) {
+  return YAML.parse(fs.readFileSync(path.join(localesDir, `${lang}.yml`), 'utf8'));
+}
+
+function resolveKey(doc: any, key: string) {
+  return key.split('.').reduce((node: any, part) => node?.[part], doc);
+}
+
+function sourceFiles(dir: string, found: string[] = []): string[] {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      sourceFiles(full, found);
+    }
+    else if (/\.(vue|ts)$/.test(entry.name)) {
+      found.push(full);
+    }
+  }
+  return found;
+}
+
+const englishDoc = localeDoc('en');
+const englishHomeKeys = [...new Set(
+  sourceFiles(path.join(repoRoot, 'src'))
+    .flatMap((file) => [...fs.readFileSync(file, 'utf8').matchAll(/["'](home\.[A-Za-z0-9_.]+)["']/g)]
+      .map(match => match[1])),
+)];
+
+describe('hydrated site chrome on the localized homes', () => {
+  it.each(localizedLangs)('%s resolves every chrome key in its own language', (lang) => {
+    const doc = localeDoc(lang);
+    for (const key of CHROME_KEYS) {
+      const value = resolveKey(doc, key);
+      const english = resolveKey(englishDoc, key);
+      expect(typeof value, `${lang} is missing ${key}`).toBe('string');
+      expect((value as string).trim().length).toBeGreaterThan(1);
+      const shared = SHARED_SPELLINGS[lang]?.[key];
+      if (shared) {
+        expect(value, `${lang} changed the shared spelling of ${key}`).toBe(shared);
+      }
+      else {
+        expect(value, `${lang} renders the English fallback for ${key}`).not.toBe(english);
+        expect(value, `${lang} copies the inline fallback of ${key}`).not.toBe(CHROME_FALLBACKS[key]);
+      }
+    }
+  });
+
+  it.each(localizedLangs)('%s covers every literal home.* key the sources ask vue-i18n for', (lang) => {
+    const doc = localeDoc(lang);
+    const missing = englishHomeKeys
+      .filter(key => resolveKey(englishDoc, key) !== undefined)
+      .filter(key => typeof resolveKey(doc, key) !== 'string');
+    expect(missing, `${lang} has no value for: ${missing.join(', ')}`).toEqual([]);
+  });
+
+  it('keeps the english and arabic chrome as it was', () => {
+    expect(resolveKey(englishDoc, 'home.footer.securityBadge'))
+      .toBe('100% Client-Side Processing • No Server Storage • Private & Secure');
+    expect(resolveKey(englishDoc, 'home.footer.copyright'))
+      .toBe('Free and open source under the GNU GPL-3.0 license.');
+    const ar = localeDoc('ar');
+    for (const key of CHROME_KEYS) {
+      expect(typeof resolveKey(ar, key), `arabic is missing ${key}`).toBe('string');
+    }
+  });
+});
+
 describe('hydrated home reads the same catalog', () => {
   const i18n = createI18n({ legacy: false, locale: 'de', messages: {} });
 

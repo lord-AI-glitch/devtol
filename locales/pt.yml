@@ -39,6 +39,21 @@ home:
     darkMode: Modo Escuro
     lightMode: Modo Claro
     mode: Trocar modo escuro/claro
+    pdfTools: 'Ferramentas PDF tudo em um'
+    guides: 'Guias para programadores'
+    deals: 'Ofertas e vantagens para programadores'
+  footer:
+    pdfTools: 'Suíte de ferramentas PDF'
+    guides: 'Guias para programadores'
+    about: 'Sobre nós'
+    privacy: 'Política de privacidade'
+    terms: 'Termos de serviço'
+    contact: 'Contacto'
+    disclaimer: 'Aviso legal'
+    deals: 'Ofertas para programadores'
+    securityBadge: 'Processamento 100 % no navegador • Sem armazenamento em servidor • Privado e seguro'
+    securitySubtext: 'Todos os dados, chaves e tokens são avaliados apenas na sandbox local do seu navegador.'
+    copyright: 'Gratuito e de código aberto sob a licença GNU GPL-3.0.'
 about:
   content: '# Sobre o DevTol
 
