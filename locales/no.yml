@@ -101,6 +101,11 @@ tools:
     measurement: Måling
     text: Tekst
     data: Data
+    finance: Finans
+    pdf tools: PDF-verktøy
+    ai tools: KI-verktøy
+    text utilities: Tekstverktøy
+    image & media: Bilde og media
   password-strength-analyser:
     title: Analyseverktøy for passordstyrke
     description: Oppdag styrken av passordet ditt med dette kun-klient-maskin passordstyrke

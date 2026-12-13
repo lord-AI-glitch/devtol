@@ -101,6 +101,11 @@ tools:
     measurement: Вимірювання
     text: Текст
     data: Дані
+    finance: Фінанси
+    pdf tools: PDF-інструменти
+    ai tools: ШІ-інструменти
+    text utilities: Текстові інструменти
+    image & media: Зображення та медіа
   ai-token-cost-calculator:
     title: Калькулятор вартості токенів ШІ та LLM
     description: Оцінюйте токени та порівнюйте ціни в реальному часі для OpenAI, Anthropic,

@@ -92,16 +92,21 @@ search:
 tools:
   categories:
     favorite-tools: Tus herramientas favoritas
-    crypto: Crypto
-    converter: Converter
+    crypto: Cripto
+    converter: Conversor
     web: Web
-    images and videos: Images & Videos
-    development: Development
-    network: Network
-    math: Math
-    measurement: Measurement
-    text: Text
-    data: Data
+    images and videos: Imágenes y vídeos
+    development: Desarrollo
+    network: Red
+    math: Matemáticas
+    measurement: Medición
+    text: Texto
+    data: Datos
+    finance: Finanzas
+    pdf tools: Herramientas de PDF
+    ai tools: Herramientas de IA
+    text utilities: Utilidades de texto
+    image & media: Imágenes y multimedia
   ai-token-cost-calculator:
     title: Calculadora de costo de tokens de IA y LLM
     description: Estime tokens y compare precios en tiempo real para OpenAI, Anthropic,

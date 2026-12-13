@@ -101,6 +101,11 @@ tools:
     measurement: Medidas
     text: Texto
     data: Dados
+    finance: Finanças
+    pdf tools: Ferramentas de PDF
+    ai tools: Ferramentas de IA
+    text utilities: Utilitários de texto
+    image & media: Imagens e mídia
   ai-token-cost-calculator:
     title: Calculadora de custo de tokens de IA e LLM
     description: Calcule tokens de prompt e compare preços em tempo real para OpenAI,

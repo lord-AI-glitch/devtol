@@ -95,10 +95,15 @@ tools:
     images and videos: Images & Vidéos
     development: Développement
     network: Réseau
-    math: Math
+    math: Mathématiques
     measurement: Mesure
     text: Texte
     data: Données
+    finance: Finances
+    pdf tools: Outils PDF
+    ai tools: Outils IA
+    text utilities: Utilitaires de texte
+    image & media: Images et médias
   token-generator:
     title: Générateur de token
     description: Génère une chaîne aléatoire avec les caractères que vous voulez,

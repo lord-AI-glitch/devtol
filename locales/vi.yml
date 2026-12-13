@@ -101,6 +101,11 @@ tools:
     measurement: Đo lường
     text: Văn bản
     data: Dữ liệu
+    finance: Tài chính
+    pdf tools: Công cụ PDF
+    ai tools: Công cụ AI
+    text utilities: Tiện ích văn bản
+    image & media: Hình ảnh và truyền thông
   password-strength-analyser:
     title: Bộ phân tích độ mạnh mật khẩu
     description: Khám phá độ mạnh của mật khẩu của bạn với công cụ phân tích độ mạnh

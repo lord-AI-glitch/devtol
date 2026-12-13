@@ -102,6 +102,11 @@ tools:
     measurement: Messung
     text: Text
     data: Daten
+    finance: Finanzen
+    pdf tools: PDF-Tools
+    ai tools: KI-Tools
+    text utilities: Textwerkzeuge
+    image & media: Bilder & Medien
   password-strength-analyser:
     title: Passwortstärken-Analysator
     description: Ermittle die Stärke deines Passworts mit diesem Client-seitigen Passwortstärken-Analysator

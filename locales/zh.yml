@@ -96,6 +96,11 @@ tools:
     measurement: 测量
     text: 文本
     data: 数据
+    finance: 金融
+    pdf tools: PDF 工具
+    ai tools: AI 工具
+    text utilities: 文本工具
+    image & media: 图片与媒体
   password-strength-analyser:
     title: 密码强度分析仪
     description: 使用此密码强度分析器和破解时间估计工具来发现密码的强度。
@@ -189,7 +194,7 @@ tools:
     description: 将字符串编码和解码为其 Base64 格式表示形式即可。
   toml-to-yaml:
     title: TOML 到 YAML
-    description: Parse and convert TOML to YAML.
+    description: 解析并转换 TOML 为 YAML 格式。
   math-evaluator:
     title: 数学计算器
     description: 计算数学表达式的计算器。您可以使用sqrt、cos、sin、abs等函数。
