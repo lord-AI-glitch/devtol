@@ -4,10 +4,23 @@ home:
     favoriteTools: Vos outils favoris
     allTools: Tous les outils
     favoritesDndToolTip: Faites glisser et déposez pour réordonner vos favoris
+    featuredTools: "Outils populaires et indispensables"
+  hero:
+    title: "La boîte à outils PDF et développeur privée — vos fichiers ne quittent jamais votre navigateur"
+    description: "122 outils gratuits exécutés entièrement dans votre navigateur, menés par une suite PDF de 10 outils (édition et OCR avec une prise en charge complète de l'arabe, plus fusion, division et compression) ainsi que JSON, Base64, Regex, JWT et crypto. Vos fichiers ne quittent jamais votre appareil : aucun téléversement, aucun compte, aucun traitement ni stockage côté serveur."
+    searchPlaceholder: "Recherchez parmi 122 outils par nom, mot-clé ou format (p. ex. PDF, JSON, WebP, Hash)..."
+  pillars:
+    privacyTitle: "Confidentialité totale côté client"
+    privacyDesc: "Vos fichiers, clés secrètes, jetons et charges utiles sont traités uniquement dans la mémoire de votre navigateur. Rien n'atteint une base de données distante ou un serveur cloud."
+    speedTitle: "WebAssembly et exécution instantanée"
+    speedDesc: "Exploitez le matériel natif de l'appareil pour manipuler les PDF, compresser les images et effectuer des calculs cryptographiques à toute vitesse, sans file d'attente réseau."
+    frictionlessTitle: "Sans friction et hors ligne en PWA"
+    frictionlessDesc: "Aucun compte, aucun abonnement, aucun paywall. Installez DevTol comme application web progressive et continuez à travailler même sans connexion."
   subtitle: Des outils pour tout le monde
   toggleMenu: Menu
   home: Accueil
   uiLib: UI Lib
+  support: 'Soutenez le développement de DevTol'
   buyMeACoffee: Soutenez DevTol
   follow:
     title: Vous aimez DevTol ?
@@ -26,6 +39,21 @@ home:
     darkMode: Mode sombre
     lightMode: Mode clair
     mode: Basculer le mode sombre/clair
+    pdfTools: 'Outils PDF tout-en-un'
+    guides: 'Guides pour développeurs'
+    deals: 'Offres et avantages pour développeurs'
+  footer:
+    pdfTools: 'Suite d''outils PDF'
+    guides: 'Guides pour développeurs'
+    about: 'À propos'
+    privacy: 'Politique de confidentialité'
+    terms: 'Conditions d''utilisation'
+    contact: 'Contact'
+    disclaimer: 'Avertissement légal'
+    deals: 'Offres pour développeurs'
+    securityBadge: 'Traitement 100 % local • Aucun stockage sur serveur • Privé et sécurisé'
+    securitySubtext: 'Toutes les données, clés et jetons sont traités uniquement dans le bac à sable local de votre navigateur.'
+    copyright: 'Gratuit et open source sous licence GNU GPL-3.0.'
 about:
   content: '# À propos de DevTol
 
@@ -67,10 +95,15 @@ tools:
     images and videos: Images & Vidéos
     development: Développement
     network: Réseau
-    math: Math
+    math: Mathématiques
     measurement: Mesure
     text: Texte
     data: Données
+    finance: Finances
+    pdf tools: Outils PDF
+    ai tools: Outils IA
+    text utilities: Utilitaires de texte
+    image & media: Images et médias
   token-generator:
     title: Générateur de token
     description: Génère une chaîne aléatoire avec les caractères que vous voulez,

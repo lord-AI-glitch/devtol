@@ -10,6 +10,18 @@ home:
     favoriteTools: Deine Lieblingstools
     allTools: Alle Tools
     favoritesDndToolTip: Ziehen und Ablegen, um Favoriten neu zu ordnen
+    featuredTools: "Beliebte & unverzichtbare Tools"
+  hero:
+    title: "Die private PDF- & Entwickler-Werkzeugbox – Deine Dateien verlassen nie deinen Browser"
+    description: "122 kostenlose Tools, die vollständig in deinem Browser laufen – geführt von einer PDF-Suite mit 10 Tools (Bearbeiten und OCR mit voller arabischer Unterstützung, plus Zusammenführen, Teilen und Komprimieren) sowie JSON, Base64, Regex, JWT und Krypto. Deine Dateien verlassen nie dein Gerät: keine Uploads, keine Konten und keine serverseitige Verarbeitung oder Speicherung."
+    searchPlaceholder: "122 Tools nach Name, Stichwort oder Format suchen (z. B. PDF, JSON, WebP, Hash)..."
+  pillars:
+    privacyTitle: "Absolute Privatsphäre im Browser"
+    privacyDesc: "Deine Dateien, geheimen Schlüssel, Tokens und Payloads werden ausschließlich im Arbeitsspeicher deines Browsers verarbeitet. Nichts berührt eine ferne Datenbank oder einen Cloud-Server."
+    speedTitle: "WebAssembly & sofortige Ausführung"
+    speedDesc: "Nutze die native Gerätehardware für ultraschnelle PDF-Bearbeitung, Bildkompression und kryptografische Berechnungen – ohne Netzwerk-Wartezeiten."
+    frictionlessTitle: "Ohne Hürden & offline als PWA"
+    frictionlessDesc: "Keine Konten, keine Abos, keine Paywalls. Installiere DevTol als Progressive Web App und arbeite auch ohne Internetverbindung weiter."
   subtitle: Praktische Tools für jedermann
   toggleMenu: Menü umschalten
   home: Startseite
@@ -33,6 +45,21 @@ home:
     darkMode: Dunkelmodus
     lightMode: Hellmodus
     mode: Wechseln zwischen dunklem/hellem Modus
+    pdfTools: 'PDF-Tools aus einer Hand'
+    guides: 'Entwickler-Leitfäden'
+    deals: 'Deals & Vorteile für Entwickler'
+  footer:
+    pdfTools: 'PDF-Werkzeug-Suite'
+    guides: 'Entwickler-Leitfäden'
+    about: 'Über uns'
+    privacy: 'Datenschutzerklärung'
+    terms: 'Nutzungsbedingungen'
+    contact: 'Kontakt'
+    disclaimer: 'Haftungsausschluss'
+    deals: 'Deals für Entwickler'
+    securityBadge: '100 % Verarbeitung im Browser • Kein Serverspeicher • Privat & sicher'
+    securitySubtext: 'Alle Daten, Schlüssel und Tokens werden ausschließlich in deiner lokalen Browser-Sandbox ausgewertet.'
+    copyright: 'Kostenlos und Open Source unter der GNU GPL-3.0-Lizenz.'
 about:
   content: '# Über DevTol
 
@@ -75,6 +102,11 @@ tools:
     measurement: Messung
     text: Text
     data: Daten
+    finance: Finanzen
+    pdf tools: PDF-Tools
+    ai tools: KI-Tools
+    text utilities: Textwerkzeuge
+    image & media: Bilder & Medien
   password-strength-analyser:
     title: Passwortstärken-Analysator
     description: Ermittle die Stärke deines Passworts mit diesem Client-seitigen Passwortstärken-Analysator

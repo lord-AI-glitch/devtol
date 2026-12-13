@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { homeShellCopyFor } from '../data/home-shell-copy-locales';
 import { useStyleStore } from '@/stores/style.store';
 
 interface Props {
@@ -17,6 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const styleStore = useStyleStore();
+const { locale } = useI18n();
 const isDark = computed(() => styleStore.isDarkTheme);
 
 const adContainerRef = ref<HTMLElement | null>(null);
@@ -24,7 +27,7 @@ const isAdLoaded = ref(false);
 const showFallback = ref(false);
 
 // Platform educational highlights (replaces commercial affiliate ads during review)
-const platformHighlights = [
+const englishHighlights = [
   {
     tag: 'Enterprise Architecture',
     title: '100% Client-Side Computing & Zero-Knowledge Privacy',
@@ -45,7 +48,12 @@ const platformHighlights = [
   },
 ];
 
-const selectedHighlight = ref(platformHighlights[Math.floor(Math.random() * platformHighlights.length)]);
+const highlightIndex = ref(Math.floor(Math.random() * englishHighlights.length));
+
+const adCardCopy = computed(() => homeShellCopyFor(locale.value)?.adCard ?? null);
+const selectedHighlight = computed(() => adCardCopy.value?.cards[highlightIndex.value] ?? englishHighlights[highlightIndex.value]);
+const cardAriaLabel = computed(() => adCardCopy.value?.ariaLabel ?? 'Developer Resources');
+const cardCta = computed(() => adCardCopy.value?.cta ?? 'Architecture & Standards →');
 
 onMounted(() => {
   if (props.slotId) {
@@ -100,7 +108,7 @@ const formatStyles = computed(() => {
     class="adsense-unit-wrapper relative my-4 w-full overflow-hidden transition-all duration-300"
     :style="formatStyles"
     role="region"
-    aria-label="Developer Resources"
+    :aria-label="cardAriaLabel"
   >
     <!-- 1. Google AdSense Unit (Visible when a real ad slot is configured and loaded) -->
     <div v-if="slotId" v-show="!showFallback" class="w-full">
@@ -143,7 +151,7 @@ const formatStyles = computed(() => {
           to="/about"
           class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs text-white font-semibold transition-colors hover:bg-indigo-700"
         >
-          <span>Architecture & Standards →</span>
+          <span>{{ cardCta }}</span>
         </RouterLink>
       </div>
     </div>

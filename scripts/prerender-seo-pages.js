@@ -68,13 +68,17 @@ try {
   console.warn('[SEO Prerender] Warning: could not scan dist/assets for KaTeX CSS:', err.message);
 }
 
-// Clean baseHtmlTemplate so it is an unpolluted blank template for all prerendered pages
+// Clean baseHtmlTemplate so it is an unpolluted blank template for all prerendered pages.
+// The app div is closed right before <script> (fresh vite output) or right before </body>
+// (this script's own output), so the pattern must be anchored on that follower. A lazy
+// `[\s\S]*?</div>` stops at the first inner </div> and leaves the previous run's body
+// behind, which merges the English home into every localized page on a second pass.
 baseHtmlTemplate = baseHtmlTemplate
   .replace(/\s*<!--\s*International Hreflang[\s\S]*?-->/gi, '')
   .replace(/\s*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/?>/gi, '')
   .replace(/\s*<!--\s*Dynamic Tool Schema[\s\S]*?-->/gi, '')
   .replace(/\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/gi, '')
-  .replace(/<div id="app">[\s\S]*?<\/div>/i, '<div id="app"></div>');
+  .replace(/<div id="app">[\s\S]*?<\/div>(?=\s*(?:<script|<\/body>))/i, '<div id="app"></div>');
 
 // Initialize markdown renderer
 const md = new MarkdownIt({
@@ -1163,7 +1167,7 @@ for (const lang of supportedLangs) {
   homeHtml = homeHtml.replace(/<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:description" content="${escapeHtml(homeDesc)}" />`);
   homeHtml = homeHtml.replace('</head>', `\n    <!-- International Hreflangs -->\n    ${homeHreflangs}\n  </head>`);
 
-  const homePrerenderBody = getHomePrerenderContent(lang, toolsList);
+  const homePrerenderBody = getHomePrerenderContent(lang, toolsList, allLocales[lang]?.home, allLocales[lang]?.tools);
   homeHtml = homeHtml.replace(/<div id="app">[\s\S]*?<\/div>/i, homePrerenderBody.trim());
 
   fs.writeFileSync(path.join(homeTargetDir, 'index.html'), homeHtml, 'utf8');

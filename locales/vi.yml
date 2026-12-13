@@ -4,6 +4,18 @@ home:
     favoriteTools: Công cụ yêu thích của bạn
     allTools: Tất cả công cụ
     favoritesDndToolTip: Kéo thả để sắp xếp lại yêu thích
+    featuredTools: "Công cụ phổ biến và thiết yếu"
+  hero:
+    title: "Hộp công cụ PDF và công cụ lập trình riêng tư — tệp của bạn không bao giờ rời khỏi trình duyệt"
+    description: "122 công cụ miễn phí chạy hoàn toàn trong trình duyệt của bạn, dẫn đầu là bộ 10 công cụ PDF (chỉnh sửa và OCR hỗ trợ đầy đủ tiếng Ả Rập, cùng với ghép, tách và nén), bên cạnh JSON, Base64, Regex, JWT và mã hóa. Tệp của bạn không bao giờ rời khỏi thiết bị: không tải lên, không cần tài khoản, không xử lý hay lưu trữ trên máy chủ."
+    searchPlaceholder: "Tìm trong 122 công cụ theo tên, từ khóa hoặc định dạng (ví dụ: PDF, JSON, WebP, Hash)..."
+  pillars:
+    privacyTitle: "Quyền riêng tư tuyệt đối phía máy khách"
+    privacyDesc: "Tệp, khóa bí mật, token và dữ liệu của bạn chỉ được xử lý trong bộ nhớ trình duyệt. Không có gì chạm tới cơ sở dữ liệu hay máy chủ đám mây từ xa."
+    speedTitle: "WebAssembly và thực thi tức thì"
+    speedDesc: "Tận dụng phần cứng gốc của thiết bị để xử lý PDF, nén ảnh và tính toán mã hóa cực nhanh, không có hàng đợi mạng."
+    frictionlessTitle: "Không rào cản, hoạt động ngoại tuyến (PWA)"
+    frictionlessDesc: "Không tài khoản, không đăng ký, không tường phí. Cài DevTol dưới dạng ứng dụng web tiến bộ và tiếp tục làm việc ngay cả khi không có kết nối internet."
   subtitle: Công cụ tiện ích cho mọi người.
   toggleMenu: Chuyển đổi menu
   home: Trang chủ
@@ -27,6 +39,21 @@ home:
     darkMode: Chế độ tối
     lightMode: Chế độ sáng
     mode: Chuyển đổi chế độ tối/sáng
+    pdfTools: 'Bộ công cụ PDF tất cả trong một'
+    guides: 'Cẩm nang cho lập trình viên'
+    deals: 'Ưu đãi & quyền lợi cho lập trình viên'
+  footer:
+    pdfTools: 'Bộ công cụ PDF'
+    guides: 'Cẩm nang cho lập trình viên'
+    about: 'Giới thiệu'
+    privacy: 'Chính sách quyền riêng tư'
+    terms: 'Điều khoản dịch vụ'
+    contact: 'Liên hệ'
+    disclaimer: 'Miễn trừ trách nhiệm'
+    deals: 'Ưu đãi cho lập trình viên'
+    securityBadge: 'Xử lý 100 % trên máy bạn • Không lưu trữ trên máy chủ • Riêng tư và an toàn'
+    securitySubtext: 'Mọi dữ liệu, khóa và token đều được xử lý chỉ trong môi trường sandbox của trình duyệt trên máy bạn.'
+    copyright: 'Miễn phí và mã nguồn mở theo giấy phép GNU GPL-3.0.'
 about:
   content: '# Về DevTol
 
@@ -74,6 +101,11 @@ tools:
     measurement: Đo lường
     text: Văn bản
     data: Dữ liệu
+    finance: Tài chính
+    pdf tools: Công cụ PDF
+    ai tools: Công cụ AI
+    text utilities: Tiện ích văn bản
+    image & media: Hình ảnh và truyền thông
   password-strength-analyser:
     title: Bộ phân tích độ mạnh mật khẩu
     description: Khám phá độ mạnh của mật khẩu của bạn với công cụ phân tích độ mạnh

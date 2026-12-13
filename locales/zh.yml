@@ -4,6 +4,18 @@ home:
     favoriteTools: 我的收藏
     allTools: 全部工具
     favoritesDndToolTip: 拖放重新排列收藏夹
+    featuredTools: "热门必备工具"
+  hero:
+    title: "私有 PDF 与开发者工具箱 —— 你的文件永不离开浏览器"
+    description: "122 个免费工具完全在你的浏览器中运行，核心是由 10 个工具组成的 PDF 套件（编辑与 OCR 完整支持阿拉伯语，外加合并、拆分与压缩），以及 JSON、Base64、Regex、JWT 与加密工具。你的文件永不离开设备：无需上传、无需注册账号，也没有任何服务器端处理或存储。"
+    searchPlaceholder: "按名称、关键词或格式搜索 122 个工具（如 PDF、JSON、WebP、Hash）..."
+  pillars:
+    privacyTitle: "完全的客户端隐私"
+    privacyDesc: "你的文件、密钥、令牌与数据仅在浏览器内存中处理，绝不会接触任何远程数据库或云服务器。"
+    speedTitle: "WebAssembly 与即时执行"
+    speedDesc: "充分利用设备原生硬件，实现极速的 PDF 处理、图片压缩与加密运算，没有任何网络排队等待。"
+    frictionlessTitle: "零门槛，可作为 PWA 离线使用"
+    frictionlessDesc: "无需账号、无需订阅、没有付费墙。将 DevTol 安装为渐进式 Web 应用，即使没有网络也能继续工作。"
   subtitle: 助力每个人和用户的实用工具
   toggleMenu: 切换菜单
   home: 主页
@@ -27,6 +39,21 @@ home:
     darkMode: 深色模式
     lightMode: 浅色模式
     mode: 颜色模式
+    pdfTools: '一站式 PDF 工具'
+    guides: '开发者指南'
+    deals: '开发者优惠与权益'
+  footer:
+    pdfTools: 'PDF 工具套件'
+    guides: '开发者指南'
+    about: '关于我们'
+    privacy: '隐私政策'
+    terms: '服务条款'
+    contact: '联系我们'
+    disclaimer: '免责声明'
+    deals: '开发者优惠'
+    securityBadge: '100% 在浏览器内处理 • 无服务器存储 • 私密安全'
+    securitySubtext: '所有数据、密钥和令牌都只在你浏览器的本地沙箱中运算。'
+    copyright: '基于 GNU GPL-3.0 许可证免费开源。'
 about:
   content: '# 关于 DevTol
 
@@ -69,6 +96,11 @@ tools:
     measurement: 测量
     text: 文本
     data: 数据
+    finance: 金融
+    pdf tools: PDF 工具
+    ai tools: AI 工具
+    text utilities: 文本工具
+    image & media: 图片与媒体
   password-strength-analyser:
     title: 密码强度分析仪
     description: 使用此密码强度分析器和破解时间估计工具来发现密码的强度。
@@ -162,7 +194,7 @@ tools:
     description: 将字符串编码和解码为其 Base64 格式表示形式即可。
   toml-to-yaml:
     title: TOML 到 YAML
-    description: Parse and convert TOML to YAML.
+    description: 解析并转换 TOML 为 YAML 格式。
   math-evaluator:
     title: 数学计算器
     description: 计算数学表达式的计算器。您可以使用sqrt、cos、sin、abs等函数。

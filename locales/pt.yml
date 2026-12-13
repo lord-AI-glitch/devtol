@@ -4,6 +4,18 @@ home:
     favoriteTools: Suas ferramentas favoritas
     allTools: Todas as ferramentas
     favoritesDndToolTip: Arraste e solte para reordenar favoritos
+    featuredTools: "Ferramentas populares e essenciais"
+  hero:
+    title: "A caixa de ferramentas PDF e de desenvolvimento privada — seus arquivos nunca saem do navegador"
+    description: "122 ferramentas gratuitas executadas totalmente no seu navegador, lideradas por um pacote de PDF com 10 ferramentas (edição e OCR com suporte completo ao árabe, além de unir, dividir e comprimir) mais JSON, Base64, Regex, JWT e criptografia. Seus arquivos nunca saem do dispositivo: sem uploads, sem contas e sem processamento ou armazenamento no servidor."
+    searchPlaceholder: "Busque entre 122 ferramentas por nome, palavra-chave ou formato (ex.: PDF, JSON, WebP, Hash)..."
+  pillars:
+    privacyTitle: "Privacidade total no lado do cliente"
+    privacyDesc: "Seus arquivos, chaves secretas, tokens e cargas são processados apenas na memória do navegador. Nada chega a um banco de dados remoto ou a um servidor na nuvem."
+    speedTitle: "WebAssembly e execução instantânea"
+    speedDesc: "Aproveite o hardware nativo do dispositivo para manipular PDFs, comprimir imagens e calcular criptografia com velocidade máxima e sem filas de rede."
+    frictionlessTitle: "Sem fricção e offline como PWA"
+    frictionlessDesc: "Sem contas, sem assinaturas, sem paywalls. Instale o DevTol como aplicação web progressiva e continue trabalhando mesmo sem conexão com a internet."
   subtitle: Ferramentas úteis para todos
   toggleMenu: Menu
   home: Início
@@ -27,6 +39,21 @@ home:
     darkMode: Modo Escuro
     lightMode: Modo Claro
     mode: Trocar modo escuro/claro
+    pdfTools: 'Ferramentas PDF tudo em um'
+    guides: 'Guias para programadores'
+    deals: 'Ofertas e vantagens para programadores'
+  footer:
+    pdfTools: 'Suíte de ferramentas PDF'
+    guides: 'Guias para programadores'
+    about: 'Sobre nós'
+    privacy: 'Política de privacidade'
+    terms: 'Termos de serviço'
+    contact: 'Contacto'
+    disclaimer: 'Aviso legal'
+    deals: 'Ofertas para programadores'
+    securityBadge: 'Processamento 100 % no navegador • Sem armazenamento em servidor • Privado e seguro'
+    securitySubtext: 'Todos os dados, chaves e tokens são avaliados apenas na sandbox local do seu navegador.'
+    copyright: 'Gratuito e de código aberto sob a licença GNU GPL-3.0.'
 about:
   content: '# Sobre o DevTol
 
@@ -74,6 +101,11 @@ tools:
     measurement: Medidas
     text: Texto
     data: Dados
+    finance: Finanças
+    pdf tools: Ferramentas de PDF
+    ai tools: Ferramentas de IA
+    text utilities: Utilitários de texto
+    image & media: Imagens e mídia
   ai-token-cost-calculator:
     title: Calculadora de custo de tokens de IA e LLM
     description: Calcule tokens de prompt e compare preços em tempo real para OpenAI,
