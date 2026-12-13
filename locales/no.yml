@@ -4,6 +4,18 @@ home:
     favoriteTools: Dine favoritt verktøy
     allTools: Alle verktøyene
     favoritesDndToolTip: Dra og slipp for å omordne favoritter
+    featuredTools: "Populære og essensielle verktøy"
+  hero:
+    title: "Den private PDF- og utviklerverktøykassen — filene dine forlater aldri nettleseren"
+    description: "122 gratisverktøy som kjører fullstendig i nettleseren din, ledet av en PDF-pakke på 10 verktøy (redigering og OCR med full arabisk støtte, pluss slå sammen, dele og komprimere) samt JSON, Base64, Regex, JWT og krypto. Filene dine forlater aldri enheten din: ingen opplastinger, ingen kontoer og ingen behandling eller lagring på server."
+    searchPlaceholder: "Søk blant 122 verktøy etter navn, nøkkelord eller format (f.eks. PDF, JSON, WebP, Hash)..."
+  pillars:
+    privacyTitle: "Fullt personvern på klientsiden"
+    privacyDesc: "Filene, nøklene, tokenene og dataene dine behandles kun i minnet til nettleseren. Ingenting når en ekstern database eller en skytjener."
+    speedTitle: "WebAssembly og øyeblikkelig utføring"
+    speedDesc: "Bruk enhetens egen maskinvare til lynrask PDF-håndtering, billedekomprimering og kryptografiske utregninger, uten kø i nettverket."
+    frictionlessTitle: "Uten friksjon og offline som PWA"
+    frictionlessDesc: "Ingen kontoer, ingen abonnementer, ingen betalingsmurer. Installer DevTol som en progressiv nettopp og fortsett å jobbe uten internettforbindelse."
   subtitle: Nyttige verktøy for alle
   toggleMenu: Vekslemenmy
   home: Hjem

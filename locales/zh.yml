@@ -4,6 +4,18 @@ home:
     favoriteTools: 我的收藏
     allTools: 全部工具
     favoritesDndToolTip: 拖放重新排列收藏夹
+    featuredTools: "热门必备工具"
+  hero:
+    title: "私有 PDF 与开发者工具箱 —— 你的文件永不离开浏览器"
+    description: "122 个免费工具完全在你的浏览器中运行，核心是由 10 个工具组成的 PDF 套件（编辑与 OCR 完整支持阿拉伯语，外加合并、拆分与压缩），以及 JSON、Base64、Regex、JWT 与加密工具。你的文件永不离开设备：无需上传、无需注册账号，也没有任何服务器端处理或存储。"
+    searchPlaceholder: "按名称、关键词或格式搜索 122 个工具（如 PDF、JSON、WebP、Hash）..."
+  pillars:
+    privacyTitle: "完全的客户端隐私"
+    privacyDesc: "你的文件、密钥、令牌与数据仅在浏览器内存中处理，绝不会接触任何远程数据库或云服务器。"
+    speedTitle: "WebAssembly 与即时执行"
+    speedDesc: "充分利用设备原生硬件，实现极速的 PDF 处理、图片压缩与加密运算，没有任何网络排队等待。"
+    frictionlessTitle: "零门槛，可作为 PWA 离线使用"
+    frictionlessDesc: "无需账号、无需订阅、没有付费墙。将 DevTol 安装为渐进式 Web 应用，即使没有网络也能继续工作。"
   subtitle: 助力每个人和用户的实用工具
   toggleMenu: 切换菜单
   home: 主页

@@ -4,6 +4,18 @@ home:
     favoriteTools: Tus herramientas favoritas
     allTools: Todas las herramientas
     favoritesDndToolTip: Arrastra y suelta para reordenar favoritos
+    featuredTools: "Herramientas populares e imprescindibles"
+  hero:
+    title: "La caja de herramientas PDF y de desarrollo privada — tus archivos nunca salen de tu navegador"
+    description: "122 herramientas gratuitas que funcionan por completo en tu navegador, lideradas por una suite de PDF de 10 herramientas (edición y OCR con soporte completo del árabe, además de unir, dividir y comprimir) junto con JSON, Base64, Regex, JWT y cripto. Tus archivos nunca salen de tu dispositivo: sin subidas, sin cuentas y sin procesamiento ni almacenamiento en servidores."
+    searchPlaceholder: "Busca entre 122 herramientas por nombre, palabra clave o formato (p. ej. PDF, JSON, WebP, Hash)..."
+  pillars:
+    privacyTitle: "Privacidad total del lado del cliente"
+    privacyDesc: "Tus archivos, claves secretas, tokens y cargas se procesan solo en la memoria de tu navegador. Nada llega a una base de datos remota ni a un servidor en la nube."
+    speedTitle: "WebAssembly y ejecución instantánea"
+    speedDesc: "Aprovecha el hardware nativo del dispositivo para manipular PDF, comprimir imágenes y calcular criptografía a máxima velocidad, sin colas de red."
+    frictionlessTitle: "Sin fricción y sin conexión como PWA"
+    frictionlessDesc: "Sin cuentas, sin suscripciones, sin muros de pago. Instala DevTol como aplicación web progresiva y sigue trabajando aunque no tengas conexión."
   subtitle: Herramientas prácticas para todos
   toggleMenu: Toggle menu
   home: Home

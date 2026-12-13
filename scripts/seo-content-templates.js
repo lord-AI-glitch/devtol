@@ -1,16 +1,30 @@
 // SEO Content Templates for Prerendering Homepage and Legal/Editorial Pages
 // Provides rich, authoritative semantic HTML for web crawlers, search engines, and AdSense review bots.
 
-export function getHomePrerenderContent(lang, toolsList = []) {
+export const LOCALIZED_HOME_LANGS = ['de', 'es', 'fr', 'no', 'pt', 'uk', 'vi', 'zh'];
+
+export function getHomePrerenderContent(lang, toolsList = [], homeCatalog = null) {
   const isAr = lang === 'ar';
 
-  const heroTitle = isAr
-    ? 'DevTol — أدوات PDF الخاصة وأدوات المطورين (ملفاتك لا تغادر متصفحك أبداً)'
-    : 'DevTol — Private PDF Tools & Developer Toolbox (Files Never Leave Your Browser)';
+  // The eight localized languages publish their hero from locales/<lang>.yml,
+  // which is the same catalog Home.page.vue reads after hydration, so the served
+  // HTML and the hydrated DOM carry one sentence. en/ar keep their literals.
+  const localizedHome = LOCALIZED_HOME_LANGS.includes(lang) && homeCatalog?.hero?.title
+    && homeCatalog.hero.description
+    ? homeCatalog
+    : null;
 
-  const heroSubtitle = isAr
-    ? 'مجموعة PDF من 10 أدوات — تعديل وOCR مع دعم كامل للعربية، إلى جانب الدمج والتقسيم والضغط — ضمن 122 أداة مجانية تعمل محلياً بالكامل داخل المتصفح عبر WebAssembly و Web Workers و Web Crypto API. حماية مطلقة للخصوصية، صفر نقل للبيانات إلى أي خوادم، وسرعة فائقة بدون انتظار.'
-    : 'A 10-tool PDF suite — edit and OCR with full Arabic support, plus merge, split and compress — inside 122 free utilities running entirely in your browser sandbox using Web Workers, WebAssembly, and the Web Crypto API. Zero server transmissions, absolute data privacy, and instantaneous local processing.';
+  const heroTitle = localizedHome
+    ? localizedHome.hero.title
+    : isAr
+      ? 'DevTol — أدوات PDF الخاصة وأدوات المطورين (ملفاتك لا تغادر متصفحك أبداً)'
+      : 'DevTol — Private PDF Tools & Developer Toolbox (Files Never Leave Your Browser)';
+
+  const heroSubtitle = localizedHome
+    ? localizedHome.hero.description
+    : isAr
+      ? 'مجموعة PDF من 10 أدوات — تعديل وOCR مع دعم كامل للعربية، إلى جانب الدمج والتقسيم والضغط — ضمن 122 أداة مجانية تعمل محلياً بالكامل داخل المتصفح عبر WebAssembly و Web Workers و Web Crypto API. حماية مطلقة للخصوصية، صفر نقل للبيانات إلى أي خوادم، وسرعة فائقة بدون انتظار.'
+      : 'A 10-tool PDF suite — edit and OCR with full Arabic support, plus merge, split and compress — inside 122 free utilities running entirely in your browser sandbox using Web Workers, WebAssembly, and the Web Crypto API. Zero server transmissions, absolute data privacy, and instantaneous local processing.';
 
   const guidesBtnText = isAr ? 'أدلة المطورين الهندسية' : 'Developer Engineering Guides';
   const aboutBtnText = isAr ? 'عن المنصة ومعايير الخصوصية' : 'About & Privacy Architecture';
