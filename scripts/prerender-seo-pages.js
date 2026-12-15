@@ -6,6 +6,7 @@ import MarkdownIt from 'markdown-it';
 import katex from 'katex';
 import { getHomePrerenderContent, getLegalPageArticleHtml } from './seo-content-templates.js';
 import { vsComparisons } from '../src/data/vs-comparisons.js';
+import { vsCompetitorCopyFor } from '../src/data/vs-competitor-copy.js';
 import { interpolateVs, vsCopyFor, vsToolLabel as vsToolCopyLabel } from '../src/data/vs-copy-locales.js';
 import { SUBTOOL_CARD_BLURB, SUBTOOL_PARENT_SLUG, SUBTOOL_SCENARIOS } from './subtool-scenario-content.js';
 
@@ -1659,6 +1660,57 @@ function buildComparisonArticleHtml(sc, lang = 'en') {
   `;
 }
 
+// Only the English and Arabic arms carry competitor-specific prose; the eight
+// translated locales return a null copy and keep the shared template above.
+function buildVsCompetitorHtml(sc, lang = 'en') {
+  const arm = vsCompetitorCopyFor(lang, sc.pathSlug);
+  if (!arm) {
+    return '';
+  }
+  const body = 'margin: 0 0 10px 0; font-size: 0.95rem; color: #475569; line-height: 1.6;';
+  const list = lang === 'ar' ? 'margin: 0 0 18px 0; padding-right: 20px;' : 'margin: 0 0 18px 0; padding-left: 20px;';
+  const section = 'margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 24px;';
+  const heading = 'font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 12px 0;';
+  const subheading = 'font-size: 1.1rem; font-weight: 700; color: #059669; margin: 18px 0 8px 0;';
+  return `
+    <section class="vs-competitor-detail" style="${section}">
+      <h2 style="${heading}">${escapeHtml(arm.deepDive.heading)}</h2>
+      ${arm.deepDive.paragraphs.map(paragraph => `<p style="${body}">${escapeHtml(paragraph)}</p>`).join('\n      ')}
+      <ul style="${list}">
+        ${arm.deepDive.bullets.map(bullet => `<li style="${body}"><strong style="color: #0f172a;">${escapeHtml(bullet.label)}:</strong> ${escapeHtml(bullet.text)}</li>`).join('\n        ')}
+      </ul>
+    </section>
+    <section class="vs-competitor-verdict" style="${section}">
+      <h2 style="${heading}">${escapeHtml(arm.verdict.heading)}</h2>
+      <h3 style="${subheading}">${escapeHtml(arm.verdict.devtol.lead)}</h3>
+      <ul style="${list}">
+        ${arm.verdict.devtol.items.map(item => `<li style="${body}">${escapeHtml(item)}</li>`).join('\n        ')}
+      </ul>
+      <h3 style="${subheading}">${escapeHtml(arm.verdict.competitor.lead)}</h3>
+      <ul style="${list}">
+        ${arm.verdict.competitor.items.map(item => `<li style="${body}">${escapeHtml(item)}</li>`).join('\n        ')}
+      </ul>
+    </section>
+  `;
+}
+
+// The English and Arabic /vs/ pages rendered their FAQs as JSON-LD only, so a crawler
+// saw the markup but the article carried no visible question. Hydration replaces this
+// block with the same list inside `section.mt-12` of VsCompare.page.vue.
+function buildVsCompetitorFaqHtml(sc, lang, faqs) {
+  const arm = vsCompetitorCopyFor(lang, sc.pathSlug);
+  if (!arm || faqs.length === 0) {
+    return '';
+  }
+  const heading = lang === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions';
+  return `
+    <section class="vs-competitor-faq" style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 24px;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 12px 0;">${escapeHtml(heading)}</h2>
+      ${faqs.map(faq => `<h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 16px 0 6px 0;">${escapeHtml(faq.question)}</h3>\n      <p style="margin: 0 0 10px 0; font-size: 0.95rem; color: #475569; line-height: 1.6;">${escapeHtml(faq.answer)}</p>`).join('')}
+    </section>
+  `;
+}
+
 // Arabic sibling cards fall back to the literals in this table, which the
 // locales map does not cover.
 const scenarioMetaBySlug = new Map(programmaticScenarios.map(s => [s.pathSlug, s]));
@@ -1689,8 +1741,8 @@ for (const sc of programmaticScenarios) {
           ? `<p style="margin-top: 24px;">جرّب بديل DevTol الآن: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — مجاني وخاص وبدون تسجيل.</p>`
           : `<p style="margin-top: 24px;">Try the DevTol alternative now: <a href="${vsToolHref}" style="color: #059669; font-weight: 700;">${escapeHtml(vsToolLabel)}</a> — free, private, and no sign-up required.</p>`;
     }
-    const compArticle = buildComparisonArticleHtml(sc, lang) + vsToolCta;
-    const compFaqs = sc.competitor ? (vsCopy
+    const vsArm = vsCompetitorCopyFor(lang, sc.pathSlug);
+    const templateFaqs = sc.competitor ? (vsCopy
       ? vsCopy.faqs.map(faq => ({ question: interpolateVs(faq.question, { comp: sc.competitor, focus: '' }), answer: faq.answer }))
       : [
       {
@@ -1710,6 +1762,13 @@ for (const sc of programmaticScenarios) {
           : `Unlike cloud-based tools that upload documents to remote servers for processing, DevTol processes all files and tokens locally in browser RAM with zero server telemetry.`,
       },
     ]) : [];
+    // The competitor arm adds page-specific FAQs on top of the shared template pair,
+    // mirroring the `faqs` computed in VsCompare.page.vue.
+    const compFaqs = vsArm ? [...templateFaqs, ...vsArm.faqs] : templateFaqs;
+    const compArticle = buildComparisonArticleHtml(sc, lang)
+      + buildVsCompetitorHtml(sc, lang)
+      + buildVsCompetitorFaqHtml(sc, lang, compFaqs)
+      + vsToolCta;
 
     // Scenario sub-pages carry their own prose in English and a parent +
     // siblings nav in every language; /vs/ pages keep the comparison block.

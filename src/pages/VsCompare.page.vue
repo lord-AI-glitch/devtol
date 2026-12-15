@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router';
 import { useHead } from '@vueuse/head';
 import { useI18n } from 'vue-i18n';
 import { vsComparisons } from '../data/vs-comparisons';
+import { vsCompetitorCopyFor } from '../data/vs-competitor-copy';
 import { escapeVsHtml, interpolateVs, vsCopyFor, vsToolLabel } from '../data/vs-copy-locales';
 
 const route = useRoute();
@@ -158,6 +159,14 @@ const comparisonRows = computed(() => {
   ];
 });
 
+// English and Arabic get a per-competitor arm; the eight translated locales keep
+// only the shared template, which is what their translations were made from.
+const competitorCopy = computed(() =>
+  comparison.value
+    ? vsCompetitorCopyFor(locale.value, comparison.value.pathSlug)
+    : null,
+);
+
 const faqs = computed(() => {
   if (!comparison.value) {
     return [];
@@ -179,6 +188,7 @@ const faqs = computed(() => {
         question: `\u0645\u0627 \u0627\u0644\u0641\u0631\u0642 \u0627\u0644\u0623\u0645\u0646\u064A \u0628\u064A\u0646 DevTol \u0648 ${comp}\u061F`,
         answer: '\u0644\u0627 \u064A\u0642\u0648\u0645 DevTol \u0628\u0625\u0631\u0633\u0627\u0644 \u0645\u0644\u0641\u0627\u062A PDF \u0623\u0648 \u0623\u0643\u0648\u0627\u062F \u0627\u0644\u0628\u0631\u0645\u062C\u0629 \u0623\u0648 \u0645\u0641\u0627\u062A\u064A\u062D \u0627\u0644\u062A\u0634\u0641\u064A\u0631 \u0639\u0628\u0631 \u0627\u0644\u0634\u0628\u0643\u0629 \u0625\u0637\u0644\u0627\u0642\u0627\u064B\u060C \u0628\u0644 \u062A\u062A\u0645 \u0627\u0644\u0645\u0639\u0627\u0644\u062C\u0629 \u0645\u062D\u0644\u064A\u0627\u064B \u0641\u064A \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0639\u0634\u0648\u0627\u0626\u064A\u0629 \u0644\u0644\u0645\u062A\u0635\u0641\u062D.',
       },
+      ...(competitorCopy.value?.faqs ?? []),
     ];
   }
   return [
@@ -190,6 +200,7 @@ const faqs = computed(() => {
       question: `How does DevTol protect sensitive files compared to ${comp}?`,
       answer: 'Unlike cloud-based tools that upload documents to remote servers for processing, DevTol processes all files and tokens locally in browser RAM with zero server telemetry.',
     },
+    ...(competitorCopy.value?.faqs ?? []),
   ];
 });
 
@@ -326,6 +337,77 @@ const notFoundText = computed(() => {
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section
+      v-if="competitorCopy"
+      class="vs-competitor-detail border-t border-slate-200 pt-8 dark:border-neutral-800"
+    >
+      <h2 class="mb-3 text-2xl text-slate-900 font-bold dark:text-white">
+        {{ competitorCopy.deepDive.heading }}
+      </h2>
+      <p
+        v-for="(paragraph, idx) in competitorCopy.deepDive.paragraphs"
+        :key="`detail-${idx}`"
+        class="mb-4 text-sm text-slate-600 leading-relaxed dark:text-slate-400"
+      >
+        {{ paragraph }}
+      </p>
+      <ul class="vs-competitor-facts">
+        <li
+          v-for="(fact, idx) in competitorCopy.deepDive.bullets"
+          :key="`fact-${idx}`"
+          class="mb-3 text-sm text-slate-600 leading-relaxed dark:text-slate-400"
+        >
+          <strong class="text-slate-900 dark:text-white">{{ fact.label }}:</strong>
+          {{ fact.text }}
+        </li>
+      </ul>
+    </section>
+
+    <section
+      v-if="competitorCopy"
+      class="vs-competitor-verdict border-t border-slate-200 pt-8 dark:border-neutral-800"
+    >
+      <h2 class="mb-4 text-2xl text-slate-900 font-bold dark:text-white">
+        {{ competitorCopy.verdict.heading }}
+      </h2>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="vs-competitor-verdict-devtol">
+          <h3 class="mb-2 text-base text-emerald-700 font-bold dark:text-emerald-400">
+            {{ competitorCopy.verdict.devtol.lead }}
+          </h3>
+          <ul
+            class="list-disc text-sm text-slate-600 leading-relaxed dark:text-slate-400"
+            :class="isAr ? 'pr-5' : 'pl-5'"
+          >
+            <li
+              v-for="(item, idx) in competitorCopy.verdict.devtol.items"
+              :key="`devtol-${idx}`"
+              class="mb-2"
+            >
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+        <div class="vs-competitor-verdict-other">
+          <h3 class="mb-2 text-base text-slate-800 font-bold dark:text-slate-200">
+            {{ competitorCopy.verdict.competitor.lead }}
+          </h3>
+          <ul
+            class="list-disc text-sm text-slate-600 leading-relaxed dark:text-slate-400"
+            :class="isAr ? 'pr-5' : 'pl-5'"
+          >
+            <li
+              v-for="(item, idx) in competitorCopy.verdict.competitor.items"
+              :key="`other-${idx}`"
+              class="mb-2"
+            >
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <p class="mt-6 text-base text-slate-700 dark:text-slate-300">
