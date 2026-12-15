@@ -86,6 +86,10 @@ favoriteButton:
   add: Thêm vào mục yêu thích
 toolCard:
   new: Mới
+shareLink:
+  copyLink: 'Sao chép liên kết'
+  tooLong: 'Nội dung này quá lớn để chia sẻ qua liên kết'
+  copied: 'Đã sao chép liên kết vào bảng nhớ'
 search:
   label: Tìm kiếm
 tools:

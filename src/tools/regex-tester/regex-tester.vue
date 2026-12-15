@@ -64,7 +64,8 @@ watch(flagsString, (value) => {
   }
 });
 
-const { copyShareLink } = useShareLink(() => ({ text: encodeShareState(text.value), flags: flagsString.value }));
+const { copyShareLink } = useShareLink(() => ({ regex: regex.value, text: encodeShareState(text.value), flags: flagsString.value }));
+const { t } = useI18n();
 const visualizerSVG = ref<ShadowRootExpose>();
 
 const regexValidation = useValidation({
@@ -166,8 +167,8 @@ watchEffect(
         rows="5"
       />
       <div mt-2 flex justify-end>
-        <n-button size="small" secondary @click="copyShareLink">
-          Copy link
+        <n-button size="small" secondary data-test-id="copy-share-link" @click="copyShareLink">
+          {{ t('shareLink.copyLink') }}
         </n-button>
       </div>
     </c-card>

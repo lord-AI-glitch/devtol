@@ -90,6 +90,10 @@ toolIssue:
   whatsappErrorMessage: 'مرحباً ديف تول، حدث عطل تقني في أداة "{toolTitle}" على الرابط: {url} - تفاصيل الخطأ: {error}'
 toolCard:
   new: جديد
+shareLink:
+  copyLink: 'نسخ الرابط'
+  tooLong: 'هذا المحتوى كبير جدًا، لا يمكن مشاركته عبر رابط'
+  copied: 'تم نسخ الرابط إلى الحافظة'
 search:
   label: بحث
 tools:

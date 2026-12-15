@@ -4,7 +4,9 @@ import { MD5, RIPEMD160, SHA1, SHA224, SHA256, SHA3, SHA384, SHA512, enc } from 
 
 import InputCopyable from '../../components/InputCopyable.vue';
 import { convertHexToBin } from './hash-text.service';
-import { useQueryParam } from '@/composable/queryParams';
+import { useQueryParamOrStorage } from '@/composable/queryParams';
+import { useShareLink } from '@/composable/shareLink';
+import { encodeShareState } from '@/utils/shareUrl';
 
 const algos = {
   MD5,
@@ -20,8 +22,10 @@ const algos = {
 type AlgoNames = keyof typeof algos;
 type Encoding = keyof typeof enc | 'Bin';
 const algoNames = Object.keys(algos) as AlgoNames[];
-const encoding = useQueryParam<Encoding>({ defaultValue: 'Hex', name: 'encoding' });
-const clearText = ref('');
+const encoding = useQueryParamOrStorage<Encoding>({ name: 'encoding', storageName: 'hash-text:encoding', defaultValue: 'Hex' });
+const clearText = useQueryParamOrStorage({ name: 'text', storageName: 'hash-text:clear-text', defaultValue: '', transformer: 'base64url' });
+const { copyShareLink } = useShareLink(() => ({ text: encodeShareState(clearText.value), encoding: encoding.value }));
+const { t } = useI18n();
 
 function formatWithEncoding(words: lib.WordArray, encoding: Encoding) {
   if (encoding === 'Bin') {
@@ -64,6 +68,12 @@ const hashText = (algo: AlgoNames, value: string) => formatWithEncoding(algos[al
           },
         ]"
       />
+
+      <div mb-3 flex justify-end>
+        <n-button size="small" secondary data-test-id="copy-share-link" @click="copyShareLink">
+          {{ t('shareLink.copyLink') }}
+        </n-button>
+      </div>
 
       <div v-for="algo in algoNames" :key="algo" style="margin: 5px 0">
         <n-input-group>

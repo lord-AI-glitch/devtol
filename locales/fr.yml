@@ -84,6 +84,10 @@ about:
   backHome: Retour à l'accueil
 toolCard:
   new: Nouveau
+shareLink:
+  copyLink: 'Copier le lien'
+  tooLong: 'Cette saisie est trop volumineuse pour être partagée par lien'
+  copied: 'Lien copié dans le presse-papiers'
 search:
   label: Rechercher
 tools:

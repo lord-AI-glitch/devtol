@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import JSON5 from 'json5';
-import { useStorage } from '@vueuse/core';
 import { formatJson } from './json.models';
 import { withDefaultOnError } from '@/utils/defaults';
 import { useValidation } from '@/composable/validation';
@@ -14,11 +13,17 @@ const inputElement = ref<HTMLElement>();
 // the raw input is shareable: it syncs to ?input= (base64url) so a link
 // reproduces the exact input — except empty input or the default value, which
 // cannot be shared (see the limitation in src/utils/shareUrl.ts);
-// settings stay storage-only
+// settings sync too, but only when they differ from the defaults, so links for
+// a plain prettify stay short
 const rawJson = useQueryParamOrStorage({ name: 'input', storageName: 'json-prettify:raw-json', defaultValue: '{"hello": "world", "foo": "bar"}', transformer: 'base64url' });
-const indentSize = useStorage('json-prettify:indent-size', 3);
-const sortKeys = useStorage('json-prettify:sort-keys', true);
-const { copyShareLink } = useShareLink(() => ({ input: encodeShareState(rawJson.value) }));
+const indentSize = useQueryParamOrStorage({ name: 'indent', storageName: 'json-prettify:indent-size', defaultValue: 3 });
+const sortKeys = useQueryParamOrStorage({ name: 'sort', storageName: 'json-prettify:sort-keys', defaultValue: true });
+const { copyShareLink } = useShareLink(() => ({
+  input: encodeShareState(rawJson.value),
+  indent: indentSize.value === 3 ? undefined : String(indentSize.value),
+  sort: sortKeys.value ? undefined : 'false',
+}));
+const { t } = useI18n();
 const cleanJson = computed(() => withDefaultOnError(() => formatJson({ rawJson, indentSize, sortKeys }), ''));
 
 const rawJsonValidation = useValidation({
@@ -63,8 +68,8 @@ const rawJsonValidation = useValidation({
     />
   </n-form-item>
   <div mb-3 flex justify-end>
-    <n-button size="small" secondary @click="copyShareLink">
-      Copy link
+    <n-button size="small" secondary data-test-id="copy-share-link" @click="copyShareLink">
+      {{ t('shareLink.copyLink') }}
     </n-button>
   </div>
   <n-form-item label="Prettified version of your JSON">

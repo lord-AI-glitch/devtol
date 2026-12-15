@@ -86,6 +86,10 @@ favoriteButton:
   add: Додати до обраних
 toolCard:
   new: Новий
+shareLink:
+  copyLink: 'Скопіяти посилання'
+  tooLong: 'Цей вхід завеликий, щоб поділитися ним через посилання'
+  copied: 'Посилання скопійовано в буфер обміну'
 search:
   label: Пошук
 tools:
