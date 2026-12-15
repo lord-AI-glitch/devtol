@@ -86,6 +86,10 @@ favoriteButton:
   add: Legg til favoritter
 toolCard:
   new: Ny
+shareLink:
+  copyLink: 'Kopier lenke'
+  tooLong: 'Dette innholdet er for stort til å deles via en lenke'
+  copied: 'Lenke kopiert til utklippstavlen'
 search:
   label: Søk
 tools:

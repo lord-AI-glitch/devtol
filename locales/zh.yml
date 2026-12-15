@@ -81,6 +81,10 @@ favoriteButton:
   add: 加入收藏
 toolCard:
   new: 新
+shareLink:
+  copyLink: '复制链接'
+  tooLong: '此输入内容过大，无法通过链接分享'
+  copied: '链接已复制到剪贴板'
 search:
   label: 搜索
 tools:

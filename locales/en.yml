@@ -90,6 +90,10 @@ toolIssue:
   whatsappErrorMessage: 'Hello DevTol, a technical error occurred in "{toolTitle}" tool at: {url} - Error details: {error}'
 toolCard:
   new: New
+shareLink:
+  copyLink: 'Copy link'
+  tooLong: 'This input is too large to share by link'
+  copied: 'Link copied to the clipboard'
 search:
   label: Search
 tools:

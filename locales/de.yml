@@ -87,6 +87,10 @@ favoriteButton:
   add: Zu Favoriten hinzufügen
 toolCard:
   new: Neu
+shareLink:
+  copyLink: 'Link kopieren'
+  tooLong: 'Diese Eingabe ist zu groß, um sie über einen Link zu teilen'
+  copied: 'Link in die Zwischenablage kopiert'
 search:
   label: Suche
 tools:
