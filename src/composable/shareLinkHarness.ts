@@ -14,9 +14,12 @@ import { i18n, loadLocale } from '@/plugins/i18n.plugin';
  */
 export async function mountShareTool(
   component: Parameters<typeof h>[0],
-  { initialUrl = '/tool', locale = 'en' }: { initialUrl?: string; locale?: string } = {},
+  { initialUrl = '/tool', locale = 'en', seedStorage = {} }: { initialUrl?: string; locale?: string; seedStorage?: Record<string, string> } = {},
 ) {
   localStorage.clear();
+  for (const [key, value] of Object.entries(seedStorage)) {
+    localStorage.setItem(key, value);
+  }
   await loadLocale(locale);
   i18n.global.locale.value = locale;
 
