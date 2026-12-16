@@ -1,5 +1,6 @@
 import { useRouteQuery } from '@vueuse/router';
 import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { useStorage } from '@vueuse/core';
 import { decodeShareState, encodeShareState } from '@/utils/shareUrl';
 
@@ -14,31 +15,67 @@ const transformers = {
   number: {
     fromQuery: (value: string) => Number(value),
     toQuery: (value: number) => String(value),
+    fromLiteral: (_value: string) => null,
   },
   string: {
     fromQuery: (value: string) => value,
     toQuery: (value: string) => value,
+    fromLiteral: (value: string) => value,
   },
   boolean: {
     fromQuery: (value: string) => value.toLowerCase() === 'true',
     toQuery: (value: boolean) => (value ? 'true' : 'false'),
+    fromLiteral: (_value: string) => null,
   },
   object: {
     fromQuery: (value: string) => {
       return JSON.parse(value);
     },
     toQuery: (value: object) => JSON.stringify(value),
+    fromLiteral: (_value: string) => null,
   },
   // URL-safe base64 of UTF-8 text, for sharing tool input as a link.
-  // fromQuery returns null for anything that is not a canonical encoding;
-  // callers fall back to the default/storage value in that case.
+  // fromQuery returns null for anything that is not a canonical encoding, and the
+  // literal param text is then used as the value, so a hand-written link such as
+  // ?text=my-note still shows what it names instead of being dropped.
   base64url: {
     fromQuery: (value: string) => decodeShareState(value),
     toQuery: (value: string) => encodeShareState(value),
+    fromLiteral: (value: string) => value,
   },
 };
 
 type TransformerName = keyof typeof transformers;
+type Transformer = (typeof transformers)[TransformerName];
+
+function isReadable(value: unknown) {
+  return value !== null && value !== undefined && !(typeof value === 'number' && Number.isNaN(value));
+}
+
+// A link is opened on purpose, so a param it carries is the state to restore:
+// present values win over stored state even when they are empty or equal to the
+// default. Returns undefined only when the link says nothing about this param,
+// or says something this transformer cannot turn into a value.
+function readSharedParam<T>(raw: unknown, transformer: Transformer) {
+  if (typeof raw !== 'string') {
+    return undefined;
+  }
+
+  let decoded: unknown;
+  try {
+    decoded = transformer.fromQuery(raw);
+  }
+  catch {
+    decoded = null;
+  }
+  if (isReadable(decoded)) {
+    return decoded as T;
+  }
+
+  const literal = transformer.fromLiteral(raw);
+
+  return isReadable(literal) ? literal as T : undefined;
+}
 
 function getTransformer<T>({ defaultValue, transformer: transformerName }: { defaultValue: T; transformer?: TransformerName }) {
   if (transformerName) {
@@ -74,7 +111,19 @@ function useQueryParamOrStorage<T>({ name, storageName, defaultValue, transforme
   const proxyDefaultValue = transformer.toQuery(defaultValue as never);
   const proxy = useRouteQuery(name, proxyDefaultValue);
 
-  const r = ref(defaultValue);
+  const shared = readSharedParam<T>(useRoute()?.query?.[name], transformer);
+  const initial = shared ?? storageRef.value;
+
+  if (shared !== undefined) {
+    // the link is the newest intent, so it also becomes the stored state
+    storageRef.value = shared as never;
+  }
+
+  // The ref is created at its restored value and the watcher is registered after
+  // it, so mounting never runs the sync below. That sync used to run during mount
+  // and wrote the visitor's stored state over the params of the link being opened,
+  // which blanked the shared input and rewrote the address in the bar.
+  const r = ref(initial);
 
   watch(r,
     (value) => {
@@ -85,17 +134,6 @@ function useQueryParamOrStorage<T>({ name, storageName, defaultValue, transforme
       storageRef.value = value as never;
     },
     { deep: true });
-
-  const fromQuery = proxy.value && proxy.value !== proxyDefaultValue
-    ? transformer.fromQuery(proxy.value) as unknown as T
-    : undefined;
-  // an invalid query value (e.g. a malformed base64url param) falls back to
-  // storage/default instead of blanking the tool or throwing.
-  // Known limitation (accepted, see WORK_LOG §7): a param that is empty or equal
-  // to the encoded default is treated as absent, so a shared link cannot
-  // reproduce an empty input or the default value — the recipient gets their
-  // own stored/default value instead. Safe fallback, no crash.
-  r.value = (fromQuery ?? storageRef.value) as never;
 
   return r;
 }
